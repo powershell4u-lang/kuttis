@@ -46,7 +46,9 @@ def test_rejects_offstage_character():
 
 def test_rejects_undeclared_variant():
     # rabbit declares sleepy and sad only; 'surprised' must be rejected before rendering
-    assert any("must declare variant" in e for e in errors_for(lambda sb: sb["scenes"][5].update(emotion="surprised")))
+    def m(sb):
+        next(s for s in sb["scenes"] if s["id"] == "rabbit_sleeps")["emotion"] = "surprised"
+    assert any("must declare variant" in e for e in errors_for(m))
 
 
 def test_rejects_long_screen_text():

@@ -38,9 +38,10 @@ INK, CREAM = PAL["ink"], PAL["cream"]
 WHITE = "#FFFFFF"
 CONFETTI = [PAL["pink"], PAL["yellow"], PAL["mint"], PAL["sky"], PAL["lilac"], PAL["coral"], PAL["peach"]]
 FPS = config.frame_rate
-GROUND = -3.0           # characters' feet
+GROUND = -3.7           # characters' feet (front lane); safe-area bottom is -4.6
+LANE_LIFT, LANE_SCALE = 1.25, 0.82
 SAFE_TOP, SAFE_BOTTOM = CFG["video"]["safe_area"]["top_y"], CFG["video"]["safe_area"]["bottom_y"]
-POS_X = {"start": -2.5, "left": -2.2, "center": 0.0, "middle": 1.0, "right": 2.2, "finish": 2.4}
+POS_X = {"start": -2.6, "left": -2.0, "center": 0.0, "middle": 0.7, "right": 2.0, "finish": 2.6}
 
 for _f in CFG["font"]["files"]:
     manimpango.register_font(str(ROOT / _f))
@@ -74,6 +75,7 @@ class KidsVideo(Scene):
         self.bg_mobs: list = []            # [(mobject, depth)]
         self.content: list = []            # scene-scoped mobjects (cleared between lessons)
         self.stage: dict = {}              # asset id -> image mobject
+        self.lanes: dict = {}              # asset id -> 0 front / 1 back
         self.shadows: dict = {}
         self.props: list = []
         self.cam_state = {"scale": 1.0, "dx": 0.0}
@@ -198,8 +200,8 @@ class KidsVideo(Scene):
         return mobs[0] if len(mobs) == 1 else mobs
 
     def fit_char(self, m, n_on_stage=1):
-        maxh = {1: 4.2, 2: 3.6, 3: 3.0}.get(n_on_stage, 3.0)
-        maxw = {1: 4.2, 2: 3.3, 3: 2.6}.get(n_on_stage, 2.6)
+        maxh = {1: 5.0, 2: 4.2, 3: 3.4}.get(n_on_stage, 3.4)
+        maxw = {1: 5.0, 2: 3.7, 3: 2.8}.get(n_on_stage, 2.8)
         s = min(maxh / m.height, maxw / m.width)
         m.scale(s)
         return m
@@ -306,21 +308,34 @@ class KidsVideo(Scene):
             self.remove(*mobs)
         self.content = []
         if not keep_stage:
-            self.stage, self.shadows, self.props = {}, {}, []
+            self.stage, self.shadows, self.props, self.lanes = {}, {}, [], {}
 
     def pop_in(self, m, rt=0.55, scale=0.45, shift=ORIGIN):
         return FadeIn(m, scale=scale, shift=shift, rate_func=ease_back, run_time=rt)
 
     # ------------------------------------------------------------------ stage
-    def place_char(self, asset, x, n_on_stage=1, key=None):
+    def place_char(self, asset, x, n_on_stage=1, key=None, lane=0):
+        """lane 0 = front, lane 1 = back (higher, slightly smaller, drawn behind).
+        Lanes let two characters share an x position (e.g. a race) without overlapping."""
         m = self.img(key or asset)
         self.fit_char(m, n_on_stage)
-        m.move_to([x, GROUND + m.height / 2, 0]).set_z_index(5)
+        ground = GROUND + LANE_LIFT * lane
+        if lane:
+            m.scale(LANE_SCALE)
+        m.move_to([x, ground + m.height / 2, 0]).set_z_index(6 - lane * 2)
         sh = Ellipse(width=m.width * 0.8, height=0.34, fill_color="#5B4636", fill_opacity=0.22, stroke_width=0)
-        sh.move_to([x, GROUND - 0.1, 0]).set_z_index(2)
+        sh.move_to([x, ground - 0.1, 0]).set_z_index(2 - lane)
         self.ambient(m, "bob", amp=0.05, freq=2.2, ph=self.rng.uniform(0, 6))
         self.ambient(sh, "follow", target=m, w=m.width * 0.8)
+        self.lanes[asset] = lane
         return m, sh
+
+    def free_lane(self, x, exclude=()):
+        """Back lane if another on-stage character is within 1.8 units of x."""
+        for a, m in self.stage.items():
+            if a not in exclude and abs(m.get_center()[0] - x) < 1.8 and self.lanes.get(a, 0) == 0:
+                return 1
+        return 0
 
     def stage_xs(self, n):
         return {1: [0.0], 2: [-2.0, 2.0], 3: [-2.7, 0.0, 2.7]}[n]
@@ -330,7 +345,8 @@ class KidsVideo(Scene):
         anims = []
         xs = [POS_X[p] for p in positions] if positions else self.stage_xs(n)
         for i, (a, x) in enumerate(zip(assets, xs)):
-            m, sh = self.place_char(a.split(":")[0], x, n, key=a)
+            lane = 1 if any(abs(x - px) < 1.8 for px in xs[:i]) else 0
+            m, sh = self.place_char(a.split(":")[0], x, n, key=a, lane=lane)
             self.stage[a.split(":")[0]] = m
             self.shadows[a.split(":")[0]] = sh
             side = LEFT if x <= 0 else RIGHT
@@ -409,8 +425,12 @@ class KidsVideo(Scene):
         prop_anims = self.add_props(s.get("props"))
         char_anims = self.set_stage(s["characters"], 0.9, s.get("positions"))
         self.P(self.pop_in(title, 0.6), *char_anims, *prop_anims, rt=0.9)
-        self.ambient(title, "pulse", amp=0.015, freq=2.0, ph=0)
-        self.cam(1.05, 0.0, max(0.5, self.cur_end - self.time - 0.1))
+        self.cam(1.05, 0.0, max(0.5, self.cur_end - self.time - 0.6))
+        # the title belongs to the opening only; clear it so later scenes have room for bubbles
+        self.wait_until(self.cur_end - 0.4)
+        self.play(FadeOut(title, shift=UP * 0.5), run_time=0.35)
+        self.remove(title)
+        self.content.remove(title)
 
     def c_story_scene(self, s, tl):
         if s.get("background"):
@@ -435,10 +455,11 @@ class KidsVideo(Scene):
             return
         n = len(self.stage) + 1
         pos = POS_X[s["position"]]
-        m, sh = self.place_char(a, pos, n, key=s["asset"])
+        lane = self.free_lane(pos)
+        m, sh = self.place_char(a, pos, n, key=s["asset"], lane=lane)
         if "scale" in s:
             m.scale(s["scale"])
-            m.move_to([pos, GROUND + m.height / 2, 0])
+            m.move_to([pos, GROUND + LANE_LIFT * lane + m.height / 2, 0])
         side = {"left": LEFT * 5, "right": RIGHT * 5, "top": UP * 6}[s.get("from", "left" if pos <= 0 else "right")]
         self.stage[a], self.shadows[a] = m, sh
         self.add(sh)
@@ -466,12 +487,16 @@ class KidsVideo(Scene):
     def c_character_dialogue(self, s, tl):
         a = s["asset"].split(":")[0]
         m = self.stage[a]
-        t = self.T(s["text"], 54, INK, max_w=5.6)
+        t = self.T(s["text"], 60, INK, max_w=6.4)
         bubble = self.card(t.width + 0.9, t.height + 0.8, fill=WHITE, stroke=INK, r=0.5, sw=5)
-        x = max(-1.9, min(1.9, m.get_center()[0]))
-        y = min(4.0, m.get_top()[1] + 1.0)
+        # keep the whole bubble on screen: frame half-width 4.5 minus a 0.35 margin
+        limit = max(0.0, 4.15 - bubble.width / 2)
+        cx = m.get_center()[0]
+        x = max(-limit, min(limit, cx))
+        y = min(3.6, m.get_top()[1] + 1.0)
         tail = Polygon([-0.25, 0, 0], [0.25, 0, 0], [0.0, -0.45, 0], fill_color=WHITE, fill_opacity=1, stroke_color=INK, stroke_width=5)
-        tail.move_to([x, y - bubble.height / 2 - 0.15, 0])
+        # tail points at the speaker even when the bubble is clamped
+        tail.move_to([max(x - bubble.width / 2 + 0.5, min(x + bubble.width / 2 - 0.5, cx)), y - bubble.height / 2 - 0.15, 0])
         bubble.move_to([x, y, 0])
         t.move_to(bubble[1].get_center())
         grp = VGroup(bubble, tail, t).set_z_index(40)
@@ -548,17 +573,22 @@ class KidsVideo(Scene):
     def c_moral_message(self, s, tl):
         self.clear_content(keep_stage=False)
         self.ensure_background(self.bg_name or "pastel")
-        badge = self.img(s.get("asset", "star_badge"), height=3.2).move_to(UP * 2.8).set_z_index(10)
-        card = self.text_card(s["text"], 54, fill=WHITE, max_w=7.2, pad=(0.9, 0.7))
-        txt = card[1]
-        # wrap long morals on two lines (split near the middle word boundary)
-        words = s["text"].split()
-        if len(words) >= 4 and len(s["text"]) > 22:
-            half = len(words) // 2
-            txt = self.T("\n".join([" ".join(words[:half]), " ".join(words[half:])]), 54, INK, max_w=6.6)
-            card = VGroup(self.card(txt.width + 0.9, txt.height + 0.9, fill=WHITE), txt)
-            txt.move_to(card[0][1].get_center())
-        card.move_to(DOWN * 0.8).set_z_index(10)
+        badge = self.img(s.get("asset", "star_badge"), height=2.8).move_to(UP * 3.0).set_z_index(10)
+        # wrap into short lines (about 18 characters) so the text stays large on a phone
+        lines, cur = [], ""
+        for w in s["text"].split():
+            if cur and len(cur) + 1 + len(w) > 18:
+                lines.append(cur)
+                cur = w
+            else:
+                cur = (cur + " " + w).strip()
+        lines.append(cur)
+        txt = Text("\n".join(lines), font=FONT_B, font_size=72, color=INK, line_spacing=0.9)
+        if txt.width > 6.8:
+            txt.scale_to_fit_width(6.8)
+        card = VGroup(self.card(txt.width + 1.0, txt.height + 1.0, fill=WHITE), txt)
+        txt.move_to(card[0][1].get_center())
+        card.move_to(DOWN * 0.9).set_z_index(10)
         spark = []
         for i in range(8):
             ang = i * math.tau / 8
@@ -646,8 +676,8 @@ class KidsVideo(Scene):
         labels = s.get("labels") or [str(i + 1) for i in range(n)]
         cols = 3 if n > 4 else 2 if n > 1 else 1
         if n == 5:
-            layout = [(-1.9, 2.3), (0.0, 2.3), (1.9, 2.3), (-0.95, -0.2), (0.95, -0.2)]
-            size = 2.2
+            layout = [(-2.3, 2.4), (0.0, 2.4), (2.3, 2.4), (-1.15, -0.4), (1.15, -0.4)]
+            size = 2.6
         else:
             rows = math.ceil(n / cols)
             size = min(2.3, 5.2 / rows)
@@ -669,16 +699,13 @@ class KidsVideo(Scene):
             self.wait_until(beats[i] - 0.06)
             gap = (beats[i + 1] - beats[i]) if i + 1 < n else 0.6
             rt = max(0.25, min(0.4, gap - 0.08))
-            num = self.T(labels[min(i, len(labels) - 1)], 190, PAL["coral"], max_w=2.4).move_to(DOWN * 3.4).set_z_index(20)
-            anims = [FadeIn(objs[i], scale=0.3, shift=DOWN * 0.8, rate_func=ease_back), FadeIn(badges[i], scale=0.2)]
-            if big is None:
-                anims.append(FadeIn(num, scale=0.4))
-            else:
-                anims.append(FadeOut(big, scale=1.4))
-                anims.append(FadeIn(num, scale=0.4, rate_func=ease_back))
-            self.play(*anims, run_time=rt)
-            if big is not None:
+            num = self.T(labels[min(i, len(labels) - 1)], 200, PAL["coral"], max_w=2.4).move_to(DOWN * 3.5).set_z_index(20)
+            if big is not None:          # swap numerals cleanly so two digits never overlap
                 self.remove(big)
+                self.forget(big)
+            anims = [FadeIn(objs[i], scale=0.3, shift=DOWN * 0.8, rate_func=ease_back), FadeIn(badges[i], scale=0.2),
+                     FadeIn(num, scale=0.4, rate_func=ease_back)]
+            self.play(*anims, run_time=rt)
             big = num
             self.add_content(num)
             self.ambient(objs[i], "bob", amp=0.06, freq=2.4, ph=i)
@@ -686,9 +713,9 @@ class KidsVideo(Scene):
 
     def c_number_reveal(self, s, tl):
         self.learn_bg()
-        circle = Circle(radius=2.6, fill_color=PAL["sky"], fill_opacity=1, stroke_color=WHITE, stroke_width=14).move_to(UP * 2.3).set_z_index(10)
+        circle = Circle(radius=2.4, fill_color=PAL["sky"], fill_opacity=1, stroke_color=WHITE, stroke_width=14).move_to(UP * 1.7).set_z_index(10)
         num = self.T(str(s["number"]), 420, WHITE, max_w=3.2).move_to(circle).set_z_index(11)
-        word = self.text_card(s["word"], 110, fill=WHITE, max_w=7.0, pad=(1.0, 0.7)).move_to(DOWN * 2.1).set_z_index(10)
+        word = self.text_card(s["word"], 110, fill=WHITE, max_w=7.0, pad=(1.0, 0.7)).move_to(DOWN * 1.9).set_z_index(10)
         self.add_content(circle, num, word)
         self.P(FadeIn(circle, scale=0.2, rate_func=ease_back), FadeIn(num, scale=0.4, rate_func=ease_back), rt=0.7)
         self.P(FadeIn(word, shift=UP * 0.6), rt=0.5)
