@@ -116,7 +116,17 @@ jobs:
         if: env.USE_QUEUE == 'true'
         run: |
           git fetch origin main && git checkout -B work origin/main
-          python -m kids.queue set "${{ steps.meta.outputs.queue_id }}" processing
+          QID="${{ steps.meta.outputs.queue_id }}"
+          STATUS=$(python3 -c "import json,sys;q=json.load(open('publishing_queue.json',encoding='utf-8'));print(next(i['status'] for i in q['queue'] if i['id']==sys.argv[1]))" "$QID")
+          if [ "$STATUS" != "pending" ]; then
+            echo "::error::$QID is '$STATUS', not 'pending', so it will not be rendered again (duplicate protection)."
+            if [ "$STATUS" = "rendered" ]; then
+              echo "::notice::To publish the video that is already rendered, run 'Kids - Publish Video' with queue_id $QID."
+            fi
+            echo "- $QID is '$STATUS'. Rendered videos are published with 'Kids - Publish Video'." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          python -m kids.queue set "$QID" processing
           python - <<'PY'
           from kids.queue import commit_and_push, QUEUE_FILE
           commit_and_push([QUEUE_FILE], "Reserve ${{ steps.meta.outputs.queue_id }} for rendering")
