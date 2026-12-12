@@ -12,7 +12,7 @@
       "topic_en": "A: Amma (mother)",
       "template": "malayalam_alphabet",
       "dedupe_key": "f7047003d23b",
-      "status": "verification_pending",
+      "status": "published",
       "processing_started_at": "2026-12-12T07:10:26.821056+00:00",
       "github_run_id": "48945439242",
       "attempts": 1,
@@ -34,11 +34,20 @@
           "from": "rendered",
           "to": "verification_pending",
           "run": "48946993689"
+        },
+        {
+          "at": "2026-12-12T09:05:57.885758+00:00",
+          "from": "verification_pending",
+          "to": "published",
+          "run": "48955783087"
         }
       ],
-      "updated_at": "2026-12-12T07:27:26.074419+00:00",
+      "updated_at": "2026-12-12T09:05:57.885758+00:00",
       "rendered_at": "2026-12-12T07:11:17.363086+00:00",
-      "verification_pending_at": "2026-12-12T07:27:26.074419+00:00"
+      "verification_pending_at": "2026-12-12T07:27:26.074419+00:00",
+      "facebook_video_id": "29299356883047611",
+      "facebook_reel_url": "https://www.facebook.com/reel/29299356883047611",
+      "published_at": "2026-12-12T09:05:57.885758+00:00"
     },
     {
       "id": "KID002",
