@@ -12,7 +12,19 @@
       "topic_en": "A: Amma (mother)",
       "template": "malayalam_alphabet",
       "dedupe_key": "f7047003d23b",
-      "status": "pending"
+      "status": "processing",
+      "processing_started_at": "2026-12-12T07:10:26.821056+00:00",
+      "github_run_id": "48945439242",
+      "attempts": 1,
+      "history": [
+        {
+          "at": "2026-12-12T07:10:26.821056+00:00",
+          "from": "pending",
+          "to": "processing",
+          "run": "48945439242"
+        }
+      ],
+      "updated_at": "2026-12-12T07:10:26.821056+00:00"
     },
     {
       "id": "KID002",
