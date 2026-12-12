@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       storyboard:
-        description: "Path to storyboard JSON, e.g. storyboards/KID004.json"
+        description: "Queue id or storyboard file, e.g. KID001 or storyboards/KID001_alphabet_amma.json"
         required: true
       publish:
         description: "Publish to Facebook (also requires repo variable KIDS_PUBLISH_ENABLED=true)"
@@ -42,11 +42,20 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Resolve queue id
+      - name: Resolve storyboard and queue id
         id: meta
         run: |
-          test -f "$STORYBOARD" || { echo "Storyboard not found: $STORYBOARD"; exit 1; }
-          QID=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1],encoding='utf-8'))['queue_id'])" "$STORYBOARD")
+          # Accept "KID001", "KID001_alphabet_amma.json" or "storyboards/KID001_alphabet_amma.json" (spaces ignored).
+          SB="$(echo "$STORYBOARD" | xargs)"
+          if [ ! -f "$SB" ] && [ -f "storyboards/$SB" ]; then SB="storyboards/$SB"; fi
+          if [ ! -f "$SB" ] && [[ "$SB" =~ ^KID[0-9]{3}$ ]]; then
+            MATCHES=(storyboards/${SB}_*.json storyboards/${SB}.json)
+            for m in "${MATCHES[@]}"; do [ -f "$m" ] && SB="$m" && break; done
+          fi
+          test -f "$SB" || { echo "Storyboard not found: '$STORYBOARD'. Use e.g. KID001 or storyboards/KID001_alphabet_amma.json"; ls storyboards; exit 1; }
+          echo "SB_PATH=$SB" >> "$GITHUB_ENV"
+          echo "Using storyboard: $SB"
+          QID=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1],encoding='utf-8'))['queue_id'])" "$SB")
           echo "queue_id=$QID" >> "$GITHUB_OUTPUT"
           echo "### $QID" >> "$GITHUB_STEP_SUMMARY"
           git config user.name "Magix Kids Automation"
@@ -101,7 +110,7 @@ jobs:
             kids-assets-${{ hashFiles('kids/art.py') }}-
 
       - name: Validate storyboard
-        run: python -m kids.pipeline validate "$STORYBOARD" $([ "$USE_QUEUE" = "true" ] || echo --no-queue)
+        run: python -m kids.pipeline validate "$SB_PATH" $([ "$USE_QUEUE" = "true" ] || echo --no-queue)
 
       - name: Reserve queue entry (pending -> processing)
         if: env.USE_QUEUE == 'true'
@@ -114,7 +123,7 @@ jobs:
           PY
 
       - name: Generate illustrations
-        run: python -m kids.pipeline assets "$STORYBOARD"
+        run: python -m kids.pipeline assets "$SB_PATH"
 
       - name: Generate Malayalam narration
         env:
@@ -122,19 +131,19 @@ jobs:
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           KIDS_TTS_PROVIDER: ${{ vars.KIDS_TTS_PROVIDER }}
-        run: python -m kids.pipeline narrate "$STORYBOARD"
+        run: python -m kids.pipeline narrate "$SB_PATH"
 
       - name: Render animation (Manim)
         run: |
           START=$(date +%s)
-          python -m kids.pipeline render "$STORYBOARD"
+          python -m kids.pipeline render "$SB_PATH"
           echo "- Render: $(( $(date +%s) - START ))s" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Merge audio and video (FFmpeg) and verify
         run: |
-          python -m kids.pipeline merge "$STORYBOARD"
-          python -m kids.pipeline verify "$STORYBOARD"
-          python -m kids.pipeline frames "$STORYBOARD"
+          python -m kids.pipeline merge "$SB_PATH"
+          python -m kids.pipeline verify "$SB_PATH"
+          python -m kids.pipeline frames "$SB_PATH"
 
       - name: Upload video artifact
         uses: actions/upload-artifact@v4
@@ -216,5 +225,5 @@ jobs:
         run: echo "- Facebook publishing skipped (disabled by default). Video is in the artifact." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Recover queue after failure
-        if: failure() && env.USE_QUEUE == 'true'
+        if: failure() && env.USE_QUEUE == 'true' && steps.meta.outputs.queue_id != ''
         run: python -m kids.queue recover "${{ steps.meta.outputs.queue_id }}"
