@@ -37,7 +37,7 @@
     "files": ["assets/fonts/NotoSansMalayalam-Bold.ttf", "assets/fonts/NotoSansMalayalam-Regular.ttf"]
   },
   "tts": {
-    "provider": "edge",
+    "provider": "sarvam",
     "speed": 0.92,
     "lead_in_seconds": 0.35,
     "default_pause_seconds": 0.55,

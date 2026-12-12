@@ -88,6 +88,17 @@ def speakable(text: str) -> str:
     return t
 
 
+def counting_cadence(text: str, sync: list) -> str:
+    """Counting words spoken as separate short sentences ('ഒന്ന്. രണ്ട്. മൂന്ന്.'): the voice then
+    says each number fully (chosen by listening: _review/pronunciation/numbers_D). Only the counted
+    words are changed; other commas stay."""
+    import re
+    for token in sync or []:
+        t = re.escape(unicodedata.normalize("NFC", token))
+        text = re.sub(rf"(?<![\w\u0D00-\u0D7F]){t}\s*,", lambda m: m.group(0).rstrip(" ,") + ".", text)
+    return text
+
+
 def split_phrases(text: str) -> list:
     """'നമുക്ക് എണ്ണാം. ഒന്ന്, രണ്ട്!' -> ['നമുക്ക് എണ്ണാം.', 'ഒന്ന്,', 'രണ്ട്!']"""
     import re
@@ -162,7 +173,7 @@ def build_narration(storyboard: dict, out_dir: Path, log=print) -> list:
 
     timeline, parts, cursor = [], [], 0.0
     for n, scene in enumerate(storyboard["scenes"], 1):
-        text = speakable(scene["narration"])
+        text = speakable(counting_cadence(scene["narration"], scene.get("sync")))
         tag = f"scene {n:02d} {scene['id']}"
         if scene.get("sync") and not getattr(provider, "word_timing", True):
             # no word timings from this voice: speak phrase by phrase, so each counted word

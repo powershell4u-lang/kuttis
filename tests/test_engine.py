@@ -96,6 +96,15 @@ def test_counting_sync_follows_respelling(monkeypatch):
     assert resolve_beats({"sync": ["മൂന്ന്", "നാല്", "അഞ്ച്"]}, words, 0, 2) == [0.0, 0.5, 1.0]
 
 
+def test_counting_cadence_full_stops():
+    from kids.narration import counting_cadence
+    sync = ["ഒന്ന്", "രണ്ട്", "മൂന്ന്", "നാല്", "അഞ്ച്"]
+    assert counting_cadence("നമുക്ക് എണ്ണാം. ഒന്ന്, രണ്ട്, മൂന്ന്, നാല്, അഞ്ച്.", sync) == \
+        "നമുക്ക് എണ്ണാം. ഒന്ന്. രണ്ട്. മൂന്ന്. നാല്. അഞ്ച്."
+    assert counting_cadence("ആഹാ, ഒന്ന്, രണ്ട്!", ["ഒന്ന്", "രണ്ട്"]) == "ആഹാ, ഒന്ന്. രണ്ട്!"
+    assert counting_cadence("ഒന്നിച്ച്, എണ്ണാം", ["ഒന്ന്"]) == "ഒന്നിച്ച്, എണ്ണാം"      # other words untouched
+
+
 def test_split_phrases():
     from kids.narration import split_phrases
     assert split_phrases("നമുക്ക് എണ്ണാം. ഒന്ന്, രണ്ട്, മൂന്ന്!") == ["നമുക്ക് എണ്ണാം.", "ഒന്ന്,", "രണ്ട്,", "മൂന്ന്!"]
