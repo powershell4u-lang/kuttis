@@ -150,7 +150,7 @@
       "topic_en": "Recognise the letter 'ആ' through the word 'ആന'.",
       "template": "malayalam_alphabet",
       "dedupe_key": "254d60dd714f",
-      "status": "verification_pending",
+      "status": "published",
       "history": [
         {
           "at": "2026-12-12T11:24:22.086094+00:00",
@@ -228,14 +228,23 @@
           "from": "rendered",
           "to": "verification_pending",
           "run": "48979976497"
+        },
+        {
+          "at": "2026-12-12T13:32:35.522493+00:00",
+          "from": "verification_pending",
+          "to": "published",
+          "run": "48979976497"
         }
       ],
       "processing_started_at": "2026-12-12T13:30:57.938521+00:00",
       "github_run_id": "48979976497",
       "attempts": 1,
-      "updated_at": "2026-12-12T13:32:02.523203+00:00",
+      "updated_at": "2026-12-12T13:32:35.522493+00:00",
       "rendered_at": "2026-12-12T13:31:57.358312+00:00",
-      "verification_pending_at": "2026-12-12T13:32:02.523203+00:00"
+      "verification_pending_at": "2026-12-12T13:32:02.523203+00:00",
+      "facebook_video_id": "1392952596127600",
+      "facebook_reel_url": "https://www.facebook.com/reel/1392952596127600",
+      "published_at": "2026-12-12T13:32:35.522493+00:00"
     },
     {
       "id": "KID005",
