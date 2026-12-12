@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID009",
+  "category": "fruits_vegetables",
+  "template": "animal_intro",
+  "episode": 1,
+  "topic": "വാഴപ്പഴം",
+  "title": "പഴങ്ങളിൽ രാശിയുള്ള വാഴപ്പഴം",
+  "learning_objective": "Children learn about the banana fruit, its sweet taste, and health benefits.",
+  "speed": 0.9,
+  "characters": [],
+  "assets": [
+    {
+      "id": "banana_icon",
+      "kind": "object",
+      "prompt": "A cute yellow ripe banana illustration on a plain white background, no text",
+      "procedural": "banana"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "kids_hook",
+      "title": "വാഴപ്പഴം പരിചയപ്പെടാം",
+      "subtitle": "നമുക്ക് വാഴപ്പഴം കാണാം",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു നല്ല പഴം പരിചയപ്പെടാം, എല്ലാവരും കൂടെ പറഞ്ഞേ!"
+    },
+    {
+      "id": "s2",
+      "type": "object_reveal",
+      "asset": "banana_icon",
+      "label": "വാഴപ്പഴം",
+      "narration": "ഇത് കണ്ടോ, മഞ്ഞ നിറത്തിലുള്ള നല്ല മധുരമുള്ള വാഴപ്പഴം."
+    },
+    {
+      "id": "s3",
+      "type": "object_reveal",
+      "asset": "banana_icon",
+      "label": "ആരോഗ്യം",
+      "narration": "വാഴപ്പഴം കഴിച്ചാൽ ശരീരത്തിന് നല്ല ബലം കിട്ടും കേട്ടോ."
+    },
+    {
+      "id": "s4",
+      "type": "celebration",
+      "text": "ശബാഷ്!",
+      "narration": "എത്ര നന്നായി കാര്യങ്ങൾ പഠിച്ചു, മിടുക്കർ!"
+    },
+    {
+      "id": "s5",
+      "type": "kids_outro",
+      "message": "തുടർന്നും കാണുക കുഞ്ഞുങ്ങൾക്കായി",
+      "narration": "ഉമ്മ!, നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "വാഴപ്പഴത്തിന്റെ ഗുണങ്ങളെക്കുറിച്ച് കുട്ടികൾക്ക് ഈ റീലിലൂടെ പഠിക്കാം. കുഞ്ഞുങ്ങൾക്കായി പേജ് ലൈക് ചെയ്യൂ 🍌",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#FruitsForKids",
+      "#Banana",
+      "#MalayalamLearning"
+    ]
+  }
+}
