@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID006",
+  "category": "moral_story",
+  "template": "moral_story",
+  "episode": 6,
+  "topic": "സത്യം പറഞ്ഞ അപ്പു",
+  "title": "സത്യം പറഞ്ഞ അപ്പു",
+  "learning_objective": "Always tell the truth, even after a mistake.",
+  "characters": [
+    {
+      "id": "boy",
+      "name": "അപ്പു",
+      "description": "cute boy",
+      "asset": "boy"
+    },
+    {
+      "id": "amma",
+      "name": "അമ്മ",
+      "description": "cute amma",
+      "asset": "amma"
+    }
+  ],
+  "assets": [
+    {
+      "id": "boy",
+      "kind": "character",
+      "procedural": "boy",
+      "prompt": "cute storybook illustration of a boy, soft pastel colors, white background, no text",
+      "variants": [
+        "sad",
+        "happy"
+      ]
+    },
+    {
+      "id": "amma",
+      "kind": "character",
+      "procedural": "amma",
+      "prompt": "cute storybook illustration of a amma, soft pastel colors, white background, no text",
+      "variants": [
+        "happy"
+      ]
+    },
+    {
+      "id": "pot",
+      "kind": "prop",
+      "procedural": "pot",
+      "prompt": "cute storybook illustration of a pot, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "story_intro",
+      "title": "സത്യം പറഞ്ഞ അപ്പു",
+      "background": "meadow",
+      "characters": [
+        "boy"
+      ],
+      "props": [
+        {
+          "asset": "pot",
+          "x": 2.6,
+          "scale": 0.7
+        }
+      ],
+      "narration": "കുഞ്ഞുമക്കളേ, ഒരു കഥ കേൾക്കാം. അപ്പു മുറ്റത്ത് പന്തു കളിക്കുകയായിരുന്നു."
+    },
+    {
+      "id": "oops",
+      "type": "story_scene",
+      "characters": [
+        "boy"
+      ],
+      "caption": "അയ്യോ! കുടം പൊട്ടി",
+      "narration": "പന്ത് തട്ടി അമ്മയുടെ കുടം താഴെ വീണു പൊട്ടി."
+    },
+    {
+      "id": "sad",
+      "type": "emotion_reveal",
+      "asset": "boy",
+      "emotion": "sad",
+      "narration": "അപ്പുവിന് പേടിയും സങ്കടവും ആയി."
+    },
+    {
+      "id": "amma",
+      "type": "character_enter",
+      "asset": "amma",
+      "position": "right",
+      "narration": "അപ്പോൾ അമ്മ വന്നു."
+    },
+    {
+      "id": "truth",
+      "type": "character_dialogue",
+      "asset": "boy",
+      "text": "അമ്മേ, ഞാനാണ് പൊട്ടിച്ചത്",
+      "narration": "അപ്പു പറഞ്ഞു: അമ്മേ, ഞാനാണ് അറിയാതെ കുടം പൊട്ടിച്ചത്."
+    },
+    {
+      "id": "hug",
+      "type": "character_dialogue",
+      "asset": "amma",
+      "text": "സത്യം പറഞ്ഞല്ലോ!",
+      "narration": "അമ്മ ചിരിച്ചു. സത്യം പറഞ്ഞല്ലോ, എന്റെ മിടുക്കൻ!"
+    },
+    {
+      "id": "happy",
+      "type": "emotion_reveal",
+      "asset": "boy",
+      "emotion": "happy",
+      "narration": "അപ്പുവിന് സന്തോഷമായി."
+    },
+    {
+      "id": "moral",
+      "type": "moral_message",
+      "text": "എപ്പോഴും സത്യം പറയണം",
+      "narration": "പൊന്നുമക്കളേ, തെറ്റു പറ്റിയാലും നമ്മൾ എപ്പോഴും സത്യം പറയണം, കേട്ടോ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "കുഞ്ഞുങ്ങൾക്കായി പേജ് ഫോളോ ചെയ്യൂ. നാളെ കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "സത്യം പറഞ്ഞ അപ്പു 💛 തെറ്റു പറ്റിയാലും സത്യം പറയുന്ന കുട്ടിയാണ് മിടുക്കൻ.",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#കുട്ടിക്കഥകൾ"
+    ]
+  }
+}

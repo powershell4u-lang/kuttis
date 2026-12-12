@@ -586,6 +586,12 @@ SUBJECTS = {
 DECORATIVE = {"star_badge", "heart", "sun", "cloud", "trophy", "finish_flag", "tree", "flower"}
 
 
+from .art_more import MORE, MORE_MOODS, MORE_SUBJECTS  # noqa: E402  (needs the helpers above)
+
+PROCEDURAL.update(MORE)
+MOODS |= MORE_MOODS
+SUBJECTS.update(MORE_SUBJECTS)
+
 MOOD_VARIANTS = ["happy", "sleepy", "sad", "surprised"]
 _BBOX_CACHE: dict = {}
 

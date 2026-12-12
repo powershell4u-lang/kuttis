@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID071",
+  "category": "good_habits",
+  "template": "good_habit",
+  "episode": 71,
+  "topic": "മുതിർന്നവരെ ബഹുമാനിക്കാം",
+  "title": "മുതിർന്നവരെ ബഹുമാനിക്കാം",
+  "learning_objective": "Good habit: മുതിർന്നവരെ ബഹുമാനിക്കാം.",
+  "characters": [
+    {
+      "id": "girl",
+      "name": "മിന്നു",
+      "description": "cheerful girl with black hair",
+      "asset": "girl"
+    },
+    {
+      "id": "amma",
+      "name": "അമ്മ",
+      "description": "amma",
+      "asset": "amma"
+    }
+  ],
+  "assets": [
+    {
+      "id": "girl",
+      "kind": "character",
+      "procedural": "girl",
+      "prompt": "cute storybook illustration of a girl, soft pastel colors, white background, no text",
+      "variants": [
+        "happy",
+        "sad"
+      ]
+    },
+    {
+      "id": "flower",
+      "kind": "object",
+      "procedural": "flower",
+      "prompt": "cute storybook illustration of a flower, soft pastel colors, white background, no text"
+    },
+    {
+      "id": "amma",
+      "kind": "character",
+      "procedural": "amma",
+      "prompt": "cute storybook illustration of a amma, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "story_intro",
+      "title": "മുതിർന്നവരെ ബഹുമാനിക്കാം",
+      "background": "pastel",
+      "characters": [
+        "girl",
+        "amma"
+      ],
+      "narration": "കുഞ്ഞുമക്കളേ, ഇതാ മിന്നുവും അമ്മയും."
+    },
+    {
+      "id": "talk",
+      "type": "character_dialogue",
+      "asset": "girl",
+      "text": "അമ്മേ, ഞാൻ സഹായിക്കാം!",
+      "narration": "മിന്നു അമ്മയോട് സ്നേഹത്തോടെ പറഞ്ഞു: അമ്മേ, ഞാൻ സഹായിക്കാം!"
+    },
+    {
+      "id": "object",
+      "type": "object_reveal",
+      "asset": "flower",
+      "label": "സ്നേഹം",
+      "narration": "മിന്നു അമ്മയ്ക്ക് ഒരു പൂവ് സമ്മാനിച്ചു."
+    },
+    {
+      "id": "again",
+      "type": "story_scene",
+      "characters": [
+        "girl"
+      ],
+      "camera": "push",
+      "narration": "വീട്ടിലെ മുതിർന്നവർ പറയുന്നത് മിന്നു ശ്രദ്ധിച്ചു കേൾക്കും."
+    },
+    {
+      "id": "happy",
+      "type": "emotion_reveal",
+      "asset": "girl",
+      "emotion": "happy",
+      "narration": "എല്ലാവർക്കും മിന്നുവിനെ വലിയ ഇഷ്ടമാണ്."
+    },
+    {
+      "id": "moral",
+      "type": "moral_message",
+      "text": "മുതിർന്നവരെ ബഹുമാനിക്കാം",
+      "narration": "പൊന്നുമക്കളേ, മുതിർന്നവരെ നമ്മൾ സ്നേഹിക്കണം, ബഹുമാനിക്കണം, കേട്ടോ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "മുതിർന്നവരെ ബഹുമാനിക്കാം 🌸 കുഞ്ഞുങ്ങൾക്ക് നല്ലൊരു ശീലം.",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#നല്ലശീലങ്ങൾ"
+    ]
+  }
+}

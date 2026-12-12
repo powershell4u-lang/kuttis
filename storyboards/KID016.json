@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID016",
+  "category": "english_alphabet",
+  "template": "english_vocabulary",
+  "episode": 16,
+  "topic": "B for Ball — പന്ത്",
+  "title": "B for Ball — പന്ത്",
+  "learning_objective": "English letter B and the word Ball.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "ball",
+      "kind": "object",
+      "procedural": "ball",
+      "prompt": "cute storybook illustration of a ball, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "B for Ball",
+      "subtitle": "English പഠിക്കാം",
+      "hero": "ball",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു English അക്ഷരം പഠിക്കാം!"
+    },
+    {
+      "id": "letter",
+      "type": "letter_reveal",
+      "letter": "B",
+      "asset": "ball",
+      "color": "#5B8DEF",
+      "narration": "ഇതാണ് B. എല്ലാവരും പറഞ്ഞേ, B!"
+    },
+    {
+      "id": "word",
+      "type": "word_reveal",
+      "word": "Ball",
+      "asset": "ball",
+      "highlight": "B",
+      "narration": "B for Ball. Ball."
+    },
+    {
+      "id": "meaning",
+      "type": "object_reveal",
+      "asset": "ball",
+      "label": "പന്ത്",
+      "narration": "Ball എന്നാൽ പന്ത്. നമുക്ക് പന്ത് കളിക്കാൻ ഇഷ്ടമാണ്, അല്ലേ?"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "B for Ball!",
+      "narration": "B for Ball! ഒന്നുകൂടി പറഞ്ഞേ. B for Ball! ശബാഷ്!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+    }
+  ],
+  "facebook": {
+    "caption": "B for Ball ⚽ Ball എന്നാൽ പന്ത്. കുട്ടികളോടൊപ്പം പറഞ്ഞു നോക്കൂ!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#ABC"
+    ]
+  }
+}

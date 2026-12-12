@@ -149,8 +149,9 @@ def plan(max_topics: int = 5, push: bool = True) -> str | None:
     key = os.environ.get("GEMINI_API_KEY")
     model = os.environ.get("GEMINI_MODEL") or DEFAULT_MODEL
     from .queue import commit_and_push
+    skipped_without_storyboard: set = set()
     for _ in range(max_topics):
-        item = next_item()
+        item = next_item(exclude=skipped_without_storyboard)
         if not item:
             print("No pending topic.")
             return None
@@ -162,6 +163,11 @@ def plan(max_topics: int = 5, push: bool = True) -> str | None:
                 print(f"{qid}: using existing storyboard {_rel(path)}")
                 return _rel(path)
             _skip(qid, "existing storyboard invalid: " + "; ".join(rep.errors[:3]), push)
+            continue
+        if os.environ.get("KIDS_USE_GEMINI", "").lower() != "true":
+            # prepared-storyboard mode (default): never invent a storyboard at publish time
+            print(f"{qid}: no prepared storyboard, skipping it today (status stays pending).")
+            skipped_without_storyboard.add(qid)
             continue
         if not key:
             raise SystemExit("GEMINI_API_KEY is not set (needed to write storyboards for new topics).")
@@ -185,9 +191,9 @@ def plan(max_topics: int = 5, push: bool = True) -> str | None:
     return None
 
 
-def next_item() -> dict | None:
+def next_item(exclude=()) -> dict | None:
     for item in load_json(QUEUE_FILE)["queue"]:
-        if item["status"] == "pending":
+        if item["status"] == "pending" and item["id"] not in exclude:
             return item
     return None
 

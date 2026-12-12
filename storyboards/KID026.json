@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID026",
+  "category": "colors_shapes",
+  "template": "colors_shapes",
+  "episode": 26,
+  "topic": "മഞ്ഞ നിറം",
+  "title": "മഞ്ഞ നിറം",
+  "learning_objective": "Recognise the colour മഞ്ഞ.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "banana",
+      "kind": "object",
+      "procedural": "banana",
+      "prompt": "cute storybook illustration of a banana, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "മഞ്ഞ നിറം",
+      "subtitle": "നിറങ്ങൾ പഠിക്കാം",
+      "hero": "banana",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു നിറം പഠിക്കാം!"
+    },
+    {
+      "id": "colour",
+      "type": "color_reveal",
+      "color": "#FFD23F",
+      "name": "മഞ്ഞ",
+      "asset": "banana",
+      "narration": "ഇതാണ് മഞ്ഞ നിറം. എല്ലാവരും പറഞ്ഞേ, മഞ്ഞ!"
+    },
+    {
+      "id": "obj1",
+      "type": "object_reveal",
+      "asset": "banana",
+      "label": "വാഴപ്പഴം",
+      "narration": "ഇതാ വാഴപ്പഴം. പഴുത്ത വാഴപ്പഴം മഞ്ഞ നിറമാണ്."
+    },
+    {
+      "id": "obj2",
+      "type": "object_reveal",
+      "asset": "sun",
+      "label": "സൂര്യൻ",
+      "narration": "ആകാശത്തെ സൂര്യനും മഞ്ഞ നിറത്തിൽ തിളങ്ങുന്നു."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "മഞ്ഞ!",
+      "narration": "മഞ്ഞ! നിങ്ങളുടെ ചുറ്റും മഞ്ഞ നിറമുള്ള എന്തൊക്കെയുണ്ട്?"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+    }
+  ],
+  "facebook": {
+    "caption": "മഞ്ഞ നിറം 💛 വാഴപ്പഴവും സൂര്യനും മഞ്ഞയാണ്!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#നിറങ്ങൾ"
+    ]
+  }
+}

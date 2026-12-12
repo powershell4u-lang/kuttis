@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID059",
+  "category": "good_habits",
+  "template": "good_habit",
+  "episode": 59,
+  "topic": "നേരത്തെ ഉറങ്ങാം",
+  "title": "നേരത്തെ ഉറങ്ങാം",
+  "learning_objective": "Good habit: നേരത്തെ ഉറങ്ങാം.",
+  "characters": [
+    {
+      "id": "boy",
+      "name": "കണ്ണൻ",
+      "description": "cheerful boy with black hair",
+      "asset": "boy"
+    }
+  ],
+  "assets": [
+    {
+      "id": "boy",
+      "kind": "character",
+      "procedural": "boy",
+      "prompt": "cute storybook illustration of a boy, soft pastel colors, white background, no text",
+      "variants": [
+        "happy",
+        "sad"
+      ]
+    },
+    {
+      "id": "moon",
+      "kind": "object",
+      "procedural": "moon",
+      "prompt": "cute storybook illustration of a moon, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "story_intro",
+      "title": "നേരത്തെ ഉറങ്ങാം",
+      "background": "pastel",
+      "characters": [
+        "boy"
+      ],
+      "narration": "കുഞ്ഞുമക്കളേ, ഇതാണ് കണ്ണൻ. രാത്രിയായി."
+    },
+    {
+      "id": "talk",
+      "type": "character_dialogue",
+      "asset": "boy",
+      "text": "എനിക്ക് ഉറക്കം വരുന്നു!",
+      "narration": "കണ്ണൻ പറഞ്ഞു: എനിക്ക് ഉറക്കം വരുന്നു!"
+    },
+    {
+      "id": "object",
+      "type": "object_reveal",
+      "asset": "moon",
+      "label": "രാത്രി",
+      "narration": "ആകാശത്ത് അമ്പിളിമാമൻ വന്നു. ഉറങ്ങാൻ സമയമായി."
+    },
+    {
+      "id": "again",
+      "type": "story_scene",
+      "characters": [
+        "boy"
+      ],
+      "camera": "push",
+      "narration": "കണ്ണൻ പല്ല് തേച്ച് നേരത്തെ ഉറങ്ങാൻ കിടന്നു."
+    },
+    {
+      "id": "happy",
+      "type": "emotion_reveal",
+      "asset": "boy",
+      "emotion": "happy",
+      "narration": "രാവിലെ കണ്ണൻ ഉന്മേഷത്തോടെ എഴുന്നേറ്റു."
+    },
+    {
+      "id": "moral",
+      "type": "moral_message",
+      "text": "നേരത്തെ ഉറങ്ങാം, നേരത്തെ ഉണരാം",
+      "narration": "പൊന്നുമക്കളേ, നേരത്തെ ഉറങ്ങിയാൽ നമുക്ക് നല്ല ഉന്മേഷം കിട്ടും, കേട്ടോ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "നേരത്തെ ഉറങ്ങാം 🌙 കുഞ്ഞുങ്ങൾക്ക് നല്ലൊരു ശീലം.",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#നല്ലശീലങ്ങൾ"
+    ]
+  }
+}

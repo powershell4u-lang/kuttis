@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID051",
+  "category": "malayalam_story",
+  "template": "moral_story",
+  "episode": 51,
+  "topic": "ചിന്നുവും പൂമ്പാറ്റയും",
+  "title": "ചിന്നുവും പൂമ്പാറ്റയും",
+  "learning_objective": "Be kind to all living things.",
+  "characters": [
+    {
+      "id": "girl",
+      "name": "ചിന്നു",
+      "description": "cute girl",
+      "asset": "girl"
+    }
+  ],
+  "assets": [
+    {
+      "id": "girl",
+      "kind": "character",
+      "procedural": "girl",
+      "prompt": "cute storybook illustration of a girl, soft pastel colors, white background, no text",
+      "variants": [
+        "happy",
+        "surprised"
+      ]
+    },
+    {
+      "id": "flower",
+      "kind": "prop",
+      "procedural": "flower",
+      "prompt": "cute storybook illustration of a flower, soft pastel colors, white background, no text"
+    },
+    {
+      "id": "butterfly",
+      "kind": "prop",
+      "procedural": "butterfly",
+      "prompt": "cute storybook illustration of a butterfly, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "story_intro",
+      "title": "ചിന്നുവും പൂമ്പാറ്റയും",
+      "background": "meadow",
+      "characters": [
+        "girl"
+      ],
+      "positions": [
+        "left"
+      ],
+      "props": [
+        {
+          "asset": "flower",
+          "x": 2.6,
+          "scale": 0.7
+        }
+      ],
+      "narration": "കുഞ്ഞുമക്കളേ, ഒരു കഥ കേൾക്കാം. ചിന്നു പൂന്തോട്ടത്തിൽ കളിക്കുകയായിരുന്നു."
+    },
+    {
+      "id": "see",
+      "type": "emotion_reveal",
+      "asset": "girl",
+      "emotion": "surprised",
+      "narration": "അപ്പോൾ ചിന്നു ഒരു ഭംഗിയുള്ള പൂമ്പാറ്റയെ കണ്ടു."
+    },
+    {
+      "id": "fly",
+      "type": "environment_transition",
+      "background": "meadow",
+      "props": [
+        {
+          "asset": "butterfly",
+          "x": 1.2,
+          "scale": 0.5
+        }
+      ],
+      "narration": "പൂമ്പാറ്റ പൂവിൽ നിന്ന് പൂവിലേക്ക് പാറി നടന്നു."
+    },
+    {
+      "id": "want",
+      "type": "character_dialogue",
+      "asset": "girl",
+      "text": "ഞാൻ പിടിക്കട്ടെ?",
+      "narration": "ചിന്നു ആലോചിച്ചു: ഞാൻ പൂമ്പാറ്റയെ പിടിക്കട്ടെ?"
+    },
+    {
+      "id": "no",
+      "type": "character_dialogue",
+      "asset": "girl",
+      "text": "വേണ്ട, പാറി നടക്കട്ടെ!",
+      "narration": "പിന്നെ ചിന്നു പറഞ്ഞു: വേണ്ട, പൂമ്പാറ്റ സന്തോഷമായി പാറി നടക്കട്ടെ!"
+    },
+    {
+      "id": "happy",
+      "type": "emotion_reveal",
+      "asset": "girl",
+      "emotion": "happy",
+      "narration": "പൂമ്പാറ്റ ചിന്നുവിന്റെ ചുറ്റും പാറി. ചിന്നുവിന് സന്തോഷമായി."
+    },
+    {
+      "id": "moral",
+      "type": "moral_message",
+      "text": "എല്ലാ ജീവികളെയും സ്നേഹിക്കാം",
+      "narration": "പൊന്നുമക്കളേ, പൂമ്പാറ്റയെയും എല്ലാ കുഞ്ഞു ജീവികളെയും നമ്മൾ സ്നേഹിക്കണം, കേട്ടോ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ചിന്നുവും പൂമ്പാറ്റയും 🦋 എല്ലാ ജീവികളെയും സ്നേഹിക്കാം!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#കുട്ടിക്കഥകൾ"
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID066",
+  "category": "fruits_vegetables",
+  "template": "animal_intro",
+  "episode": 66,
+  "topic": "കൈതച്ചക്ക",
+  "title": "കൈതച്ചക്ക",
+  "learning_objective": "Get to know: pineapple.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "pineapple",
+      "kind": "object",
+      "procedural": "pineapple",
+      "prompt": "cute storybook illustration of a pineapple, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "കൈതച്ചക്ക",
+      "subtitle": "നമുക്ക് പരിചയപ്പെടാം",
+      "hero": "pineapple",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് ഒരു രസമുള്ള പഴം പരിചയപ്പെടാം!"
+    },
+    {
+      "id": "name",
+      "type": "object_reveal",
+      "asset": "pineapple",
+      "label": "കൈതച്ചക്ക",
+      "narration": "ഇതാണ് കൈതച്ചക്ക. ഇതിനെ പൈനാപ്പിൾ എന്നും പറയും."
+    },
+    {
+      "id": "fact",
+      "type": "object_reveal",
+      "asset": "pineapple",
+      "label": "മുകളിൽ ഇലകൾ",
+      "narration": "കൈതച്ചക്കയുടെ മുകളിൽ പച്ച ഇലകൾ ഉണ്ട്. ഉള്ളിൽ മഞ്ഞ, നല്ല മധുരം."
+    },
+    {
+      "id": "answer",
+      "type": "answer_reveal",
+      "asset": "pineapple",
+      "text": "കൈതച്ചക്ക",
+      "narration": "മുകളിൽ ഇലകളുള്ള ഈ പഴം ഏതാ? കൈതച്ചക്ക!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "മിടുക്കർ!",
+      "narration": "ആഹാ, മിടുക്കർ! കൈതച്ചക്ക ഇഷ്ടമാണോ?"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+    }
+  ],
+  "facebook": {
+    "caption": "കൈതച്ചക്ക 🍍 മുകളിൽ ഇലകളുള്ള മധുരമുള്ള പഴം!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#പഴങ്ങൾ"
+    ]
+  }
+}

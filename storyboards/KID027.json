@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID027",
+  "category": "moral_story",
+  "template": "moral_story",
+  "episode": 27,
+  "topic": "പങ്കുവയ്ക്കുന്ന അപ്പു",
+  "title": "പങ്കുവയ്ക്കുന്ന അപ്പു",
+  "learning_objective": "Sharing makes everyone happy.",
+  "characters": [
+    {
+      "id": "boy",
+      "name": "അപ്പു",
+      "description": "cute boy",
+      "asset": "boy"
+    },
+    {
+      "id": "girl",
+      "name": "ചിന്നു",
+      "description": "cute girl",
+      "asset": "girl"
+    }
+  ],
+  "assets": [
+    {
+      "id": "boy",
+      "kind": "character",
+      "procedural": "boy",
+      "prompt": "cute storybook illustration of a boy, soft pastel colors, white background, no text",
+      "variants": [
+        "happy"
+      ]
+    },
+    {
+      "id": "girl",
+      "kind": "character",
+      "procedural": "girl",
+      "prompt": "cute storybook illustration of a girl, soft pastel colors, white background, no text",
+      "variants": [
+        "sad",
+        "happy"
+      ]
+    },
+    {
+      "id": "mango",
+      "kind": "prop",
+      "procedural": "mango",
+      "prompt": "cute storybook illustration of a mango, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "story_intro",
+      "title": "പങ്കുവയ്ക്കുന്ന അപ്പു",
+      "background": "meadow",
+      "characters": [
+        "boy"
+      ],
+      "positions": [
+        "left"
+      ],
+      "props": [
+        {
+          "asset": "mango",
+          "x": 0.6,
+          "scale": 0.5
+        }
+      ],
+      "narration": "കുഞ്ഞുമക്കളേ, ഒരു കഥ കേൾക്കാം. അപ്പുവിന് അമ്മ രണ്ടു മാമ്പഴം കൊടുത്തു."
+    },
+    {
+      "id": "chinnu",
+      "type": "character_enter",
+      "asset": "girl",
+      "position": "right",
+      "narration": "അപ്പോൾ കൂട്ടുകാരി ചിന്നു വന്നു."
+    },
+    {
+      "id": "sad",
+      "type": "emotion_reveal",
+      "asset": "girl",
+      "emotion": "sad",
+      "narration": "ചിന്നുവിന്റെ കയ്യിൽ ഒന്നും ഇല്ലായിരുന്നു. ചിന്നുവിന് ചെറിയ സങ്കടം."
+    },
+    {
+      "id": "share",
+      "type": "character_dialogue",
+      "asset": "boy",
+      "text": "ഇതാ, ഒരെണ്ണം നിനക്ക്!",
+      "narration": "അപ്പു പറഞ്ഞു: ചിന്നൂ, ഇതാ ഒരു മാമ്പഴം നിനക്ക്!"
+    },
+    {
+      "id": "happy",
+      "type": "emotion_reveal",
+      "asset": "girl",
+      "emotion": "happy",
+      "narration": "ചിന്നുവിന് വലിയ സന്തോഷമായി. ചിന്നു നന്ദി പറഞ്ഞു."
+    },
+    {
+      "id": "both",
+      "type": "story_scene",
+      "characters": [
+        "boy",
+        "girl"
+      ],
+      "caption": "ഒന്നിച്ച് കഴിക്കാം",
+      "narration": "രണ്ടുപേരും ഒന്നിച്ചിരുന്ന് മാമ്പഴം കഴിച്ചു. എന്ത് മധുരം!"
+    },
+    {
+      "id": "moral",
+      "type": "moral_message",
+      "text": "പങ്കുവയ്ക്കുമ്പോൾ സന്തോഷം കൂടും",
+      "narration": "പൊന്നുമക്കളേ, പങ്കുവയ്ക്കുമ്പോൾ എല്ലാവർക്കും സന്തോഷം കൂടും, കേട്ടോ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "പങ്കുവയ്ക്കുന്ന അപ്പു 🥭 പങ്കുവയ്ക്കുമ്പോൾ സന്തോഷം ഇരട്ടിയാകും!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#കുട്ടിക്കഥകൾ"
+    ]
+  }
+}

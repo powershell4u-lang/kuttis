@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID084",
+  "category": "malayalam_alphabet",
+  "template": "malayalam_alphabet",
+  "episode": 84,
+  "topic": "ഈ — ഈച്ച",
+  "title": "ഈ — ഈച്ച",
+  "learning_objective": "Recognise the letter 'ഈ' through the word 'ഈച്ച'.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "fly",
+      "kind": "object",
+      "procedural": "fly",
+      "prompt": "cute storybook illustration of a fly, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "ഈ — ഈച്ച",
+      "subtitle": "അക്ഷരം പഠിക്കാം",
+      "hero": "fly",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു പുതിയ അക്ഷരം പഠിക്കാം!"
+    },
+    {
+      "id": "letter",
+      "type": "letter_reveal",
+      "letter": "ഈ",
+      "asset": "fly",
+      "narration": "ഇതാണ് ഈ. ഈ എന്ന അക്ഷരം. എല്ലാവരും ഒന്നിച്ചു പറഞ്ഞേ, ഈ!"
+    },
+    {
+      "id": "word",
+      "type": "word_reveal",
+      "word": "ഈച്ച",
+      "asset": "fly",
+      "highlight": "ഈ",
+      "narration": "ഈ കൊണ്ട് തുടങ്ങുന്ന വാക്ക് നോക്കൂ. ഈച്ച. ഈ, ഈച്ച."
+    },
+    {
+      "id": "object",
+      "type": "object_reveal",
+      "asset": "fly",
+      "label": "ഈച്ച",
+      "narration": "ഇതാണ് ഈച്ച. ഈച്ച ഭക്ഷണത്തിൽ ഇരുന്നാൽ അസുഖം വരും. അതുകൊണ്ട് ഭക്ഷണം മൂടി വയ്ക്കണം."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ഈ — ഈച്ച",
+      "narration": "ഈ, ഈച്ച! ഒന്നുകൂടി പറഞ്ഞേ. ഈ, ഈച്ച! മിടുക്കർ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ഈ — ഈച്ച ഇന്നത്തെ അക്ഷരം 'ഈ'. ഭക്ഷണം മൂടി വയ്ക്കാനും ഓർമ്മിപ്പിക്കാം!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#അക്ഷരമാല"
+    ]
+  }
+}

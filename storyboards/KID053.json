@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID053",
+  "category": "animals_birds",
+  "template": "animal_intro",
+  "episode": 53,
+  "topic": "താറാവ്",
+  "title": "താറാവ്",
+  "learning_objective": "Get to know: duck.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "duck",
+      "kind": "character",
+      "procedural": "duck",
+      "prompt": "cute storybook illustration of a duck, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "താറാവ്",
+      "subtitle": "നമുക്ക് പരിചയപ്പെടാം",
+      "hero": "duck",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് ഒരു മഞ്ഞ കൂട്ടുകാരിയെ പരിചയപ്പെടാം!"
+    },
+    {
+      "id": "name",
+      "type": "object_reveal",
+      "asset": "duck",
+      "label": "താറാവ്",
+      "narration": "ഇതാണ് താറാവ്. താറാവ് ക്വാക്ക് ക്വാക്ക് എന്ന് കരയും."
+    },
+    {
+      "id": "fact",
+      "type": "object_reveal",
+      "asset": "duck",
+      "label": "വെള്ളത്തിൽ നീന്തും",
+      "narration": "താറാവിന് വെള്ളത്തിൽ നീന്താൻ വലിയ ഇഷ്ടമാണ്."
+    },
+    {
+      "id": "answer",
+      "type": "answer_reveal",
+      "asset": "duck",
+      "text": "താറാവ്",
+      "narration": "ക്വാക്ക് ക്വാക്ക് എന്ന് കരയുന്നത് ആരാ? താറാവ്!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "മിടുക്കർ!",
+      "narration": "ആഹാ, മിടുക്കർ! താറാവിനെ ഇഷ്ടമായോ?"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+    }
+  ],
+  "facebook": {
+    "caption": "താറാവ് 🦆 വെള്ളത്തിൽ നീന്തുന്ന കൂട്ടുകാരി!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#മൃഗങ്ങൾ"
+    ]
+  }
+}

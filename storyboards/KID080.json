@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID080",
+  "category": "malayalam_alphabet",
+  "template": "malayalam_alphabet",
+  "episode": 80,
+  "topic": "ഒ — ഒട്ടകം",
+  "title": "ഒ — ഒട്ടകം",
+  "learning_objective": "Recognise the letter 'ഒ' through the word 'ഒട്ടകം'.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "camel",
+      "kind": "object",
+      "procedural": "camel",
+      "prompt": "cute storybook illustration of a camel, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "ഒ — ഒട്ടകം",
+      "subtitle": "അക്ഷരം പഠിക്കാം",
+      "hero": "camel",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു പുതിയ അക്ഷരം പഠിക്കാം!"
+    },
+    {
+      "id": "letter",
+      "type": "letter_reveal",
+      "letter": "ഒ",
+      "asset": "camel",
+      "narration": "ഇതാണ് ഒ. ഒ എന്ന അക്ഷരം. എല്ലാവരും ഒന്നിച്ചു പറഞ്ഞേ, ഒ!"
+    },
+    {
+      "id": "word",
+      "type": "word_reveal",
+      "word": "ഒട്ടകം",
+      "asset": "camel",
+      "highlight": "ഒ",
+      "narration": "ഒ കൊണ്ട് തുടങ്ങുന്ന വാക്ക് നോക്കൂ. ഒട്ടകം. ഒ, ഒട്ടകം."
+    },
+    {
+      "id": "object",
+      "type": "object_reveal",
+      "asset": "camel",
+      "label": "ഒട്ടകം",
+      "narration": "ഇതാണ് ഒട്ടകം. ഒട്ടകത്തിന്റെ മുതുകിൽ പൂഞ്ഞ ഉണ്ട്. ഒട്ടകം മരുഭൂമിയിൽ ജീവിക്കും."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ഒ — ഒട്ടകം",
+      "narration": "ഒ, ഒട്ടകം! ഒന്നുകൂടി പറഞ്ഞേ. ഒ, ഒട്ടകം! മിടുക്കർ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ഒ — ഒട്ടകം 🐫 ഇന്നത്തെ അക്ഷരം 'ഒ'.",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#അക്ഷരമാല"
+    ]
+  }
+}

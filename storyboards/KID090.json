@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID090",
+  "category": "fruits_vegetables",
+  "template": "animal_intro",
+  "episode": 90,
+  "topic": "ആപ്പിൾ",
+  "title": "ആപ്പിൾ",
+  "learning_objective": "Get to know: apple.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "apple",
+      "kind": "object",
+      "procedural": "apple",
+      "prompt": "cute storybook illustration of a apple, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "ആപ്പിൾ",
+      "subtitle": "നമുക്ക് പരിചയപ്പെടാം",
+      "hero": "apple",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് ഒരു ചുവന്ന പഴം പരിചയപ്പെടാം!"
+    },
+    {
+      "id": "name",
+      "type": "object_reveal",
+      "asset": "apple",
+      "label": "ആപ്പിൾ",
+      "narration": "ഇതാണ് ആപ്പിൾ. ആപ്പിളിന് ചുവപ്പ് നിറമാണ്."
+    },
+    {
+      "id": "fact",
+      "type": "object_reveal",
+      "asset": "apple",
+      "label": "ദിവസവും ഒരു പഴം",
+      "narration": "ആപ്പിൾ കടിച്ചു കഴിക്കാൻ നല്ല രസമാണ്. പഴങ്ങൾ കഴിച്ചാൽ നല്ല ആരോഗ്യം കിട്ടും."
+    },
+    {
+      "id": "answer",
+      "type": "answer_reveal",
+      "asset": "apple",
+      "text": "ആപ്പിൾ",
+      "narration": "ചുവന്ന ഈ പഴം ഏതാ? ആപ്പിൾ!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "മിടുക്കർ!",
+      "narration": "ആഹാ, മിടുക്കർ! ആപ്പിൾ ഇഷ്ടമാണോ?"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ആപ്പിൾ 🍎 ചുവന്ന രുചിയുള്ള പഴം!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#പഴങ്ങൾ"
+    ]
+  }
+}

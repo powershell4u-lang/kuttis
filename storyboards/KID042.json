@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID042",
+  "category": "animals_birds",
+  "template": "animal_intro",
+  "episode": 42,
+  "topic": "തത്ത",
+  "title": "തത്ത",
+  "learning_objective": "Get to know: parrot.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "parrot",
+      "kind": "character",
+      "procedural": "parrot",
+      "prompt": "cute storybook illustration of a parrot, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "തത്ത",
+      "subtitle": "നമുക്ക് പരിചയപ്പെടാം",
+      "hero": "parrot",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് ഒരു പച്ച പക്ഷിയെ പരിചയപ്പെടാം!"
+    },
+    {
+      "id": "name",
+      "type": "object_reveal",
+      "asset": "parrot",
+      "label": "തത്ത",
+      "narration": "ഇതാണ് തത്ത. തത്തയ്ക്ക് പച്ച നിറവും ചുവന്ന കൊക്കും ഉണ്ട്."
+    },
+    {
+      "id": "fact",
+      "type": "object_reveal",
+      "asset": "parrot",
+      "label": "സംസാരിക്കുന്ന പക്ഷി",
+      "narration": "തത്ത നമ്മൾ പറയുന്നത് കേട്ട് തിരിച്ചു പറയും!"
+    },
+    {
+      "id": "answer",
+      "type": "answer_reveal",
+      "asset": "parrot",
+      "text": "തത്ത",
+      "narration": "പച്ച നിറമുള്ള ഈ പക്ഷി ഏതാ? തത്ത!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "മിടുക്കർ!",
+      "narration": "ആഹാ, മിടുക്കർ! തത്തമ്മേ, പൂച്ച പൂച്ച!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "കുഞ്ഞുങ്ങൾക്കായി പേജ് ഫോളോ ചെയ്യൂ. നാളെ കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "തത്ത 🦜 പച്ച നിറമുള്ള മിടുക്കി പക്ഷി!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#മൃഗങ്ങൾ"
+    ]
+  }
+}

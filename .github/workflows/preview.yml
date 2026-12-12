@@ -1,0 +1,82 @@
+name: Kids - Preview Batch
+# Render several storyboards in parallel to check how they look. Nothing touches the queue or Facebook.
+# Uses the free Edge voice by default (visual check); pick "sarvam" to hear the real voice (uses credit).
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Queue ids, comma separated (e.g. KID004,KID006,KID010)"
+        required: true
+      voice:
+        description: "Voice for the preview"
+        type: choice
+        options: [edge, sarvam]
+        default: edge
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: ubuntu-24.04
+    outputs:
+      ids: ${{ steps.ids.outputs.ids }}
+    steps:
+      - id: ids
+        env:
+          IDS: ${{ inputs.ids }}
+        run: |
+          python3 -c "import json,os,re; ids=[i.strip().upper() for i in os.environ['IDS'].split(',') if re.fullmatch(r'\s*KID\d{3}\s*', i)]; print('ids='+json.dumps(ids))" >> "$GITHUB_OUTPUT"
+
+  preview:
+    needs: setup
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        id: ${{ fromJson(needs.setup.outputs.ids) }}
+    env:
+      PYTHONUNBUFFERED: "1"
+      PYTHONIOENCODING: "utf-8"
+      KIDS_TTS_PROVIDER: ${{ inputs.voice }}
+      SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        id: python
+        with:
+          python-version: "3.11"
+      - name: System packages
+        run: |
+          PKGS="ffmpeg libcairo2-dev libpango1.0-dev pkg-config libsndfile1"
+          MISSING=$(for p in $PKGS; do dpkg-query -W -f='${Status}' $p 2>/dev/null | grep -q "install ok installed" || echo $p; done)
+          if [ -n "$MISSING" ]; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends $MISSING; fi
+      - name: Restore Python environment
+        id: venv
+        uses: actions/cache@v4
+        with:
+          path: .venv
+          key: kids-venv-ubuntu2404-${{ runner.arch }}-${{ steps.python.outputs.python-version }}-${{ hashFiles('requirements.txt') }}-v1
+      - name: Install Python dependencies
+        if: steps.venv.outputs.cache-hit != 'true'
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install -r requirements.txt
+      - run: echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+      - name: Render ${{ matrix.id }}
+        run: |
+          SB=$(ls storyboards/${{ matrix.id }}*.json | head -n 1)
+          for step in validate assets narrate render merge verify frames; do
+            python -m kids.pipeline $step "$SB" --no-queue
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-${{ matrix.id }}
+          path: |
+            build/${{ matrix.id }}/final.mp4
+            build/${{ matrix.id }}/contact_sheet.png
+            build/${{ matrix.id }}/report.json
+          retention-days: 7

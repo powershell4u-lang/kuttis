@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID037",
+  "category": "numbers_counting",
+  "template": "counting_lesson",
+  "episode": 37,
+  "topic": "ഏഴ് നക്ഷത്രങ്ങൾ എണ്ണാം",
+  "title": "ഏഴ് നക്ഷത്രങ്ങൾ എണ്ണാം",
+  "learning_objective": "Count from one to 7.",
+  "characters": [],
+  "assets": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "ഏഴ് നക്ഷത്രങ്ങൾ",
+      "subtitle": "എണ്ണാം",
+      "hero": "star_badge",
+      "narration": "ചക്കരക്കുട്ടികളേ, നമുക്ക് ഇന്ന് നക്ഷത്രങ്ങൾ എണ്ണിനോക്കാം!"
+    },
+    {
+      "id": "intro",
+      "type": "object_reveal",
+      "asset": "star_badge",
+      "label": "നക്ഷത്രം",
+      "narration": "ഇതാ ഒരു ചിരിക്കുന്ന നക്ഷത്രം! മിന്നി മിന്നി തിളങ്ങുന്നു."
+    },
+    {
+      "id": "count1",
+      "type": "object_counting",
+      "asset": "star_badge",
+      "count": 7,
+      "sync": [
+        "ഒന്ന്",
+        "രണ്ട്",
+        "മൂന്ന്",
+        "നാല്",
+        "അഞ്ച്",
+        "ആറ്",
+        "ഏഴ്"
+      ],
+      "narration": "നമുക്ക് പതുക്കെ എണ്ണാം. ഒന്ന്, രണ്ട്, മൂന്ന്, നാല്, അഞ്ച്, ആറ്, ഏഴ്."
+    },
+    {
+      "id": "count2",
+      "type": "object_counting",
+      "asset": "star_badge",
+      "count": 7,
+      "sync": [
+        "ഒന്ന്",
+        "രണ്ട്",
+        "മൂന്ന്",
+        "നാല്",
+        "അഞ്ച്",
+        "ആറ്",
+        "ഏഴ്"
+      ],
+      "narration": "ഇനി എല്ലാവരും കൂടെ ഉറക്കെ പറഞ്ഞേ! ഒന്ന്, രണ്ട്, മൂന്ന്, നാല്, അഞ്ച്, ആറ്, ഏഴ്!"
+    },
+    {
+      "id": "total",
+      "type": "number_reveal",
+      "number": 7,
+      "word": "ഏഴ്",
+      "asset": "star_badge",
+      "narration": "ആകെ ഏഴ് നക്ഷത്രങ്ങൾ! ഏഴ്!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ശബാഷ്!",
+      "narration": "ആഹാ, എത്ര നന്നായി എണ്ണി! മിടുക്കർ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ഏഴ് നക്ഷത്രങ്ങൾ എണ്ണാം ⭐ കുട്ടികളോടൊപ്പം ഏഴ് വരെ എണ്ണൂ!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#എണ്ണാം"
+    ]
+  }
+}

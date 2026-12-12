@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID012",
+  "category": "good_habits",
+  "template": "good_habit",
+  "episode": 12,
+  "topic": "രാവിലെ പല്ല് തേക്കാം",
+  "title": "രാവിലെ പല്ല് തേക്കാം",
+  "learning_objective": "Good habit: രാവിലെ പല്ല് തേക്കാം.",
+  "characters": [
+    {
+      "id": "boy",
+      "name": "കണ്ണൻ",
+      "description": "cheerful boy with black hair",
+      "asset": "boy"
+    }
+  ],
+  "assets": [
+    {
+      "id": "boy",
+      "kind": "character",
+      "procedural": "boy",
+      "prompt": "cute storybook illustration of a boy, soft pastel colors, white background, no text",
+      "variants": [
+        "happy",
+        "sad"
+      ]
+    },
+    {
+      "id": "toothbrush",
+      "kind": "object",
+      "procedural": "toothbrush",
+      "prompt": "cute storybook illustration of a toothbrush, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "story_intro",
+      "title": "രാവിലെ പല്ല് തേക്കാം",
+      "background": "pastel",
+      "characters": [
+        "boy"
+      ],
+      "narration": "കുഞ്ഞുമക്കളേ, ഇതാണ് നമ്മുടെ കണ്ണൻ. കണ്ണൻ രാവിലെ എഴുന്നേറ്റു."
+    },
+    {
+      "id": "talk",
+      "type": "character_dialogue",
+      "asset": "boy",
+      "text": "ഞാൻ പല്ല് തേക്കട്ടെ!",
+      "narration": "കണ്ണൻ പറഞ്ഞു: ഞാൻ പല്ല് തേക്കാൻ പോകുന്നു!"
+    },
+    {
+      "id": "object",
+      "type": "object_reveal",
+      "asset": "toothbrush",
+      "label": "ടൂത്ത് ബ്രഷ്",
+      "narration": "ഇതാ ടൂത്ത് ബ്രഷ്. കുറച്ചു പേസ്റ്റ് വെച്ച് പതുക്കെ പല്ല് തേക്കണം."
+    },
+    {
+      "id": "again",
+      "type": "story_scene",
+      "characters": [
+        "boy"
+      ],
+      "camera": "push",
+      "narration": "മുകളിലും താഴെയും നന്നായി തേച്ചു. പിന്നെ വായ കഴുകി."
+    },
+    {
+      "id": "happy",
+      "type": "emotion_reveal",
+      "asset": "boy",
+      "emotion": "happy",
+      "narration": "ആഹാ! കണ്ണന്റെ പല്ലുകൾ നല്ല വെളുത്ത് തിളങ്ങുന്നു."
+    },
+    {
+      "id": "moral",
+      "type": "moral_message",
+      "text": "രാവിലെയും രാത്രിയും പല്ല് തേക്കാം",
+      "narration": "പൊന്നുമക്കളേ, രാവിലെയും രാത്രിയും പല്ല് തേക്കണം, കേട്ടോ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "കുഞ്ഞുങ്ങൾക്കായി പേജ് ഫോളോ ചെയ്യൂ. നാളെ കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "രാവിലെ പല്ല് തേക്കാം 🪥 കുഞ്ഞുങ്ങൾക്ക് നല്ലൊരു ശീലം.",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#നല്ലശീലങ്ങൾ"
+    ]
+  }
+}

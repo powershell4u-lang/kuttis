@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID058",
+  "category": "colors_shapes",
+  "template": "colors_shapes",
+  "episode": 58,
+  "topic": "ത്രികോണം",
+  "title": "ത്രികോണം",
+  "learning_objective": "Recognise the shape triangle.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "watermelon",
+      "kind": "object",
+      "procedural": "watermelon",
+      "prompt": "cute storybook illustration of a watermelon, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "ത്രികോണം",
+      "subtitle": "ആകൃതികൾ പഠിക്കാം",
+      "hero": "watermelon",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു ആകൃതി പഠിക്കാം!"
+    },
+    {
+      "id": "shape",
+      "type": "shape_reveal",
+      "shape": "triangle",
+      "name": "ത്രികോണം",
+      "color": "#7BD389",
+      "narration": "ഇതാണ് ത്രികോണം. ത്രികോണത്തിന് മൂന്ന് വശങ്ങൾ ഉണ്ട്. എല്ലാവരും പറഞ്ഞേ, ത്രികോണം!"
+    },
+    {
+      "id": "obj",
+      "type": "object_reveal",
+      "asset": "watermelon",
+      "label": "തണ്ണിമത്തൻ",
+      "narration": "നോക്കൂ, ഈ തണ്ണിമത്തൻ കഷണവും ത്രികോണം പോലെയാണ്."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ത്രികോണം!",
+      "narration": "ത്രികോണം! ഒന്ന്, രണ്ട്, മൂന്ന് വശങ്ങൾ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "കുഞ്ഞുങ്ങൾക്കായി പേജ് ഫോളോ ചെയ്യൂ. നാളെ കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ത്രികോണം 🔺 മൂന്ന് വശങ്ങളുള്ള ആകൃതി!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#നിറങ്ങൾ"
+    ]
+  }
+}

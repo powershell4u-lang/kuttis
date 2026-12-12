@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID054",
+  "category": "fruits_vegetables",
+  "template": "animal_intro",
+  "episode": 54,
+  "topic": "തക്കാളി",
+  "title": "തക്കാളി",
+  "learning_objective": "Get to know: tomato.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "tomato",
+      "kind": "object",
+      "procedural": "tomato",
+      "prompt": "cute storybook illustration of a tomato, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "തക്കാളി",
+      "subtitle": "നമുക്ക് പരിചയപ്പെടാം",
+      "hero": "tomato",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് ഒരു ചുവന്ന പച്ചക്കറി പരിചയപ്പെടാം!"
+    },
+    {
+      "id": "name",
+      "type": "object_reveal",
+      "asset": "tomato",
+      "label": "തക്കാളി",
+      "narration": "ഇതാണ് തക്കാളി. പഴുത്ത തക്കാളി ചുവപ്പാണ്."
+    },
+    {
+      "id": "fact",
+      "type": "object_reveal",
+      "asset": "tomato",
+      "label": "കറിക്ക് രുചി",
+      "narration": "അമ്മ കറിയിൽ തക്കാളി ഇടും. കറിക്ക് നല്ല രുചി കിട്ടും."
+    },
+    {
+      "id": "answer",
+      "type": "answer_reveal",
+      "asset": "tomato",
+      "text": "തക്കാളി",
+      "narration": "ചുവന്ന് ഉരുണ്ട ഇത് ഏതാ? തക്കാളി!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "മിടുക്കർ!",
+      "narration": "ആഹാ, മിടുക്കർ! തക്കാളി ഇഷ്ടമാണോ?"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "കുഞ്ഞുങ്ങൾക്കായി പേജ് ഫോളോ ചെയ്യൂ. നാളെ കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "തക്കാളി 🍅 ചുവന്ന് ഉരുണ്ട പച്ചക്കറി!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#പഴങ്ങൾ"
+    ]
+  }
+}

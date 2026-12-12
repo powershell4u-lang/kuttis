@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID025",
+  "category": "numbers_counting",
+  "template": "counting_lesson",
+  "episode": 25,
+  "topic": "ആറ് മീനുകൾ എണ്ണാം",
+  "title": "ആറ് മീനുകൾ എണ്ണാം",
+  "learning_objective": "Count from one to 6.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "fish",
+      "kind": "object",
+      "procedural": "fish",
+      "prompt": "cute storybook illustration of a fish, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "ആറ് മീനുകൾ",
+      "subtitle": "എണ്ണാം",
+      "hero": "fish",
+      "narration": "ചക്കരക്കുട്ടികളേ, നമുക്ക് ഇന്ന് മീനുകൾ എണ്ണിനോക്കാം!"
+    },
+    {
+      "id": "intro",
+      "type": "object_reveal",
+      "asset": "fish",
+      "label": "മീൻ",
+      "narration": "ഇതാ ഒരു കുഞ്ഞു മീൻ! മീൻ വെള്ളത്തിൽ നീന്തി നടക്കും."
+    },
+    {
+      "id": "count1",
+      "type": "object_counting",
+      "asset": "fish",
+      "count": 6,
+      "sync": [
+        "ഒന്ന്",
+        "രണ്ട്",
+        "മൂന്ന്",
+        "നാല്",
+        "അഞ്ച്",
+        "ആറ്"
+      ],
+      "narration": "നമുക്ക് പതുക്കെ എണ്ണാം. ഒന്ന്, രണ്ട്, മൂന്ന്, നാല്, അഞ്ച്, ആറ്."
+    },
+    {
+      "id": "count2",
+      "type": "object_counting",
+      "asset": "fish",
+      "count": 6,
+      "sync": [
+        "ഒന്ന്",
+        "രണ്ട്",
+        "മൂന്ന്",
+        "നാല്",
+        "അഞ്ച്",
+        "ആറ്"
+      ],
+      "narration": "ഇനി എല്ലാവരും കൂടെ ഉറക്കെ പറഞ്ഞേ! ഒന്ന്, രണ്ട്, മൂന്ന്, നാല്, അഞ്ച്, ആറ്!"
+    },
+    {
+      "id": "total",
+      "type": "number_reveal",
+      "number": 6,
+      "word": "ആറ്",
+      "asset": "fish",
+      "narration": "ആകെ ആറ് മീനുകൾ! ആറ്!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ശബാഷ്!",
+      "narration": "ആഹാ, എത്ര നന്നായി എണ്ണി! മിടുക്കർ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ആറ് മീനുകൾ എണ്ണാം 🐟 കുട്ടികളോടൊപ്പം ആറ് വരെ എണ്ണൂ!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#എണ്ണാം"
+    ]
+  }
+}

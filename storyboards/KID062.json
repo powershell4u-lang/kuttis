@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID062",
+  "category": "colors_shapes",
+  "template": "colors_shapes",
+  "episode": 62,
+  "topic": "നീല നിറം",
+  "title": "നീല നിറം",
+  "learning_objective": "Recognise the colour നീല.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "book",
+      "kind": "object",
+      "procedural": "book",
+      "prompt": "cute storybook illustration of a book, soft pastel colors, white background, no text"
+    },
+    {
+      "id": "water_glass",
+      "kind": "object",
+      "procedural": "water_glass",
+      "prompt": "cute storybook illustration of a water glass, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "നീല നിറം",
+      "subtitle": "നിറങ്ങൾ പഠിക്കാം",
+      "hero": "book",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു നിറം പഠിക്കാം!"
+    },
+    {
+      "id": "colour",
+      "type": "color_reveal",
+      "color": "#3E7CC9",
+      "name": "നീല",
+      "asset": "book",
+      "narration": "ഇതാണ് നീല നിറം. എല്ലാവരും പറഞ്ഞേ, നീല!"
+    },
+    {
+      "id": "obj1",
+      "type": "object_reveal",
+      "asset": "book",
+      "label": "പുസ്തകം",
+      "narration": "ഇതാ ഒരു പുസ്തകം. ഇതിന്റെ പുറംചട്ട നീല നിറമാണ്."
+    },
+    {
+      "id": "obj2",
+      "type": "object_reveal",
+      "asset": "water_glass",
+      "label": "വെള്ളം",
+      "narration": "ഗ്ലാസിലെ വെള്ളവും ഇളം നീല നിറത്തിൽ കാണാം."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "നീല!",
+      "narration": "നീല! ആകാശത്തിന്റെ നിറവും നീലയാണ്!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "നീല നിറം 💙 ആകാശത്തിന്റെ നിറം!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#നിറങ്ങൾ"
+    ]
+  }
+}

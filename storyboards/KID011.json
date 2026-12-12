@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID011",
+  "category": "colors_shapes",
+  "template": "colors_shapes",
+  "episode": 11,
+  "topic": "ചുവപ്പ് നിറം",
+  "title": "ചുവപ്പ് നിറം",
+  "learning_objective": "Recognise the colour ചുവപ്പ്.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "tomato",
+      "kind": "object",
+      "procedural": "tomato",
+      "prompt": "cute storybook illustration of a tomato, soft pastel colors, white background, no text"
+    },
+    {
+      "id": "apple",
+      "kind": "object",
+      "procedural": "apple",
+      "prompt": "cute storybook illustration of a apple, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "ചുവപ്പ് നിറം",
+      "subtitle": "നിറങ്ങൾ പഠിക്കാം",
+      "hero": "tomato",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു നിറം പഠിക്കാം!"
+    },
+    {
+      "id": "colour",
+      "type": "color_reveal",
+      "color": "#E5383B",
+      "name": "ചുവപ്പ്",
+      "asset": "tomato",
+      "narration": "ഇതാണ് ചുവപ്പ് നിറം. എല്ലാവരും പറഞ്ഞേ, ചുവപ്പ്!"
+    },
+    {
+      "id": "obj1",
+      "type": "object_reveal",
+      "asset": "tomato",
+      "label": "തക്കാളി",
+      "narration": "ഇതാ തക്കാളി. തക്കാളിയുടെ നിറം ചുവപ്പാണ്."
+    },
+    {
+      "id": "obj2",
+      "type": "object_reveal",
+      "asset": "apple",
+      "label": "ആപ്പിൾ",
+      "narration": "ഈ ആപ്പിളും ചുവപ്പാണ്. എത്ര ഭംഗി!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ചുവപ്പ്!",
+      "narration": "ചുവപ്പ്! നിങ്ങളുടെ വീട്ടിൽ ചുവപ്പ് നിറമുള്ള എന്തൊക്കെയുണ്ട്?"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ചുവപ്പ് നിറം ❤️ തക്കാളിയും ആപ്പിളും ചുവപ്പാണ്! കുട്ടികളോടൊപ്പം ചുവപ്പ് നിറമുള്ള സാധനങ്ങൾ കണ്ടുപിടിക്കൂ.",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#നിറങ്ങൾ"
+    ]
+  }
+}

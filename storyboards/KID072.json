@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID072",
+  "category": "numbers_counting",
+  "template": "counting_lesson",
+  "episode": 72,
+  "topic": "പത്ത് ഇലകൾ എണ്ണാം",
+  "title": "പത്ത് ഇലകൾ എണ്ണാം",
+  "learning_objective": "Count from one to 10.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "leaf",
+      "kind": "object",
+      "procedural": "leaf",
+      "prompt": "cute storybook illustration of a leaf, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "പത്ത് ഇലകൾ",
+      "subtitle": "എണ്ണാം",
+      "hero": "leaf",
+      "narration": "ചക്കരക്കുട്ടികളേ, നമുക്ക് ഇന്ന് ഇലകൾ എണ്ണിനോക്കാം!"
+    },
+    {
+      "id": "intro",
+      "type": "object_reveal",
+      "asset": "leaf",
+      "label": "ഇല",
+      "narration": "ഇതാ ഒരു പച്ച ഇല! മരത്തിൽ നിന്ന് വീണ ഇല."
+    },
+    {
+      "id": "count1",
+      "type": "object_counting",
+      "asset": "leaf",
+      "count": 10,
+      "sync": [
+        "ഒന്ന്",
+        "രണ്ട്",
+        "മൂന്ന്",
+        "നാല്",
+        "അഞ്ച്",
+        "ആറ്",
+        "ഏഴ്",
+        "എട്ട്",
+        "ഒമ്പത്",
+        "പത്ത്"
+      ],
+      "narration": "നമുക്ക് പതുക്കെ എണ്ണാം. ഒന്ന്, രണ്ട്, മൂന്ന്, നാല്, അഞ്ച്, ആറ്, ഏഴ്, എട്ട്, ഒമ്പത്, പത്ത്."
+    },
+    {
+      "id": "count2",
+      "type": "object_counting",
+      "asset": "leaf",
+      "count": 10,
+      "sync": [
+        "ഒന്ന്",
+        "രണ്ട്",
+        "മൂന്ന്",
+        "നാല്",
+        "അഞ്ച്",
+        "ആറ്",
+        "ഏഴ്",
+        "എട്ട്",
+        "ഒമ്പത്",
+        "പത്ത്"
+      ],
+      "narration": "ഇനി എല്ലാവരും കൂടെ ഉറക്കെ പറഞ്ഞേ! ഒന്ന്, രണ്ട്, മൂന്ന്, നാല്, അഞ്ച്, ആറ്, ഏഴ്, എട്ട്, ഒമ്പത്, പത്ത്!"
+    },
+    {
+      "id": "total",
+      "type": "number_reveal",
+      "number": 10,
+      "word": "പത്ത്",
+      "asset": "leaf",
+      "narration": "ആകെ പത്ത് ഇലകൾ! പത്ത്!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ശബാഷ്!",
+      "narration": "ആഹാ, എത്ര നന്നായി എണ്ണി! മിടുക്കർ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+    }
+  ],
+  "facebook": {
+    "caption": "പത്ത് ഇലകൾ എണ്ണാം 🍃 കുട്ടികളോടൊപ്പം പത്ത് വരെ എണ്ണൂ!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#എണ്ണാം"
+    ]
+  }
+}

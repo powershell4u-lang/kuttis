@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID021",
+  "category": "animals_birds",
+  "template": "animal_intro",
+  "episode": 21,
+  "topic": "നായ",
+  "title": "നായ",
+  "learning_objective": "Get to know: dog.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "dog",
+      "kind": "character",
+      "procedural": "dog",
+      "prompt": "cute storybook illustration of a dog, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "നായ",
+      "subtitle": "നമുക്ക് പരിചയപ്പെടാം",
+      "hero": "dog",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമ്മുടെ ഒരു നല്ല കൂട്ടുകാരനെ പരിചയപ്പെടാം!"
+    },
+    {
+      "id": "name",
+      "type": "object_reveal",
+      "asset": "dog",
+      "label": "നായ",
+      "narration": "ഇതാണ് നായ. നായ ബൗ ബൗ എന്ന് കുരയ്ക്കും."
+    },
+    {
+      "id": "fact",
+      "type": "object_reveal",
+      "asset": "dog",
+      "label": "വീടിന് കാവൽ",
+      "narration": "നായ നമ്മുടെ വീടിന് കാവൽ നിൽക്കും. നായയ്ക്ക് നമ്മളോട് വലിയ സ്നേഹമാണ്."
+    },
+    {
+      "id": "answer",
+      "type": "answer_reveal",
+      "asset": "dog",
+      "text": "നായ",
+      "narration": "ബൗ ബൗ എന്ന് കുരയ്ക്കുന്നത് ആരാ? നായ!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "മിടുക്കർ!",
+      "narration": "ആഹാ, മിടുക്കർ! നായയെ ഇഷ്ടമായോ?"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+    }
+  ],
+  "facebook": {
+    "caption": "നായ 🐶 നമ്മുടെ സ്നേഹമുള്ള കൂട്ടുകാരൻ!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#മൃഗങ്ങൾ"
+    ]
+  }
+}

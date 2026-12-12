@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID013",
+  "category": "malayalam_alphabet",
+  "template": "malayalam_alphabet",
+  "episode": 13,
+  "topic": "ഇ — ഇല",
+  "title": "ഇ — ഇല",
+  "learning_objective": "Recognise the letter 'ഇ' through the word 'ഇല'.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "leaf",
+      "kind": "object",
+      "procedural": "leaf",
+      "prompt": "cute storybook illustration of a leaf, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "ഇ — ഇല",
+      "subtitle": "അക്ഷരം പഠിക്കാം",
+      "hero": "leaf",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു പുതിയ അക്ഷരം പഠിക്കാം!"
+    },
+    {
+      "id": "letter",
+      "type": "letter_reveal",
+      "letter": "ഇ",
+      "asset": "leaf",
+      "narration": "ഇതാണ് ഇ. ഇ എന്ന അക്ഷരം. എല്ലാവരും ഒന്നിച്ചു പറഞ്ഞേ, ഇ!"
+    },
+    {
+      "id": "word",
+      "type": "word_reveal",
+      "word": "ഇല",
+      "asset": "leaf",
+      "highlight": "ഇ",
+      "narration": "ഇ കൊണ്ട് തുടങ്ങുന്ന വാക്ക് നോക്കൂ. ഇല. ഇ, ഇല."
+    },
+    {
+      "id": "object",
+      "type": "object_reveal",
+      "asset": "leaf",
+      "label": "ഇല",
+      "narration": "ഇത് ഒരു പച്ച ഇല. മരങ്ങളിൽ ധാരാളം ഇലകൾ ഉണ്ട്."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ഇ — ഇല",
+      "narration": "ഇ, ഇല! ഒന്നുകൂടി പറഞ്ഞേ. ഇ, ഇല! ശബാഷ്!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ഇ — ഇല 🍃 ഇന്നത്തെ അക്ഷരം 'ഇ'. കുട്ടികളോടൊപ്പം ഒന്നിച്ചു പറയൂ!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#അക്ഷരമാല"
+    ]
+  }
+}

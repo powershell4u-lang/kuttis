@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID032",
+  "category": "rhyme",
+  "template": "nursery_rhyme",
+  "episode": 32,
+  "topic": "മഴപ്പാട്ട്",
+  "title": "മഴപ്പാട്ട്",
+  "learning_objective": "Sing an original Malayalam rhyme.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "umbrella",
+      "kind": "object",
+      "procedural": "umbrella",
+      "prompt": "cute storybook illustration of a umbrella, soft pastel colors, white background, no text"
+    },
+    {
+      "id": "flower",
+      "kind": "object",
+      "procedural": "flower",
+      "prompt": "cute storybook illustration of a flower, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "മഴപ്പാട്ട്",
+      "subtitle": "ഒരു കുഞ്ഞിപ്പാട്ട്",
+      "hero": "cloud",
+      "narration": "ചക്കരക്കുട്ടികളേ, നമുക്ക് ഒരു കുഞ്ഞിപ്പാട്ട് പാടാം!"
+    },
+    {
+      "id": "verse1",
+      "type": "object_reveal",
+      "asset": "cloud",
+      "label": "മേഘം",
+      "narration": "കറുത്ത മേഘം വന്നല്ലോ, മഴ ചാറി വന്നല്ലോ."
+    },
+    {
+      "id": "verse2",
+      "type": "object_reveal",
+      "asset": "umbrella",
+      "label": "കുട",
+      "narration": "കുടയും ചൂടി നടക്കാം, മഴയത്ത് പാട്ടു പാടാം."
+    },
+    {
+      "id": "verse3",
+      "type": "object_reveal",
+      "asset": "flower",
+      "label": "പൂക്കൾ",
+      "narration": "പൂക്കൾ ചിരിച്ചു നിൽക്കുന്നു, മഴയെ സ്നേഹിച്ചു നിൽക്കുന്നു."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "എത്ര നന്നായി!",
+      "narration": "ആഹാ, എത്ര നന്നായി പാടി! മിടുക്കർ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+    }
+  ],
+  "facebook": {
+    "caption": "മഴപ്പാട്ട് ☔ കുട്ടികളോടൊപ്പം പാടാം!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#കുട്ടിപ്പാട്ടുകൾ"
+    ]
+  }
+}

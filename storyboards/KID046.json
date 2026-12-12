@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID046",
+  "category": "colors_shapes",
+  "template": "colors_shapes",
+  "episode": 46,
+  "topic": "ഹൃദയം",
+  "title": "ഹൃദയം",
+  "learning_objective": "Recognise the shape heart.",
+  "characters": [],
+  "assets": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "ഹൃദയം",
+      "subtitle": "ആകൃതികൾ പഠിക്കാം",
+      "hero": "heart",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു ആകൃതി പഠിക്കാം!"
+    },
+    {
+      "id": "shape",
+      "type": "shape_reveal",
+      "shape": "heart",
+      "name": "ഹൃദയം",
+      "color": "#FF6B8B",
+      "narration": "ഇതാണ് ഹൃദയത്തിന്റെ ആകൃതി. എല്ലാവരും പറഞ്ഞേ, ഹൃദയം!"
+    },
+    {
+      "id": "obj",
+      "type": "object_reveal",
+      "asset": "heart",
+      "label": "സ്നേഹം",
+      "narration": "ഈ ആകൃതി സ്നേഹത്തിന്റെ അടയാളമാണ്."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ഹൃദയം!",
+      "narration": "ഹൃദയം! നമ്മൾ എല്ലാവരെയും സ്നേഹിക്കും!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "കുഞ്ഞുങ്ങൾക്കായി പേജ് ഫോളോ ചെയ്യൂ. നാളെ കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ഹൃദയം ❤️ സ്നേഹത്തിന്റെ ആകൃതി!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#നിറങ്ങൾ"
+    ]
+  }
+}

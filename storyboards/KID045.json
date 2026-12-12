@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID045",
+  "category": "rhyme",
+  "template": "nursery_rhyme",
+  "episode": 45,
+  "topic": "ആനപ്പാട്ട്",
+  "title": "ആനപ്പാട്ട്",
+  "learning_objective": "Sing an original Malayalam rhyme.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "elephant",
+      "kind": "object",
+      "procedural": "elephant",
+      "prompt": "cute storybook illustration of a elephant, soft pastel colors, white background, no text"
+    },
+    {
+      "id": "water_glass",
+      "kind": "object",
+      "procedural": "water_glass",
+      "prompt": "cute storybook illustration of a water glass, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "ആനപ്പാട്ട്",
+      "subtitle": "ഒരു കുഞ്ഞിപ്പാട്ട്",
+      "hero": "elephant",
+      "narration": "ചക്കരക്കുട്ടികളേ, നമുക്ക് ഒരു കുഞ്ഞിപ്പാട്ട് പാടാം!"
+    },
+    {
+      "id": "verse1",
+      "type": "object_reveal",
+      "asset": "elephant",
+      "label": "ആന",
+      "narration": "ആന വരുന്നേ, ആന വരുന്നേ, ആടി ആടി ആന വരുന്നേ."
+    },
+    {
+      "id": "verse2",
+      "type": "object_reveal",
+      "asset": "elephant",
+      "label": "തുമ്പിക്കൈ",
+      "narration": "നീണ്ട തുമ്പിക്കൈ ആട്ടി, വലിയ ചെവികൾ വീശി."
+    },
+    {
+      "id": "verse3",
+      "type": "object_reveal",
+      "asset": "water_glass",
+      "label": "വെള്ളം",
+      "narration": "തുമ്പിക്കൈയിൽ വെള്ളം കോരി, ശൂ എന്ന് ചീറ്റി ആന."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "എത്ര നന്നായി!",
+      "narration": "ആഹാ, എത്ര നന്നായി പാടി! മിടുക്കർ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ആനപ്പാട്ട് 🐘 കുട്ടികളോടൊപ്പം പാടാം!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#കുട്ടിപ്പാട്ടുകൾ"
+    ]
+  }
+}

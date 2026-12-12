@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID047",
+  "category": "good_habits",
+  "template": "good_habit",
+  "episode": 47,
+  "topic": "വെള്ളം കുടിക്കാം",
+  "title": "വെള്ളം കുടിക്കാം",
+  "learning_objective": "Good habit: വെള്ളം കുടിക്കാം.",
+  "characters": [
+    {
+      "id": "girl",
+      "name": "മിന്നു",
+      "description": "cheerful girl with black hair",
+      "asset": "girl"
+    }
+  ],
+  "assets": [
+    {
+      "id": "girl",
+      "kind": "character",
+      "procedural": "girl",
+      "prompt": "cute storybook illustration of a girl, soft pastel colors, white background, no text",
+      "variants": [
+        "happy",
+        "sad"
+      ]
+    },
+    {
+      "id": "water_glass",
+      "kind": "object",
+      "procedural": "water_glass",
+      "prompt": "cute storybook illustration of a water glass, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "story_intro",
+      "title": "വെള്ളം കുടിക്കാം",
+      "background": "pastel",
+      "characters": [
+        "girl"
+      ],
+      "narration": "കുഞ്ഞുമക്കളേ, ഇതാണ് നമ്മുടെ മിന്നു. മിന്നു ഓടിക്കളിച്ചു ക്ഷീണിച്ചു."
+    },
+    {
+      "id": "talk",
+      "type": "character_dialogue",
+      "asset": "girl",
+      "text": "എനിക്ക് ദാഹിക്കുന്നു!",
+      "narration": "മിന്നു പറഞ്ഞു: എനിക്ക് ദാഹിക്കുന്നു!"
+    },
+    {
+      "id": "object",
+      "type": "object_reveal",
+      "asset": "water_glass",
+      "label": "വെള്ളം",
+      "narration": "ഇതാ ഒരു ഗ്ലാസ് വെള്ളം. ഇടയ്ക്കിടെ വെള്ളം കുടിക്കണം."
+    },
+    {
+      "id": "again",
+      "type": "story_scene",
+      "characters": [
+        "girl"
+      ],
+      "camera": "push",
+      "narration": "മിന്നു പതുക്കെ വെള്ളം കുടിച്ചു."
+    },
+    {
+      "id": "happy",
+      "type": "emotion_reveal",
+      "asset": "girl",
+      "emotion": "happy",
+      "narration": "ആഹാ! മിന്നുവിന് വീണ്ടും ഉന്മേഷമായി."
+    },
+    {
+      "id": "moral",
+      "type": "moral_message",
+      "text": "ദിവസവും ധാരാളം വെള്ളം കുടിക്കാം",
+      "narration": "പൊന്നുമക്കളേ, ദിവസവും ധാരാളം വെള്ളം കുടിക്കണം, കേട്ടോ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+    }
+  ],
+  "facebook": {
+    "caption": "വെള്ളം കുടിക്കാം 💧 കുഞ്ഞുങ്ങൾക്ക് നല്ലൊരു ശീലം.",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#നല്ലശീലങ്ങൾ"
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID067",
+  "category": "quiz",
+  "template": "guess_quiz",
+  "episode": 67,
+  "topic": "ഊഹിക്കാമോ? കുരങ്ങൻ",
+  "title": "ഊഹിക്കാമോ? കുരങ്ങൻ",
+  "learning_objective": "Guess the monkey from a clue.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "monkey",
+      "kind": "object",
+      "procedural": "monkey",
+      "prompt": "cute storybook illustration of a monkey, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "ഊഹിക്കാമോ?",
+      "subtitle": "ഒരു കുഞ്ഞു ചോദ്യം",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഒരു കുഞ്ഞു ചോദ്യം! ഉത്തരം പറയാമോ?"
+    },
+    {
+      "id": "clue",
+      "type": "guess_object",
+      "clue": "മരത്തിൽ ചാടിക്കളിക്കും",
+      "asset": "monkey",
+      "narration": "ഞാൻ മരത്തിൽ ചാടിക്കളിക്കും. എനിക്ക് നീണ്ട വാലുണ്ട്. പഴം എനിക്ക് ഇഷ്ടമാണ്. ഞാൻ ആരാ?"
+    },
+    {
+      "id": "wait",
+      "type": "countdown",
+      "from": 3,
+      "sync": [
+        "മൂന്ന്",
+        "രണ്ട്",
+        "ഒന്ന്"
+      ],
+      "narration": "ആലോചിച്ചു നോക്കൂ. മൂന്ന്. രണ്ട്. ഒന്ന്."
+    },
+    {
+      "id": "answer",
+      "type": "answer_reveal",
+      "asset": "monkey",
+      "text": "കുരങ്ങൻ",
+      "narration": "ഉത്തരം കുരങ്ങൻ!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ശബാഷ്!",
+      "narration": "ശബാഷ്! നിങ്ങൾ ശരിയായി പറഞ്ഞോ?"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ഊഹിക്കാമോ? 🐒 മരത്തിൽ ചാടിക്കളിക്കുന്നത് ആരാ?",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#ഊഹിക്കാമോ"
+    ]
+  }
+}

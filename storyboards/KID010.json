@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID010",
+  "category": "animals_birds",
+  "template": "animal_intro",
+  "episode": 10,
+  "topic": "ആന",
+  "title": "ആന",
+  "learning_objective": "Get to know: elephant.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "elephant",
+      "kind": "character",
+      "procedural": "elephant",
+      "prompt": "cute storybook illustration of a elephant, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "ആന",
+      "subtitle": "നമുക്ക് പരിചയപ്പെടാം",
+      "hero": "elephant",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു വലിയ കൂട്ടുകാരനെ പരിചയപ്പെടാം!"
+    },
+    {
+      "id": "name",
+      "type": "object_reveal",
+      "asset": "elephant",
+      "label": "ആന",
+      "narration": "ഇതാണ് ആന. ആന വളരെ വലിയ ഒരു മൃഗമാണ്."
+    },
+    {
+      "id": "fact",
+      "type": "object_reveal",
+      "asset": "elephant",
+      "label": "നീണ്ട തുമ്പിക്കൈ",
+      "narration": "ആനയ്ക്ക് നീണ്ട തുമ്പിക്കൈ ഉണ്ട്. തുമ്പിക്കൈ കൊണ്ട് ആന വെള്ളം കുടിക്കും."
+    },
+    {
+      "id": "answer",
+      "type": "answer_reveal",
+      "asset": "elephant",
+      "text": "ആന",
+      "narration": "വലിയ ചെവിയും നീണ്ട തുമ്പിക്കൈയും ഉള്ള ഈ മൃഗം ഏതാ? ആന!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "മിടുക്കർ!",
+      "narration": "ആഹാ, മിടുക്കർ! ആനയെ ഇഷ്ടമായോ?"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ആനയെ പരിചയപ്പെടാം 🐘 നീണ്ട തുമ്പിക്കൈയുള്ള വലിയ കൂട്ടുകാരൻ!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#മൃഗങ്ങൾ"
+    ]
+  }
+}

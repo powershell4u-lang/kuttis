@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID014",
+  "category": "numbers_counting",
+  "template": "counting_lesson",
+  "episode": 14,
+  "topic": "നാല് ബലൂണുകൾ എണ്ണാം",
+  "title": "നാല് ബലൂണുകൾ എണ്ണാം",
+  "learning_objective": "Count from one to 4.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "balloon",
+      "kind": "object",
+      "procedural": "balloon",
+      "prompt": "cute storybook illustration of a balloon, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "നാല് ബലൂണുകൾ",
+      "subtitle": "എണ്ണാം",
+      "hero": "balloon",
+      "narration": "ചക്കരക്കുട്ടികളേ, നമുക്ക് ഇന്ന് ബലൂണുകൾ എണ്ണിനോക്കാം!"
+    },
+    {
+      "id": "intro",
+      "type": "object_reveal",
+      "asset": "balloon",
+      "label": "ബലൂൺ",
+      "narration": "ഇതാ ഒരു ചുവന്ന ബലൂൺ! എത്ര ഭംഗിയുണ്ട്!"
+    },
+    {
+      "id": "count1",
+      "type": "object_counting",
+      "asset": "balloon",
+      "count": 4,
+      "sync": [
+        "ഒന്ന്",
+        "രണ്ട്",
+        "മൂന്ന്",
+        "നാല്"
+      ],
+      "narration": "നമുക്ക് പതുക്കെ എണ്ണാം. ഒന്ന്, രണ്ട്, മൂന്ന്, നാല്."
+    },
+    {
+      "id": "count2",
+      "type": "object_counting",
+      "asset": "balloon",
+      "count": 4,
+      "sync": [
+        "ഒന്ന്",
+        "രണ്ട്",
+        "മൂന്ന്",
+        "നാല്"
+      ],
+      "narration": "ഇനി എല്ലാവരും കൂടെ ഉറക്കെ പറഞ്ഞേ! ഒന്ന്, രണ്ട്, മൂന്ന്, നാല്!"
+    },
+    {
+      "id": "total",
+      "type": "number_reveal",
+      "number": 4,
+      "word": "നാല്",
+      "asset": "balloon",
+      "narration": "ആകെ നാല് ബലൂണുകൾ! നാല്!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ശബാഷ്!",
+      "narration": "ആഹാ, എത്ര നന്നായി എണ്ണി! മിടുക്കർ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+    }
+  ],
+  "facebook": {
+    "caption": "നാല് ബലൂണുകൾ എണ്ണാം 🎈 ഒന്ന്, രണ്ട്, മൂന്ന്, നാല്!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#എണ്ണാം"
+    ]
+  }
+}

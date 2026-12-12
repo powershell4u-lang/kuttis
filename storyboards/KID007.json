@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID007",
+  "category": "malayalam_story",
+  "template": "moral_story",
+  "episode": 7,
+  "topic": "കാക്കയും കുടവും",
+  "title": "കാക്കയും കുടവും",
+  "learning_objective": "Think cleverly to solve a problem.",
+  "characters": [
+    {
+      "id": "crow",
+      "name": "കാക്ക",
+      "description": "cute crow",
+      "asset": "crow"
+    }
+  ],
+  "assets": [
+    {
+      "id": "crow",
+      "kind": "character",
+      "procedural": "crow",
+      "prompt": "cute storybook illustration of a crow, soft pastel colors, white background, no text",
+      "variants": [
+        "sad",
+        "happy",
+        "surprised"
+      ]
+    },
+    {
+      "id": "pot",
+      "kind": "prop",
+      "procedural": "pot",
+      "prompt": "cute storybook illustration of a pot, soft pastel colors, white background, no text"
+    },
+    {
+      "id": "pebble",
+      "kind": "prop",
+      "procedural": "pebble",
+      "prompt": "cute storybook illustration of a pebble, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "story_intro",
+      "title": "കാക്കയും കുടവും",
+      "background": "meadow",
+      "characters": [
+        "crow"
+      ],
+      "positions": [
+        "left"
+      ],
+      "narration": "കുഞ്ഞുമക്കളേ, ഒരു കഥ കേൾക്കാം. ഒരു ചൂടുള്ള ദിവസം ഒരു കാക്കയ്ക്ക് വല്ലാതെ ദാഹിച്ചു."
+    },
+    {
+      "id": "pot",
+      "type": "environment_transition",
+      "background": "meadow",
+      "props": [
+        {
+          "asset": "pot",
+          "x": 2.4,
+          "scale": 0.8
+        }
+      ],
+      "narration": "അപ്പോൾ കാക്ക ഒരു കുടം കണ്ടു."
+    },
+    {
+      "id": "sad",
+      "type": "emotion_reveal",
+      "asset": "crow",
+      "emotion": "sad",
+      "narration": "കുടത്തിൽ കുറച്ചു വെള്ളമേ ഉള്ളൂ. കാക്കയുടെ കൊക്ക് വെള്ളത്തിൽ എത്തിയില്ല."
+    },
+    {
+      "id": "idea",
+      "type": "emotion_reveal",
+      "asset": "crow",
+      "emotion": "surprised",
+      "narration": "അപ്പോൾ കാക്കയ്ക്ക് ഒരു ബുദ്ധി തോന്നി."
+    },
+    {
+      "id": "stones",
+      "type": "environment_transition",
+      "background": "meadow",
+      "props": [
+        {
+          "asset": "pebble",
+          "x": 0.4,
+          "scale": 0.45
+        }
+      ],
+      "narration": "കാക്ക ചെറിയ കല്ലുകൾ ഓരോന്നായി കുടത്തിലിട്ടു."
+    },
+    {
+      "id": "move",
+      "type": "character_move",
+      "asset": "crow",
+      "to": "middle",
+      "style": "hop",
+      "narration": "വെള്ളം പതുക്കെ മുകളിലേക്ക് വന്നു."
+    },
+    {
+      "id": "drink",
+      "type": "emotion_reveal",
+      "asset": "crow",
+      "emotion": "happy",
+      "narration": "ആഹാ! കാക്ക സന്തോഷത്തോടെ വെള്ളം കുടിച്ചു."
+    },
+    {
+      "id": "moral",
+      "type": "moral_message",
+      "text": "ബുദ്ധിയോടെ ശ്രമിച്ചാൽ വഴി കണ്ടെത്താം",
+      "narration": "പൊന്നുമക്കളേ, ബുദ്ധിയോടെ ശ്രമിച്ചാൽ ഏതു പ്രശ്നത്തിനും വഴി കണ്ടെത്താം, കേട്ടോ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "കാക്കയും കുടവും 🐦 ബുദ്ധിയോടെ ശ്രമിച്ചാൽ വഴി കണ്ടെത്താം!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#കുട്ടിക്കഥകൾ"
+    ]
+  }
+}

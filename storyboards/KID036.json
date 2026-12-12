@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID036",
+  "category": "good_habits",
+  "template": "good_habit",
+  "episode": 36,
+  "topic": "നന്ദി പറയാം",
+  "title": "നന്ദി പറയാം",
+  "learning_objective": "Good habit: നന്ദി പറയാം.",
+  "characters": [
+    {
+      "id": "boy",
+      "name": "കണ്ണൻ",
+      "description": "cheerful boy with black hair",
+      "asset": "boy"
+    },
+    {
+      "id": "amma",
+      "name": "അമ്മ",
+      "description": "amma",
+      "asset": "amma"
+    }
+  ],
+  "assets": [
+    {
+      "id": "boy",
+      "kind": "character",
+      "procedural": "boy",
+      "prompt": "cute storybook illustration of a boy, soft pastel colors, white background, no text",
+      "variants": [
+        "happy",
+        "sad"
+      ]
+    },
+    {
+      "id": "book",
+      "kind": "object",
+      "procedural": "book",
+      "prompt": "cute storybook illustration of a book, soft pastel colors, white background, no text"
+    },
+    {
+      "id": "amma",
+      "kind": "character",
+      "procedural": "amma",
+      "prompt": "cute storybook illustration of a amma, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "story_intro",
+      "title": "നന്ദി പറയാം",
+      "background": "pastel",
+      "characters": [
+        "boy",
+        "amma"
+      ],
+      "narration": "കുഞ്ഞുമക്കളേ, ഇതാ കണ്ണനും അമ്മയും."
+    },
+    {
+      "id": "talk",
+      "type": "character_dialogue",
+      "asset": "boy",
+      "text": "നന്ദി അമ്മേ!",
+      "narration": "അമ്മ കണ്ണന് ഒരു പുതിയ പുസ്തകം കൊടുത്തു. കണ്ണൻ പറഞ്ഞു: നന്ദി അമ്മേ!"
+    },
+    {
+      "id": "object",
+      "type": "object_reveal",
+      "asset": "book",
+      "label": "പുസ്തകം",
+      "narration": "ഇതാ പുതിയ കഥാപുസ്തകം. ആരെങ്കിലും എന്തെങ്കിലും തന്നാൽ നമ്മൾ നന്ദി പറയണം."
+    },
+    {
+      "id": "again",
+      "type": "story_scene",
+      "characters": [
+        "boy"
+      ],
+      "camera": "push",
+      "narration": "കണ്ണൻ സന്തോഷത്തോടെ പുസ്തകം വായിച്ചു."
+    },
+    {
+      "id": "happy",
+      "type": "emotion_reveal",
+      "asset": "boy",
+      "emotion": "happy",
+      "narration": "നന്ദി പറയുമ്പോൾ എല്ലാവർക്കും സന്തോഷമാകും."
+    },
+    {
+      "id": "moral",
+      "type": "moral_message",
+      "text": "എന്തെങ്കിലും കിട്ടിയാൽ നന്ദി പറയാം",
+      "narration": "പൊന്നുമക്കളേ, ആരെങ്കിലും സഹായിച്ചാൽ നന്ദി പറയണം, കേട്ടോ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "കുഞ്ഞുങ്ങൾക്കായി പേജ് ഫോളോ ചെയ്യൂ. നാളെ കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "നന്ദി പറയാം 🙏 കുഞ്ഞുങ്ങൾക്ക് നല്ലൊരു ശീലം.",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#നല്ലശീലങ്ങൾ"
+    ]
+  }
+}

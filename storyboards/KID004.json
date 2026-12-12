@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID004",
+  "category": "malayalam_alphabet",
+  "template": "malayalam_alphabet",
+  "episode": 4,
+  "topic": "ആ — ആന",
+  "title": "ആ — ആന",
+  "learning_objective": "Recognise the letter 'ആ' through the word 'ആന'.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "elephant",
+      "kind": "object",
+      "procedural": "elephant",
+      "prompt": "cute storybook illustration of a elephant, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "ആ — ആന",
+      "subtitle": "അക്ഷരം പഠിക്കാം",
+      "hero": "elephant",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു പുതിയ അക്ഷരം പഠിക്കാം!"
+    },
+    {
+      "id": "letter",
+      "type": "letter_reveal",
+      "letter": "ആ",
+      "asset": "elephant",
+      "narration": "ഇതാണ് ആ. ആ എന്ന അക്ഷരം. എല്ലാവരും ഒന്നിച്ചു പറഞ്ഞേ, ആ!"
+    },
+    {
+      "id": "word",
+      "type": "word_reveal",
+      "word": "ആന",
+      "asset": "elephant",
+      "highlight": "ആ",
+      "narration": "ആ കൊണ്ട് തുടങ്ങുന്ന വാക്ക് നോക്കൂ. ആന. ആ, ആന."
+    },
+    {
+      "id": "object",
+      "type": "object_reveal",
+      "asset": "elephant",
+      "label": "ആന",
+      "narration": "ആന വലിയൊരു മൃഗമാണ്. നീണ്ട തുമ്പിക്കൈയും വലിയ ചെവികളും ഉണ്ട്."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ആ — ആന",
+      "narration": "ആ, ആന! ഒന്നുകൂടി പറഞ്ഞേ. ആ, ആന! മിടുക്കർ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ആ — ആന 🐘 ഇന്നത്തെ അക്ഷരം 'ആ'. കുട്ടികളോടൊപ്പം ഒന്നിച്ചു പറഞ്ഞു നോക്കൂ!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#അക്ഷരമാല"
+    ]
+  }
+}

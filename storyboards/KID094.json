@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID094",
+  "category": "english_alphabet",
+  "template": "english_vocabulary",
+  "episode": 94,
+  "topic": "I for Ice cream — ഐസ്ക്രീം",
+  "title": "I for Ice cream — ഐസ്ക്രീം",
+  "learning_objective": "English letter I and the word Ice cream.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "icecream",
+      "kind": "object",
+      "procedural": "icecream",
+      "prompt": "cute storybook illustration of a icecream, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "I for Ice cream",
+      "subtitle": "English പഠിക്കാം",
+      "hero": "icecream",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു English അക്ഷരം പഠിക്കാം!"
+    },
+    {
+      "id": "letter",
+      "type": "letter_reveal",
+      "letter": "I",
+      "asset": "icecream",
+      "color": "#5B8DEF",
+      "narration": "ഇതാണ് I. എല്ലാവരും പറഞ്ഞേ, I!"
+    },
+    {
+      "id": "word",
+      "type": "word_reveal",
+      "word": "Ice cream",
+      "asset": "icecream",
+      "highlight": "I",
+      "narration": "I for Ice cream. Ice cream."
+    },
+    {
+      "id": "meaning",
+      "type": "object_reveal",
+      "asset": "icecream",
+      "label": "ഐസ്ക്രീം",
+      "narration": "Ice cream എന്നാൽ ഐസ്ക്രീം. തണുപ്പും മധുരവും!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "I for Ice cream!",
+      "narration": "I for Ice cream! ഒന്നുകൂടി പറഞ്ഞേ. I for Ice cream! ശബാഷ്!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "I for Ice cream 🍦 കുട്ടികളോടൊപ്പം പറഞ്ഞു നോക്കൂ!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#ABC"
+    ]
+  }
+}

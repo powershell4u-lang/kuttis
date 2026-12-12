@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID091",
+  "category": "general_knowledge",
+  "template": "guess_quiz",
+  "episode": 91,
+  "topic": "നിറം ഏത്?",
+  "title": "നിറം ഏത്?",
+  "learning_objective": "General knowledge: ചുവപ്പ്.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "apple",
+      "kind": "object",
+      "procedural": "apple",
+      "prompt": "cute storybook illustration of a apple, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "നിറം ഏത്?",
+      "subtitle": "ഒരു കുഞ്ഞു ചോദ്യം",
+      "hero": "apple",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് ഒരു കുഞ്ഞു ചോദ്യം!"
+    },
+    {
+      "id": "question",
+      "type": "multiple_choice",
+      "question": "ആപ്പിളിന്റെ നിറം ഏത്?",
+      "options": [
+        {
+          "text": "ചുവപ്പ്"
+        },
+        {
+          "text": "നീല"
+        },
+        {
+          "text": "കറുപ്പ്"
+        }
+      ],
+      "narration": "ആപ്പിളിന്റെ നിറം ഏതാണ്? ചുവപ്പ്? നീല? കറുപ്പ്?"
+    },
+    {
+      "id": "wait",
+      "type": "countdown",
+      "from": 3,
+      "sync": [
+        "മൂന്ന്",
+        "രണ്ട്",
+        "ഒന്ന്"
+      ],
+      "narration": "ആലോചിച്ചു നോക്കൂ. മൂന്ന്. രണ്ട്. ഒന്ന്."
+    },
+    {
+      "id": "answer",
+      "type": "answer_reveal",
+      "asset": "apple",
+      "text": "ചുവപ്പ്",
+      "narration": "ശരിയുത്തരം ചുവപ്പ്! ആപ്പിൾ ചുവപ്പാണ്."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ശബാഷ്!",
+      "narration": "ശബാഷ്! പച്ച നിറത്തിലും ആപ്പിൾ ഉണ്ട് കേട്ടോ."
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ആപ്പിളിന്റെ നിറം ഏത്? 🍎 ചുവപ്പ്!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#അറിവുകൾ"
+    ]
+  }
+}

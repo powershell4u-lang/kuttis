@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID029",
+  "category": "fruits_vegetables",
+  "template": "animal_intro",
+  "episode": 29,
+  "topic": "മുന്തിരി",
+  "title": "മുന്തിരി",
+  "learning_objective": "Get to know: grapes.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "grapes",
+      "kind": "object",
+      "procedural": "grapes",
+      "prompt": "cute storybook illustration of a grapes, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "മുന്തിരി",
+      "subtitle": "നമുക്ക് പരിചയപ്പെടാം",
+      "hero": "grapes",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് ഒരു കുഞ്ഞു പഴം പരിചയപ്പെടാം!"
+    },
+    {
+      "id": "name",
+      "type": "object_reveal",
+      "asset": "grapes",
+      "label": "മുന്തിരി",
+      "narration": "ഇതാണ് മുന്തിരി. മുന്തിരി കുലകളായി ഉണ്ടാകും."
+    },
+    {
+      "id": "fact",
+      "type": "object_reveal",
+      "asset": "grapes",
+      "label": "കുലകളായി",
+      "narration": "ഒരു കുലയിൽ ധാരാളം ചെറിയ ഉരുണ്ട മുന്തിരികൾ. നല്ല മധുരമാണ്."
+    },
+    {
+      "id": "answer",
+      "type": "answer_reveal",
+      "asset": "grapes",
+      "text": "മുന്തിരി",
+      "narration": "കുലകളായി ഉണ്ടാകുന്ന ഈ പഴം ഏതാ? മുന്തിരി!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "മിടുക്കർ!",
+      "narration": "ആഹാ, മിടുക്കർ! മുന്തിരി ഇഷ്ടമാണോ?"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "മുന്തിരി 🍇 കുലകളായി ഉണ്ടാകുന്ന മധുരമുള്ള പഴം!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#പഴങ്ങൾ"
+    ]
+  }
+}

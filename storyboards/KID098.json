@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID098",
+  "category": "english_vocabulary",
+  "template": "english_vocabulary",
+  "episode": 98,
+  "topic": "M for Moon — ചന്ദ്രൻ",
+  "title": "M for Moon — ചന്ദ്രൻ",
+  "learning_objective": "English letter M and the word Moon.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "moon",
+      "kind": "object",
+      "procedural": "moon",
+      "prompt": "cute storybook illustration of a moon, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "M for Moon",
+      "subtitle": "English പഠിക്കാം",
+      "hero": "moon",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു English അക്ഷരം പഠിക്കാം!"
+    },
+    {
+      "id": "letter",
+      "type": "letter_reveal",
+      "letter": "M",
+      "asset": "moon",
+      "color": "#5B8DEF",
+      "narration": "ഇതാണ് M. എല്ലാവരും പറഞ്ഞേ, M!"
+    },
+    {
+      "id": "word",
+      "type": "word_reveal",
+      "word": "Moon",
+      "asset": "moon",
+      "highlight": "M",
+      "narration": "M for Moon. Moon."
+    },
+    {
+      "id": "meaning",
+      "type": "object_reveal",
+      "asset": "moon",
+      "label": "ചന്ദ്രൻ",
+      "narration": "Moon എന്നാൽ ചന്ദ്രൻ. നമ്മുടെ അമ്പിളിമാമൻ!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "M for Moon!",
+      "narration": "M for Moon! ഒന്നുകൂടി പറഞ്ഞേ. M for Moon! ശബാഷ്!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+    }
+  ],
+  "facebook": {
+    "caption": "M for Moon 🌙 Moon എന്നാൽ ചന്ദ്രൻ!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#EnglishForKids"
+    ]
+  }
+}

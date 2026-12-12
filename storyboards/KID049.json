@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID049",
+  "category": "general_knowledge",
+  "template": "guess_quiz",
+  "episode": 49,
+  "topic": "ദേശീയ ഫലം ഏത്?",
+  "title": "ദേശീയ ഫലം ഏത്?",
+  "learning_objective": "General knowledge: മാമ്പഴം.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "mango",
+      "kind": "object",
+      "procedural": "mango",
+      "prompt": "cute storybook illustration of a mango, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "ദേശീയ ഫലം ഏത്?",
+      "subtitle": "ഒരു കുഞ്ഞു ചോദ്യം",
+      "hero": "mango",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് ഒരു കുഞ്ഞു ചോദ്യം!"
+    },
+    {
+      "id": "question",
+      "type": "multiple_choice",
+      "question": "നമ്മുടെ ദേശീയ ഫലം ഏത്?",
+      "options": [
+        {
+          "text": "മാമ്പഴം"
+        },
+        {
+          "text": "ആപ്പിൾ"
+        },
+        {
+          "text": "ഓറഞ്ച്"
+        }
+      ],
+      "narration": "നമ്മുടെ രാജ്യത്തിന്റെ ദേശീയ ഫലം ഏതാണ്? മാമ്പഴം? ആപ്പിൾ? ഓറഞ്ച്?"
+    },
+    {
+      "id": "wait",
+      "type": "countdown",
+      "from": 3,
+      "sync": [
+        "മൂന്ന്",
+        "രണ്ട്",
+        "ഒന്ന്"
+      ],
+      "narration": "ആലോചിച്ചു നോക്കൂ. മൂന്ന്. രണ്ട്. ഒന്ന്."
+    },
+    {
+      "id": "answer",
+      "type": "answer_reveal",
+      "asset": "mango",
+      "text": "മാമ്പഴം",
+      "narration": "ശരിയുത്തരം മാമ്പഴം! നമ്മുടെ ദേശീയ ഫലം മാമ്പഴമാണ്."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ശബാഷ്!",
+      "narration": "ശബാഷ്! മാമ്പഴം പഴങ്ങളുടെ രാജാവാണ്."
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "കുഞ്ഞുങ്ങൾക്കായി പേജ് ഫോളോ ചെയ്യൂ. നാളെ കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "നമ്മുടെ ദേശീയ ഫലം 🥭 മാമ്പഴം!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#അറിവുകൾ"
+    ]
+  }
+}

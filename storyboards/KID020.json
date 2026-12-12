@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID020",
+  "category": "colors_shapes",
+  "template": "colors_shapes",
+  "episode": 20,
+  "topic": "വൃത്തം",
+  "title": "വൃത്തം",
+  "learning_objective": "Recognise the shape circle.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "ball",
+      "kind": "object",
+      "procedural": "ball",
+      "prompt": "cute storybook illustration of a ball, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "വൃത്തം",
+      "subtitle": "ആകൃതികൾ പഠിക്കാം",
+      "hero": "ball",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു ആകൃതി പഠിക്കാം!"
+    },
+    {
+      "id": "shape",
+      "type": "shape_reveal",
+      "shape": "circle",
+      "name": "വൃത്തം",
+      "color": "#6EC6FF",
+      "narration": "ഇതാണ് വൃത്തം. വൃത്തത്തിന് കോണുകൾ ഇല്ല. എല്ലാവരും പറഞ്ഞേ, വൃത്തം!"
+    },
+    {
+      "id": "obj",
+      "type": "object_reveal",
+      "asset": "ball",
+      "label": "പന്ത്",
+      "narration": "നോക്കൂ, നമ്മുടെ പന്തും വൃത്തം പോലെ ഉരുണ്ടതാണ്."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "വൃത്തം!",
+      "narration": "വൃത്തം! ചുറ്റും നോക്കൂ, വേറെ എന്തൊക്കെ ഉരുണ്ടതാണ്?"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "വൃത്തം ⚪ ഉരുണ്ട ആകൃതി. പന്തും വൃത്തം പോലെയാണ്!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#നിറങ്ങൾ"
+    ]
+  }
+}

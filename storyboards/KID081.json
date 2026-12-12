@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID081",
+  "category": "rhyme",
+  "template": "nursery_rhyme",
+  "episode": 81,
+  "topic": "താറാവ് പാട്ട്",
+  "title": "താറാവ് പാട്ട്",
+  "learning_objective": "Sing an original Malayalam rhyme.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "duck",
+      "kind": "object",
+      "procedural": "duck",
+      "prompt": "cute storybook illustration of a duck, soft pastel colors, white background, no text"
+    },
+    {
+      "id": "fish",
+      "kind": "object",
+      "procedural": "fish",
+      "prompt": "cute storybook illustration of a fish, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "താറാവ് പാട്ട്",
+      "subtitle": "ഒരു കുഞ്ഞിപ്പാട്ട്",
+      "hero": "duck",
+      "narration": "ചക്കരക്കുട്ടികളേ, നമുക്ക് ഒരു കുഞ്ഞിപ്പാട്ട് പാടാം!"
+    },
+    {
+      "id": "verse1",
+      "type": "object_reveal",
+      "asset": "duck",
+      "label": "താറാവ്",
+      "narration": "താറാവമ്മ, താറാവമ്മ, കുളത്തിൽ നീന്തും താറാവമ്മ."
+    },
+    {
+      "id": "verse2",
+      "type": "object_reveal",
+      "asset": "fish",
+      "label": "മീൻ",
+      "narration": "മീനുകളോട് കഥകൾ പറഞ്ഞ്, വെള്ളത്തിൽ കളിക്കും താറാവമ്മ."
+    },
+    {
+      "id": "verse3",
+      "type": "object_reveal",
+      "asset": "duck",
+      "label": "ക്വാക്ക്",
+      "narration": "ക്വാക്ക് ക്വാക്ക് എന്ന് പാടി, വീട്ടിലേക്ക് പോകും താറാവമ്മ."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "എത്ര നന്നായി!",
+      "narration": "ആഹാ, എത്ര നന്നായി പാടി! മിടുക്കർ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+    }
+  ],
+  "facebook": {
+    "caption": "താറാവ് പാട്ട് 🦆 കുട്ടികളോടൊപ്പം പാടാം!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#കുട്ടിപ്പാട്ടുകൾ"
+    ]
+  }
+}

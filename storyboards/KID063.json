@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID063",
+  "category": "moral_story",
+  "template": "moral_story",
+  "episode": 63,
+  "topic": "താറാവും കോഴിയും",
+  "title": "താറാവും കോഴിയും",
+  "learning_objective": "Help friends when they need it.",
+  "characters": [
+    {
+      "id": "hen",
+      "name": "കോഴി",
+      "description": "cute hen",
+      "asset": "hen"
+    },
+    {
+      "id": "duck",
+      "name": "താറാവ്",
+      "description": "cute duck",
+      "asset": "duck"
+    }
+  ],
+  "assets": [
+    {
+      "id": "hen",
+      "kind": "character",
+      "procedural": "hen",
+      "prompt": "cute storybook illustration of a hen, soft pastel colors, white background, no text",
+      "variants": [
+        "sad",
+        "happy"
+      ]
+    },
+    {
+      "id": "duck",
+      "kind": "character",
+      "procedural": "duck",
+      "prompt": "cute storybook illustration of a duck, soft pastel colors, white background, no text",
+      "variants": [
+        "happy"
+      ]
+    },
+    {
+      "id": "boat",
+      "kind": "prop",
+      "procedural": "boat",
+      "prompt": "cute storybook illustration of a boat, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "story_intro",
+      "title": "താറാവും കോഴിയും",
+      "background": "meadow",
+      "characters": [
+        "hen"
+      ],
+      "positions": [
+        "left"
+      ],
+      "narration": "കുഞ്ഞുമക്കളേ, ഒരു കഥ കേൾക്കാം. ഒരു കോഴിക്ക് കുളത്തിന്റെ അക്കരെ പോകണമായിരുന്നു."
+    },
+    {
+      "id": "sad",
+      "type": "emotion_reveal",
+      "asset": "hen",
+      "emotion": "sad",
+      "narration": "പക്ഷേ കോഴിക്ക് നീന്താൻ അറിയില്ല. കോഴിക്ക് സങ്കടമായി."
+    },
+    {
+      "id": "duck",
+      "type": "character_enter",
+      "asset": "duck",
+      "position": "right",
+      "narration": "അപ്പോൾ ഒരു താറാവ് വന്നു."
+    },
+    {
+      "id": "help",
+      "type": "character_dialogue",
+      "asset": "duck",
+      "text": "ഞാൻ സഹായിക്കാം!",
+      "narration": "താറാവ് പറഞ്ഞു: പേടിക്കേണ്ട, ഞാൻ സഹായിക്കാം!"
+    },
+    {
+      "id": "boat",
+      "type": "environment_transition",
+      "background": "meadow",
+      "props": [
+        {
+          "asset": "boat",
+          "x": 0.2,
+          "scale": 0.7
+        }
+      ],
+      "narration": "താറാവ് ഒരു കുഞ്ഞു വള്ളം കൊണ്ടുവന്നു. കോഴി വള്ളത്തിൽ കയറി."
+    },
+    {
+      "id": "cross",
+      "type": "character_move",
+      "asset": "duck",
+      "to": "finish",
+      "style": "slow_walk",
+      "narration": "താറാവ് വള്ളം തള്ളി, പതുക്കെ പതുക്കെ അക്കരെ എത്തി."
+    },
+    {
+      "id": "happy",
+      "type": "emotion_reveal",
+      "asset": "hen",
+      "emotion": "happy",
+      "narration": "കോഴിക്ക് വലിയ സന്തോഷമായി. കോഴി താറാവിനോട് നന്ദി പറഞ്ഞു."
+    },
+    {
+      "id": "moral",
+      "type": "moral_message",
+      "text": "കൂട്ടുകാരെ സഹായിക്കാം",
+      "narration": "പൊന്നുമക്കളേ, കൂട്ടുകാർക്ക് ആവശ്യം വരുമ്പോൾ നമ്മൾ സഹായിക്കണം, കേട്ടോ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "താറാവും കോഴിയും 🦆🐔 കൂട്ടുകാരെ സഹായിക്കാം!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#കുട്ടിക്കഥകൾ"
+    ]
+  }
+}

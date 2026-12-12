@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID099",
+  "category": "animals_birds",
+  "template": "animal_intro",
+  "episode": 99,
+  "topic": "പൂച്ച",
+  "title": "പൂച്ച",
+  "learning_objective": "Get to know: cat.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "cat",
+      "kind": "character",
+      "procedural": "cat",
+      "prompt": "cute storybook illustration of a cat, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "പൂച്ച",
+      "subtitle": "നമുക്ക് പരിചയപ്പെടാം",
+      "hero": "cat",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് ഒരു കുഞ്ഞു കൂട്ടുകാരിയെ പരിചയപ്പെടാം!"
+    },
+    {
+      "id": "name",
+      "type": "object_reveal",
+      "asset": "cat",
+      "label": "പൂച്ച",
+      "narration": "ഇതാണ് പൂച്ച. പൂച്ച മ്യാവൂ എന്ന് കരയും."
+    },
+    {
+      "id": "fact",
+      "type": "object_reveal",
+      "asset": "cat",
+      "label": "പാൽ ഇഷ്ടം",
+      "narration": "പൂച്ചയ്ക്ക് പാൽ കുടിക്കാൻ വലിയ ഇഷ്ടമാണ്. പൂച്ചയ്ക്ക് മീശയും ഉണ്ട്!"
+    },
+    {
+      "id": "answer",
+      "type": "answer_reveal",
+      "asset": "cat",
+      "text": "പൂച്ച",
+      "narration": "മ്യാവൂ എന്ന് കരയുന്നത് ആരാ? പൂച്ച!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "മിടുക്കർ!",
+      "narration": "ആഹാ, മിടുക്കർ! പൂച്ചക്കുട്ടിയെ ഇഷ്ടമായോ?"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "പൂച്ച 🐱 മ്യാവൂ എന്ന് കരയുന്ന കുഞ്ഞു കൂട്ടുകാരി!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#മൃഗങ്ങൾ"
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID028",
+  "category": "english_alphabet",
+  "template": "english_vocabulary",
+  "episode": 28,
+  "topic": "C for Cat — പൂച്ച",
+  "title": "C for Cat — പൂച്ച",
+  "learning_objective": "English letter C and the word Cat.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "cat",
+      "kind": "object",
+      "procedural": "cat",
+      "prompt": "cute storybook illustration of a cat, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "C for Cat",
+      "subtitle": "English പഠിക്കാം",
+      "hero": "cat",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു English അക്ഷരം പഠിക്കാം!"
+    },
+    {
+      "id": "letter",
+      "type": "letter_reveal",
+      "letter": "C",
+      "asset": "cat",
+      "color": "#5B8DEF",
+      "narration": "ഇതാണ് C. എല്ലാവരും പറഞ്ഞേ, C!"
+    },
+    {
+      "id": "word",
+      "type": "word_reveal",
+      "word": "Cat",
+      "asset": "cat",
+      "highlight": "C",
+      "narration": "C for Cat. Cat."
+    },
+    {
+      "id": "meaning",
+      "type": "object_reveal",
+      "asset": "cat",
+      "label": "പൂച്ച",
+      "narration": "Cat എന്നാൽ പൂച്ച. പൂച്ച മ്യാവൂ എന്ന് കരയും."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "C for Cat!",
+      "narration": "C for Cat! ഒന്നുകൂടി പറഞ്ഞേ. C for Cat! ശബാഷ്!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "C for Cat 🐱 Cat എന്നാൽ പൂച്ച!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#ABC"
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID023",
+  "category": "malayalam_alphabet",
+  "template": "malayalam_alphabet",
+  "episode": 23,
+  "topic": "ഉ — ഉറുമ്പ്",
+  "title": "ഉ — ഉറുമ്പ്",
+  "learning_objective": "Recognise the letter 'ഉ' through the word 'ഉറുമ്പ്'.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "ant",
+      "kind": "object",
+      "procedural": "ant",
+      "prompt": "cute storybook illustration of a ant, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "ഉ — ഉറുമ്പ്",
+      "subtitle": "അക്ഷരം പഠിക്കാം",
+      "hero": "ant",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു പുതിയ അക്ഷരം പഠിക്കാം!"
+    },
+    {
+      "id": "letter",
+      "type": "letter_reveal",
+      "letter": "ഉ",
+      "asset": "ant",
+      "narration": "ഇതാണ് ഉ. ഉ എന്ന അക്ഷരം. എല്ലാവരും ഒന്നിച്ചു പറഞ്ഞേ, ഉ!"
+    },
+    {
+      "id": "word",
+      "type": "word_reveal",
+      "word": "ഉറുമ്പ്",
+      "asset": "ant",
+      "highlight": "ഉ",
+      "narration": "ഉ കൊണ്ട് തുടങ്ങുന്ന വാക്ക് നോക്കൂ. ഉറുമ്പ്. ഉ, ഉറുമ്പ്."
+    },
+    {
+      "id": "object",
+      "type": "object_reveal",
+      "asset": "ant",
+      "label": "ഉറുമ്പ്",
+      "narration": "ഇതാണ് ഉറുമ്പ്. കുഞ്ഞനാണെങ്കിലും ഉറുമ്പ് നല്ല അധ്വാനിയാണ്."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ഉ — ഉറുമ്പ്",
+      "narration": "ഉ, ഉറുമ്പ്! ഒന്നുകൂടി പറഞ്ഞേ. ഉ, ഉറുമ്പ്! മിടുക്കർ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ഉ — ഉറുമ്പ് 🐜 ഇന്നത്തെ അക്ഷരം 'ഉ'. കുട്ടികളോടൊപ്പം പറഞ്ഞു നോക്കൂ!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#അക്ഷരമാല"
+    ]
+  }
+}

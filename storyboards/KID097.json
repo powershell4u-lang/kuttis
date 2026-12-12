@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID097",
+  "category": "general_knowledge",
+  "template": "guess_quiz",
+  "episode": 97,
+  "topic": "പകലും രാത്രിയും",
+  "title": "പകലും രാത്രിയും",
+  "learning_objective": "General knowledge: അമ്പിളിമാമൻ.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "moon",
+      "kind": "object",
+      "procedural": "moon",
+      "prompt": "cute storybook illustration of a moon, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "പകലും രാത്രിയും",
+      "subtitle": "ഒരു കുഞ്ഞു ചോദ്യം",
+      "hero": "moon",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് ഒരു കുഞ്ഞു ചോദ്യം!"
+    },
+    {
+      "id": "question",
+      "type": "multiple_choice",
+      "question": "രാത്രിയിൽ ആകാശത്ത് എന്ത്?",
+      "options": [
+        {
+          "text": "സൂര്യൻ"
+        },
+        {
+          "text": "അമ്പിളി"
+        }
+      ],
+      "narration": "പകൽ ആകാശത്ത് സൂര്യൻ. രാത്രിയിൽ ആകാശത്ത് ആരാ വരുന്നത്? സൂര്യൻ? അമ്പിളി?"
+    },
+    {
+      "id": "wait",
+      "type": "countdown",
+      "from": 3,
+      "sync": [
+        "മൂന്ന്",
+        "രണ്ട്",
+        "ഒന്ന്"
+      ],
+      "narration": "ആലോചിച്ചു നോക്കൂ. മൂന്ന്. രണ്ട്. ഒന്ന്."
+    },
+    {
+      "id": "answer",
+      "type": "answer_reveal",
+      "asset": "moon",
+      "text": "അമ്പിളിമാമൻ",
+      "narration": "ശരിയുത്തരം അമ്പിളിമാമൻ! രാത്രിയിൽ ചന്ദ്രനും നക്ഷത്രങ്ങളും വരും."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ശബാഷ്!",
+      "narration": "ശബാഷ്! പകൽ സൂര്യൻ, രാത്രി അമ്പിളിമാമൻ."
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "പകലും രാത്രിയും 🌞🌙 രാത്രിയിൽ അമ്പിളിമാമൻ!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#അറിവുകൾ"
+    ]
+  }
+}

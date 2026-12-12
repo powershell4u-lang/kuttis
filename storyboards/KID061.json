@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID061",
+  "category": "general_knowledge",
+  "template": "guess_quiz",
+  "episode": 61,
+  "topic": "സൂര്യൻ ഉദിക്കുന്നത്",
+  "title": "സൂര്യൻ ഉദിക്കുന്നത്",
+  "learning_objective": "General knowledge: കിഴക്ക്.",
+  "characters": [],
+  "assets": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "സൂര്യൻ ഉദിക്കുന്നത്",
+      "subtitle": "ഒരു കുഞ്ഞു ചോദ്യം",
+      "hero": "sun",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് ഒരു കുഞ്ഞു ചോദ്യം!"
+    },
+    {
+      "id": "question",
+      "type": "multiple_choice",
+      "question": "സൂര്യൻ ഉദിക്കുന്നത് എവിടെ?",
+      "options": [
+        {
+          "text": "കിഴക്ക്"
+        },
+        {
+          "text": "പടിഞ്ഞാറ്"
+        }
+      ],
+      "narration": "രാവിലെ സൂര്യൻ ഉദിക്കുന്നത് ഏതു ദിക്കിലാണ്? കിഴക്ക്? പടിഞ്ഞാറ്?"
+    },
+    {
+      "id": "wait",
+      "type": "countdown",
+      "from": 3,
+      "sync": [
+        "മൂന്ന്",
+        "രണ്ട്",
+        "ഒന്ന്"
+      ],
+      "narration": "ആലോചിച്ചു നോക്കൂ. മൂന്ന്. രണ്ട്. ഒന്ന്."
+    },
+    {
+      "id": "answer",
+      "type": "answer_reveal",
+      "asset": "sun",
+      "text": "കിഴക്ക്",
+      "narration": "ശരിയുത്തരം കിഴക്ക്! സൂര്യൻ കിഴക്ക് ഉദിക്കും."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ശബാഷ്!",
+      "narration": "ശബാഷ്! വൈകുന്നേരം സൂര്യൻ പടിഞ്ഞാറ് അസ്തമിക്കും."
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+    }
+  ],
+  "facebook": {
+    "caption": "സൂര്യൻ ഉദിക്കുന്നത് എവിടെ? ☀️ കിഴക്ക്!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#അറിവുകൾ"
+    ]
+  }
+}

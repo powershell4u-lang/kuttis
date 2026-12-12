@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID056",
+  "category": "malayalam_alphabet",
+  "template": "malayalam_alphabet",
+  "episode": 56,
+  "topic": "ഏ — ഏണി",
+  "title": "ഏ — ഏണി",
+  "learning_objective": "Recognise the letter 'ഏ' through the word 'ഏണി'.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "ladder",
+      "kind": "object",
+      "procedural": "ladder",
+      "prompt": "cute storybook illustration of a ladder, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "ഏ — ഏണി",
+      "subtitle": "അക്ഷരം പഠിക്കാം",
+      "hero": "ladder",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു പുതിയ അക്ഷരം പഠിക്കാം!"
+    },
+    {
+      "id": "letter",
+      "type": "letter_reveal",
+      "letter": "ഏ",
+      "asset": "ladder",
+      "narration": "ഇതാണ് ഏ. ഏ എന്ന അക്ഷരം. എല്ലാവരും ഒന്നിച്ചു പറഞ്ഞേ, ഏ!"
+    },
+    {
+      "id": "word",
+      "type": "word_reveal",
+      "word": "ഏണി",
+      "asset": "ladder",
+      "highlight": "ഏ",
+      "narration": "ഏ കൊണ്ട് തുടങ്ങുന്ന വാക്ക് നോക്കൂ. ഏണി. ഏ, ഏണി."
+    },
+    {
+      "id": "object",
+      "type": "object_reveal",
+      "asset": "ladder",
+      "label": "ഏണി",
+      "narration": "ഇതാണ് ഏണി. ഏണിയിൽ കയറി ഉയരത്തിൽ എത്താം. മുതിർന്നവർ കൂടെ വേണം, കേട്ടോ."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ഏ — ഏണി",
+      "narration": "ഏ, ഏണി! ഒന്നുകൂടി പറഞ്ഞേ. ഏ, ഏണി! മിടുക്കർ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ഏ — ഏണി 🪜 ഇന്നത്തെ അക്ഷരം 'ഏ'.",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#അക്ഷരമാല"
+    ]
+  }
+}

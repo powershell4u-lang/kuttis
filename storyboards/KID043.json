@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID043",
+  "category": "quiz",
+  "template": "guess_quiz",
+  "episode": 43,
+  "topic": "ഊഹിക്കാമോ? മാമ്പഴം",
+  "title": "ഊഹിക്കാമോ? മാമ്പഴം",
+  "learning_objective": "Guess the mango from a clue.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "mango",
+      "kind": "object",
+      "procedural": "mango",
+      "prompt": "cute storybook illustration of a mango, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "ഊഹിക്കാമോ?",
+      "subtitle": "ഒരു കുഞ്ഞു ചോദ്യം",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഒരു കുഞ്ഞു ചോദ്യം! ഉത്തരം പറയാമോ?"
+    },
+    {
+      "id": "clue",
+      "type": "guess_object",
+      "clue": "മഞ്ഞ നിറം, നല്ല മധുരം",
+      "asset": "mango",
+      "narration": "ഞാൻ ഒരു പഴമാണ്. പഴുത്താൽ മഞ്ഞ നിറം. നല്ല മധുരം. ഞാൻ ആരാ?"
+    },
+    {
+      "id": "wait",
+      "type": "countdown",
+      "from": 3,
+      "sync": [
+        "മൂന്ന്",
+        "രണ്ട്",
+        "ഒന്ന്"
+      ],
+      "narration": "ആലോചിച്ചു നോക്കൂ. മൂന്ന്. രണ്ട്. ഒന്ന്."
+    },
+    {
+      "id": "answer",
+      "type": "answer_reveal",
+      "asset": "mango",
+      "text": "മാമ്പഴം",
+      "narration": "ഉത്തരം മാമ്പഴം! മധുരമുള്ള മാമ്പഴം!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ശബാഷ്!",
+      "narration": "ശബാഷ്! നിങ്ങൾ ശരിയായി പറഞ്ഞോ?"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ഊഹിക്കാമോ? 🥭 മഞ്ഞ നിറമുള്ള മധുരമുള്ള പഴം!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#ഊഹിക്കാമോ"
+    ]
+  }
+}

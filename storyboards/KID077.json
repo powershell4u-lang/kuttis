@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID077",
+  "category": "animals_birds",
+  "template": "animal_intro",
+  "episode": 77,
+  "topic": "മയിൽ",
+  "title": "മയിൽ",
+  "learning_objective": "Get to know: peacock.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "peacock",
+      "kind": "object",
+      "procedural": "peacock",
+      "prompt": "cute storybook illustration of a peacock, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "മയിൽ",
+      "subtitle": "നമുക്ക് പരിചയപ്പെടാം",
+      "hero": "peacock",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് ഭംഗിയുള്ള ഒരു പക്ഷിയെ പരിചയപ്പെടാം!"
+    },
+    {
+      "id": "name",
+      "type": "object_reveal",
+      "asset": "peacock",
+      "label": "മയിൽ",
+      "narration": "ഇതാണ് മയിൽ. മയിൽ നമ്മുടെ ദേശീയ പക്ഷിയാണ്."
+    },
+    {
+      "id": "fact",
+      "type": "object_reveal",
+      "asset": "peacock",
+      "label": "ഭംഗിയുള്ള പീലികൾ",
+      "narration": "മഴ വരുമ്പോൾ മയിൽ പീലി വിടർത്തി നൃത്തം ചെയ്യും."
+    },
+    {
+      "id": "answer",
+      "type": "answer_reveal",
+      "asset": "peacock",
+      "text": "മയിൽ",
+      "narration": "പീലി വിടർത്തി ആടുന്ന പക്ഷി ഏതാ? മയിൽ!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "മിടുക്കർ!",
+      "narration": "ആഹാ, മിടുക്കർ! മയിലിനെ ഇഷ്ടമായോ?"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "കുഞ്ഞുങ്ങൾക്കായി പേജ് ഫോളോ ചെയ്യൂ. നാളെ കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "മയിൽ 🦚 പീലി വിടർത്തി ആടുന്ന ദേശീയ പക്ഷി!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#മൃഗങ്ങൾ"
+    ]
+  }
+}

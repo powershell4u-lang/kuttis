@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID060",
+  "category": "numbers_counting",
+  "template": "counting_lesson",
+  "episode": 60,
+  "topic": "ഒമ്പത് പന്തുകൾ എണ്ണാം",
+  "title": "ഒമ്പത് പന്തുകൾ എണ്ണാം",
+  "learning_objective": "Count from one to 9.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "ball",
+      "kind": "object",
+      "procedural": "ball",
+      "prompt": "cute storybook illustration of a ball, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "ഒമ്പത് പന്തുകൾ",
+      "subtitle": "എണ്ണാം",
+      "hero": "ball",
+      "narration": "ചക്കരക്കുട്ടികളേ, നമുക്ക് ഇന്ന് പന്തുകൾ എണ്ണിനോക്കാം!"
+    },
+    {
+      "id": "intro",
+      "type": "object_reveal",
+      "asset": "ball",
+      "label": "പന്ത്",
+      "narration": "ഇതാ ഒരു നിറമുള്ള പന്ത്! പന്ത് കളിക്കാൻ എന്ത് രസമാണ്!"
+    },
+    {
+      "id": "count1",
+      "type": "object_counting",
+      "asset": "ball",
+      "count": 9,
+      "sync": [
+        "ഒന്ന്",
+        "രണ്ട്",
+        "മൂന്ന്",
+        "നാല്",
+        "അഞ്ച്",
+        "ആറ്",
+        "ഏഴ്",
+        "എട്ട്",
+        "ഒമ്പത്"
+      ],
+      "narration": "നമുക്ക് പതുക്കെ എണ്ണാം. ഒന്ന്, രണ്ട്, മൂന്ന്, നാല്, അഞ്ച്, ആറ്, ഏഴ്, എട്ട്, ഒമ്പത്."
+    },
+    {
+      "id": "count2",
+      "type": "object_counting",
+      "asset": "ball",
+      "count": 9,
+      "sync": [
+        "ഒന്ന്",
+        "രണ്ട്",
+        "മൂന്ന്",
+        "നാല്",
+        "അഞ്ച്",
+        "ആറ്",
+        "ഏഴ്",
+        "എട്ട്",
+        "ഒമ്പത്"
+      ],
+      "narration": "ഇനി എല്ലാവരും കൂടെ ഉറക്കെ പറഞ്ഞേ! ഒന്ന്, രണ്ട്, മൂന്ന്, നാല്, അഞ്ച്, ആറ്, ഏഴ്, എട്ട്, ഒമ്പത്!"
+    },
+    {
+      "id": "total",
+      "type": "number_reveal",
+      "number": 9,
+      "word": "ഒമ്പത്",
+      "asset": "ball",
+      "narration": "ആകെ ഒമ്പത് പന്തുകൾ! ഒമ്പത്!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ശബാഷ്!",
+      "narration": "ആഹാ, എത്ര നന്നായി എണ്ണി! മിടുക്കർ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ഒമ്പത് പന്തുകൾ എണ്ണാം ⚽ കുട്ടികളോടൊപ്പം ഒമ്പത് വരെ എണ്ണൂ!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#എണ്ണാം"
+    ]
+  }
+}

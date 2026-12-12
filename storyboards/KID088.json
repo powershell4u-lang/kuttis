@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID088",
+  "category": "english_alphabet",
+  "template": "english_vocabulary",
+  "episode": 88,
+  "topic": "H for House — വീട്",
+  "title": "H for House — വീട്",
+  "learning_objective": "English letter H and the word House.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "house",
+      "kind": "object",
+      "procedural": "house",
+      "prompt": "cute storybook illustration of a house, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "H for House",
+      "subtitle": "English പഠിക്കാം",
+      "hero": "house",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു English അക്ഷരം പഠിക്കാം!"
+    },
+    {
+      "id": "letter",
+      "type": "letter_reveal",
+      "letter": "H",
+      "asset": "house",
+      "color": "#5B8DEF",
+      "narration": "ഇതാണ് H. എല്ലാവരും പറഞ്ഞേ, H!"
+    },
+    {
+      "id": "word",
+      "type": "word_reveal",
+      "word": "House",
+      "asset": "house",
+      "highlight": "H",
+      "narration": "H for House. House."
+    },
+    {
+      "id": "meaning",
+      "type": "object_reveal",
+      "asset": "house",
+      "label": "വീട്",
+      "narration": "House എന്നാൽ വീട്. നമ്മൾ എല്ലാവരും വീട്ടിൽ സന്തോഷത്തോടെ ജീവിക്കുന്നു."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "H for House!",
+      "narration": "H for House! ഒന്നുകൂടി പറഞ്ഞേ. H for House! ശബാഷ്!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "കുഞ്ഞുങ്ങൾക്കായി പേജ് ഫോളോ ചെയ്യൂ. നാളെ കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "H for House 🏠 House എന്നാൽ വീട്!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#ABC"
+    ]
+  }
+}

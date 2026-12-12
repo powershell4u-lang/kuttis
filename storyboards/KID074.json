@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID074",
+  "category": "colors_shapes",
+  "template": "colors_shapes",
+  "episode": 74,
+  "topic": "പിങ്ക് നിറം",
+  "title": "പിങ്ക് നിറം",
+  "learning_objective": "Recognise the colour പിങ്ക്.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "flower",
+      "kind": "object",
+      "procedural": "flower",
+      "prompt": "cute storybook illustration of a flower, soft pastel colors, white background, no text"
+    },
+    {
+      "id": "butterfly",
+      "kind": "object",
+      "procedural": "butterfly",
+      "prompt": "cute storybook illustration of a butterfly, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "പിങ്ക് നിറം",
+      "subtitle": "നിറങ്ങൾ പഠിക്കാം",
+      "hero": "flower",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു നിറം പഠിക്കാം!"
+    },
+    {
+      "id": "colour",
+      "type": "color_reveal",
+      "color": "#FF8FB1",
+      "name": "പിങ്ക്",
+      "asset": "flower",
+      "narration": "ഇതാണ് പിങ്ക് നിറം. എല്ലാവരും പറഞ്ഞേ, പിങ്ക്!"
+    },
+    {
+      "id": "obj1",
+      "type": "object_reveal",
+      "asset": "flower",
+      "label": "പൂവ്",
+      "narration": "ഇതാ ഒരു പൂവ്. ഈ പൂവിന് പിങ്ക് നിറമാണ്."
+    },
+    {
+      "id": "obj2",
+      "type": "object_reveal",
+      "asset": "butterfly",
+      "label": "പൂമ്പാറ്റ",
+      "narration": "പൂമ്പാറ്റയുടെ ചിറകിലും പിങ്ക് നിറം ഉണ്ട്!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "പിങ്ക്!",
+      "narration": "പിങ്ക്! എത്ര ഭംഗിയുള്ള നിറം!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "പിങ്ക് നിറം 🩷 പൂവും പൂമ്പാറ്റയും!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#നിറങ്ങൾ"
+    ]
+  }
+}

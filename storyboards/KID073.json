@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID073",
+  "category": "general_knowledge",
+  "template": "guess_quiz",
+  "episode": 73,
+  "topic": "മഴ എവിടെ നിന്ന്?",
+  "title": "മഴ എവിടെ നിന്ന്?",
+  "learning_objective": "General knowledge: മേഘങ്ങളിൽ നിന്ന്.",
+  "characters": [],
+  "assets": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "മഴ എവിടെ നിന്ന്?",
+      "subtitle": "ഒരു കുഞ്ഞു ചോദ്യം",
+      "hero": "cloud",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് ഒരു കുഞ്ഞു ചോദ്യം!"
+    },
+    {
+      "id": "question",
+      "type": "multiple_choice",
+      "question": "മഴ എവിടെ നിന്ന് വരുന്നു?",
+      "options": [
+        {
+          "text": "മേഘം"
+        },
+        {
+          "text": "മരം"
+        },
+        {
+          "text": "മല"
+        }
+      ],
+      "narration": "മഴ എവിടെ നിന്നാണ് വരുന്നത്? മേഘം? മരം? മല?"
+    },
+    {
+      "id": "wait",
+      "type": "countdown",
+      "from": 3,
+      "sync": [
+        "മൂന്ന്",
+        "രണ്ട്",
+        "ഒന്ന്"
+      ],
+      "narration": "ആലോചിച്ചു നോക്കൂ. മൂന്ന്. രണ്ട്. ഒന്ന്."
+    },
+    {
+      "id": "answer",
+      "type": "answer_reveal",
+      "asset": "cloud",
+      "text": "മേഘങ്ങളിൽ നിന്ന്",
+      "narration": "ശരിയുത്തരം മേഘം! മഴ മേഘങ്ങളിൽ നിന്നാണ് പെയ്യുന്നത്."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ശബാഷ്!",
+      "narration": "ശബാഷ്! കറുത്ത മേഘങ്ങൾ വന്നാൽ മഴ വരും."
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+    }
+  ],
+  "facebook": {
+    "caption": "മഴ എവിടെ നിന്ന്? ☁️ മേഘങ്ങളിൽ നിന്ന്!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#അറിവുകൾ"
+    ]
+  }
+}

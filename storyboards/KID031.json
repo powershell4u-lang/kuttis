@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID031",
+  "category": "animals_birds",
+  "template": "animal_intro",
+  "episode": 31,
+  "topic": "പശു",
+  "title": "പശു",
+  "learning_objective": "Get to know: cow.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "cow",
+      "kind": "character",
+      "procedural": "cow",
+      "prompt": "cute storybook illustration of a cow, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "പശു",
+      "subtitle": "നമുക്ക് പരിചയപ്പെടാം",
+      "hero": "cow",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് ഒരു നല്ല മൃഗത്തെ പരിചയപ്പെടാം!"
+    },
+    {
+      "id": "name",
+      "type": "object_reveal",
+      "asset": "cow",
+      "label": "പശു",
+      "narration": "ഇതാണ് പശു. പശു അംബേ എന്ന് കരയും."
+    },
+    {
+      "id": "fact",
+      "type": "object_reveal",
+      "asset": "cow",
+      "label": "നമുക്ക് പാൽ തരും",
+      "narration": "പശു പുല്ല് തിന്നും. പശു നമുക്ക് പാൽ തരും."
+    },
+    {
+      "id": "answer",
+      "type": "answer_reveal",
+      "asset": "cow",
+      "text": "പശു",
+      "narration": "നമുക്ക് പാൽ തരുന്നത് ആരാ? പശു!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "മിടുക്കർ!",
+      "narration": "ആഹാ, മിടുക്കർ! പാൽ കുടിക്കാൻ ഇഷ്ടമാണോ?"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+    }
+  ],
+  "facebook": {
+    "caption": "പശു 🐄 നമുക്ക് പാൽ തരുന്ന നല്ല മൃഗം!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#മൃഗങ്ങൾ"
+    ]
+  }
+}

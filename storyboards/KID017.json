@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID017",
+  "category": "fruits_vegetables",
+  "template": "animal_intro",
+  "episode": 17,
+  "topic": "ഓറഞ്ച്",
+  "title": "ഓറഞ്ച്",
+  "learning_objective": "Get to know: orange.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "orange",
+      "kind": "object",
+      "procedural": "orange",
+      "prompt": "cute storybook illustration of a orange, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "ഓറഞ്ച്",
+      "subtitle": "നമുക്ക് പരിചയപ്പെടാം",
+      "hero": "orange",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് ഒരു രുചിയുള്ള പഴം പരിചയപ്പെടാം!"
+    },
+    {
+      "id": "name",
+      "type": "object_reveal",
+      "asset": "orange",
+      "label": "ഓറഞ്ച്",
+      "narration": "ഇതാണ് ഓറഞ്ച്. ഓറഞ്ചിന്റെ നിറവും ഓറഞ്ച് തന്നെ!"
+    },
+    {
+      "id": "fact",
+      "type": "object_reveal",
+      "asset": "orange",
+      "label": "മധുരവും പുളിയും",
+      "narration": "ഓറഞ്ചിന്റെ തൊലി കളഞ്ഞാൽ ഉള്ളിൽ ചെറിയ അല്ലികൾ ഉണ്ട്. നല്ല മധുരവും കുറച്ചു പുളിയും."
+    },
+    {
+      "id": "answer",
+      "type": "answer_reveal",
+      "asset": "orange",
+      "text": "ഓറഞ്ച്",
+      "narration": "ഉരുണ്ട ഈ പഴം ഏതാ? ഓറഞ്ച്!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "മിടുക്കർ!",
+      "narration": "ആഹാ, മിടുക്കർ! ഓറഞ്ച് കഴിക്കാൻ ഇഷ്ടമാണോ?"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ഓറഞ്ച് 🍊 ഉരുണ്ട, മധുരമുള്ള പഴം. കുട്ടികളോടൊപ്പം പരിചയപ്പെടാം!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#പഴങ്ങൾ"
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID079",
+  "category": "quiz",
+  "template": "guess_quiz",
+  "episode": 79,
+  "topic": "ഊഹിക്കാമോ? കോഴി",
+  "title": "ഊഹിക്കാമോ? കോഴി",
+  "learning_objective": "Guess the hen from a clue.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "hen",
+      "kind": "object",
+      "procedural": "hen",
+      "prompt": "cute storybook illustration of a hen, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "ഊഹിക്കാമോ?",
+      "subtitle": "ഒരു കുഞ്ഞു ചോദ്യം",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഒരു കുഞ്ഞു ചോദ്യം! ഉത്തരം പറയാമോ?"
+    },
+    {
+      "id": "clue",
+      "type": "guess_object",
+      "clue": "രാവിലെ കൊക്കരക്കോ",
+      "asset": "hen",
+      "narration": "തലയിൽ ചുവന്ന പൂവുണ്ട്. ഞാൻ മുട്ടയിടും. എന്റെ കൂട്ടുകാരൻ രാവിലെ കൊക്കരക്കോ എന്ന് കൂവും. ഞാൻ ആരാ?"
+    },
+    {
+      "id": "wait",
+      "type": "countdown",
+      "from": 3,
+      "sync": [
+        "മൂന്ന്",
+        "രണ്ട്",
+        "ഒന്ന്"
+      ],
+      "narration": "ആലോചിച്ചു നോക്കൂ. മൂന്ന്. രണ്ട്. ഒന്ന്."
+    },
+    {
+      "id": "answer",
+      "type": "answer_reveal",
+      "asset": "hen",
+      "text": "കോഴി",
+      "narration": "ഉത്തരം കോഴി!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ശബാഷ്!",
+      "narration": "ശബാഷ്! നിങ്ങൾ ശരിയായി പറഞ്ഞോ?"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ഊഹിക്കാമോ? 🐔 തലയിൽ ചുവന്ന പൂവുള്ള പക്ഷി!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#ഊഹിക്കാമോ"
+    ]
+  }
+}

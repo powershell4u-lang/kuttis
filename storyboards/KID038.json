@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID038",
+  "category": "colors_shapes",
+  "template": "colors_shapes",
+  "episode": 38,
+  "topic": "പച്ച നിറം",
+  "title": "പച്ച നിറം",
+  "learning_objective": "Recognise the colour പച്ച.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "leaf",
+      "kind": "object",
+      "procedural": "leaf",
+      "prompt": "cute storybook illustration of a leaf, soft pastel colors, white background, no text"
+    },
+    {
+      "id": "parrot",
+      "kind": "object",
+      "procedural": "parrot",
+      "prompt": "cute storybook illustration of a parrot, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "പച്ച നിറം",
+      "subtitle": "നിറങ്ങൾ പഠിക്കാം",
+      "hero": "leaf",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു നിറം പഠിക്കാം!"
+    },
+    {
+      "id": "colour",
+      "type": "color_reveal",
+      "color": "#4DA65A",
+      "name": "പച്ച",
+      "asset": "leaf",
+      "narration": "ഇതാണ് പച്ച നിറം. എല്ലാവരും പറഞ്ഞേ, പച്ച!"
+    },
+    {
+      "id": "obj1",
+      "type": "object_reveal",
+      "asset": "leaf",
+      "label": "ഇല",
+      "narration": "ഇതാ ഒരു ഇല. ഇലയുടെ നിറം പച്ചയാണ്."
+    },
+    {
+      "id": "obj2",
+      "type": "object_reveal",
+      "asset": "parrot",
+      "label": "തത്ത",
+      "narration": "നമ്മുടെ തത്തയും പച്ച നിറമാണ്!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "പച്ച!",
+      "narration": "പച്ച! പുറത്തു നോക്കൂ, എത്ര പച്ച മരങ്ങൾ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+    }
+  ],
+  "facebook": {
+    "caption": "പച്ച നിറം 💚 ഇലയും തത്തയും പച്ചയാണ്!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#നിറങ്ങൾ"
+    ]
+  }
+}

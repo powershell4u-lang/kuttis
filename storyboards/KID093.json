@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID093",
+  "category": "rhyme",
+  "template": "nursery_rhyme",
+  "episode": 93,
+  "topic": "ഉറക്കുപാട്ട്",
+  "title": "ഉറക്കുപാട്ട്",
+  "learning_objective": "Sing an original Malayalam rhyme.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "moon",
+      "kind": "object",
+      "procedural": "moon",
+      "prompt": "cute storybook illustration of a moon, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "ഉറക്കുപാട്ട്",
+      "subtitle": "ഒരു കുഞ്ഞിപ്പാട്ട്",
+      "hero": "moon",
+      "narration": "ചക്കരക്കുട്ടികളേ, നമുക്ക് ഒരു കുഞ്ഞിപ്പാട്ട് പാടാം!"
+    },
+    {
+      "id": "verse1",
+      "type": "object_reveal",
+      "asset": "moon",
+      "label": "അമ്പിളി",
+      "narration": "ഉറങ്ങുറങ്ങെന്റെ പൊന്നുമോളേ, ഉറങ്ങുറങ്ങെന്റെ പൊന്നുമോനേ."
+    },
+    {
+      "id": "verse2",
+      "type": "object_reveal",
+      "asset": "star_badge",
+      "label": "നക്ഷത്രം",
+      "narration": "അമ്പിളി വന്നു, നക്ഷത്രം വന്നു, കൂട്ടിന് കാറ്റും പതുക്കെ വന്നു."
+    },
+    {
+      "id": "verse3",
+      "type": "object_reveal",
+      "asset": "moon",
+      "label": "ഉറങ്ങാം",
+      "narration": "കണ്ണുകൾ പൂട്ടി ഉറങ്ങാം, നല്ല സ്വപ്നങ്ങൾ കാണാം."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "എത്ര നന്നായി!",
+      "narration": "ആഹാ, എത്ര നന്നായി പാടി! മിടുക്കർ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ഉറക്കുപാട്ട് 🌙 കുഞ്ഞുങ്ങളെ ഉറക്കാൻ ഒരു പാട്ട്.",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#കുട്ടിപ്പാട്ടുകൾ"
+    ]
+  }
+}

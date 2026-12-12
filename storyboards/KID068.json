@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID068",
+  "category": "malayalam_alphabet",
+  "template": "malayalam_alphabet",
+  "episode": 68,
+  "topic": "ഐ — ഐസ്ക്രീം",
+  "title": "ഐ — ഐസ്ക്രീം",
+  "learning_objective": "Recognise the letter 'ഐ' through the word 'ഐസ്ക്രീം'.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "icecream",
+      "kind": "object",
+      "procedural": "icecream",
+      "prompt": "cute storybook illustration of a icecream, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "ഐ — ഐസ്ക്രീം",
+      "subtitle": "അക്ഷരം പഠിക്കാം",
+      "hero": "icecream",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു പുതിയ അക്ഷരം പഠിക്കാം!"
+    },
+    {
+      "id": "letter",
+      "type": "letter_reveal",
+      "letter": "ഐ",
+      "asset": "icecream",
+      "narration": "ഇതാണ് ഐ. ഐ എന്ന അക്ഷരം. എല്ലാവരും ഒന്നിച്ചു പറഞ്ഞേ, ഐ!"
+    },
+    {
+      "id": "word",
+      "type": "word_reveal",
+      "word": "ഐസ്ക്രീം",
+      "asset": "icecream",
+      "highlight": "ഐ",
+      "narration": "ഐ കൊണ്ട് തുടങ്ങുന്ന വാക്ക് നോക്കൂ. ഐസ്ക്രീം. ഐ, ഐസ്ക്രീം."
+    },
+    {
+      "id": "object",
+      "type": "object_reveal",
+      "asset": "icecream",
+      "label": "ഐസ്ക്രീം",
+      "narration": "ഇതാ ഐസ്ക്രീം. തണുപ്പും മധുരവും ഉള്ള ഐസ്ക്രീം!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ഐ — ഐസ്ക്രീം",
+      "narration": "ഐ, ഐസ്ക്രീം! ഒന്നുകൂടി പറഞ്ഞേ. ഐ, ഐസ്ക്രീം! ശബാഷ്!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ഐ — ഐസ്ക്രീം 🍦 ഇന്നത്തെ അക്ഷരം 'ഐ'.",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#അക്ഷരമാല"
+    ]
+  }
+}

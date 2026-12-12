@@ -49,6 +49,9 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          # prepared storyboards only (docs/100_DAYS.md). Set repo variable KIDS_USE_GEMINI=true to let
+          # Gemini write storyboards for topics that have none.
+          KIDS_USE_GEMINI: ${{ vars.KIDS_USE_GEMINI }}
         run: |
           git config user.name "Magix Kids Automation"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

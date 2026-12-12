@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID083",
+  "category": "good_habits",
+  "template": "good_habit",
+  "episode": 83,
+  "topic": "കളിപ്പാട്ടം പങ്കുവയ്ക്കാം",
+  "title": "കളിപ്പാട്ടം പങ്കുവയ്ക്കാം",
+  "learning_objective": "Good habit: കളിപ്പാട്ടം പങ്കുവയ്ക്കാം.",
+  "characters": [
+    {
+      "id": "boy",
+      "name": "കണ്ണൻ",
+      "description": "cheerful boy with black hair",
+      "asset": "boy"
+    },
+    {
+      "id": "girl",
+      "name": "മിന്നു",
+      "description": "girl",
+      "asset": "girl"
+    }
+  ],
+  "assets": [
+    {
+      "id": "boy",
+      "kind": "character",
+      "procedural": "boy",
+      "prompt": "cute storybook illustration of a boy, soft pastel colors, white background, no text",
+      "variants": [
+        "happy",
+        "sad"
+      ]
+    },
+    {
+      "id": "ball",
+      "kind": "object",
+      "procedural": "ball",
+      "prompt": "cute storybook illustration of a ball, soft pastel colors, white background, no text"
+    },
+    {
+      "id": "girl",
+      "kind": "character",
+      "procedural": "girl",
+      "prompt": "cute storybook illustration of a girl, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "story_intro",
+      "title": "കളിപ്പാട്ടം പങ്കുവയ്ക്കാം",
+      "background": "pastel",
+      "characters": [
+        "boy",
+        "girl"
+      ],
+      "narration": "കുഞ്ഞുമക്കളേ, ഇതാ കണ്ണനും കൂട്ടുകാരി മിന്നുവും."
+    },
+    {
+      "id": "talk",
+      "type": "character_dialogue",
+      "asset": "boy",
+      "text": "നമുക്ക് ഒന്നിച്ച് കളിക്കാം!",
+      "narration": "കണ്ണൻ പറഞ്ഞു: മിന്നൂ, നമുക്ക് ഒന്നിച്ച് കളിക്കാം!"
+    },
+    {
+      "id": "object",
+      "type": "object_reveal",
+      "asset": "ball",
+      "label": "പന്ത്",
+      "narration": "കണ്ണന്റെ കയ്യിൽ ഒരു നിറമുള്ള പന്ത് ഉണ്ട്."
+    },
+    {
+      "id": "again",
+      "type": "story_scene",
+      "characters": [
+        "boy"
+      ],
+      "camera": "push",
+      "narration": "കണ്ണൻ മിന്നുവിനും പന്ത് കൊടുത്തു. രണ്ടുപേരും ഒന്നിച്ചു കളിച്ചു."
+    },
+    {
+      "id": "happy",
+      "type": "emotion_reveal",
+      "asset": "boy",
+      "emotion": "happy",
+      "narration": "ഒന്നിച്ചു കളിച്ചപ്പോൾ ഇരട്ടി സന്തോഷം!"
+    },
+    {
+      "id": "moral",
+      "type": "moral_message",
+      "text": "കളിപ്പാട്ടങ്ങൾ പങ്കുവയ്ക്കാം",
+      "narration": "പൊന്നുമക്കളേ, കളിപ്പാട്ടങ്ങൾ കൂട്ടുകാരുമായി പങ്കുവയ്ക്കണം, കേട്ടോ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+    }
+  ],
+  "facebook": {
+    "caption": "കളിപ്പാട്ടം പങ്കുവയ്ക്കാം ⚽ ഒന്നിച്ചു കളിച്ചാൽ ഇരട്ടി സന്തോഷം!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#നല്ലശീലങ്ങൾ"
+    ]
+  }
+}

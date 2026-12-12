@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID052",
+  "category": "english_alphabet",
+  "template": "english_vocabulary",
+  "episode": 52,
+  "topic": "E for Elephant — ആന",
+  "title": "E for Elephant — ആന",
+  "learning_objective": "English letter E and the word Elephant.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "elephant",
+      "kind": "object",
+      "procedural": "elephant",
+      "prompt": "cute storybook illustration of a elephant, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "E for Elephant",
+      "subtitle": "English പഠിക്കാം",
+      "hero": "elephant",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു English അക്ഷരം പഠിക്കാം!"
+    },
+    {
+      "id": "letter",
+      "type": "letter_reveal",
+      "letter": "E",
+      "asset": "elephant",
+      "color": "#5B8DEF",
+      "narration": "ഇതാണ് E. എല്ലാവരും പറഞ്ഞേ, E!"
+    },
+    {
+      "id": "word",
+      "type": "word_reveal",
+      "word": "Elephant",
+      "asset": "elephant",
+      "highlight": "E",
+      "narration": "E for Elephant. Elephant."
+    },
+    {
+      "id": "meaning",
+      "type": "object_reveal",
+      "asset": "elephant",
+      "label": "ആന",
+      "narration": "Elephant എന്നാൽ ആന. ആനയ്ക്ക് നീണ്ട തുമ്പിക്കൈ ഉണ്ട്."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "E for Elephant!",
+      "narration": "E for Elephant! ഒന്നുകൂടി പറഞ്ഞേ. E for Elephant! ശബാഷ്!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "കുഞ്ഞുങ്ങൾക്കായി പേജ് ഫോളോ ചെയ്യൂ. നാളെ കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "E for Elephant 🐘 Elephant എന്നാൽ ആന!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#ABC"
+    ]
+  }
+}

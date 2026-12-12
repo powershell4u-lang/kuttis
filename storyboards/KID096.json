@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID096",
+  "category": "numbers_counting",
+  "template": "counting_lesson",
+  "episode": 96,
+  "topic": "അഞ്ച് ഓറഞ്ചുകൾ എണ്ണാം",
+  "title": "അഞ്ച് ഓറഞ്ചുകൾ എണ്ണാം",
+  "learning_objective": "Count from one to 5.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "orange",
+      "kind": "object",
+      "procedural": "orange",
+      "prompt": "cute storybook illustration of a orange, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "അഞ്ച് ഓറഞ്ചുകൾ",
+      "subtitle": "എണ്ണാം",
+      "hero": "orange",
+      "narration": "ചക്കരക്കുട്ടികളേ, നമുക്ക് ഇന്ന് ഓറഞ്ചുകൾ എണ്ണിനോക്കാം!"
+    },
+    {
+      "id": "intro",
+      "type": "object_reveal",
+      "asset": "orange",
+      "label": "ഓറഞ്ച്",
+      "narration": "ഇതാ ഒരു ഓറഞ്ച്! ഉരുണ്ട, മധുരമുള്ള ഓറഞ്ച്."
+    },
+    {
+      "id": "count1",
+      "type": "object_counting",
+      "asset": "orange",
+      "count": 5,
+      "sync": [
+        "ഒന്ന്",
+        "രണ്ട്",
+        "മൂന്ന്",
+        "നാല്",
+        "അഞ്ച്"
+      ],
+      "narration": "നമുക്ക് പതുക്കെ എണ്ണാം. ഒന്ന്, രണ്ട്, മൂന്ന്, നാല്, അഞ്ച്."
+    },
+    {
+      "id": "count2",
+      "type": "object_counting",
+      "asset": "orange",
+      "count": 5,
+      "sync": [
+        "ഒന്ന്",
+        "രണ്ട്",
+        "മൂന്ന്",
+        "നാല്",
+        "അഞ്ച്"
+      ],
+      "narration": "ഇനി എല്ലാവരും കൂടെ ഉറക്കെ പറഞ്ഞേ! ഒന്ന്, രണ്ട്, മൂന്ന്, നാല്, അഞ്ച്!"
+    },
+    {
+      "id": "total",
+      "type": "number_reveal",
+      "number": 5,
+      "word": "അഞ്ച്",
+      "asset": "orange",
+      "narration": "ആകെ അഞ്ച് ഓറഞ്ചുകൾ! അഞ്ച്!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ശബാഷ്!",
+      "narration": "ആഹാ, എത്ര നന്നായി എണ്ണി! മിടുക്കർ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "കുഞ്ഞുങ്ങൾക്കായി പേജ് ഫോളോ ചെയ്യൂ. നാളെ കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "അഞ്ച് ഓറഞ്ചുകൾ എണ്ണാം 🍊 കുട്ടികളോടൊപ്പം അഞ്ച് വരെ എണ്ണൂ!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#എണ്ണാം"
+    ]
+  }
+}

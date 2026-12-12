@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID030",
+  "category": "quiz",
+  "template": "guess_quiz",
+  "episode": 30,
+  "topic": "ഊഹിക്കാമോ? തത്ത",
+  "title": "ഊഹിക്കാമോ? തത്ത",
+  "learning_objective": "Guess the parrot from a clue.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "parrot",
+      "kind": "object",
+      "procedural": "parrot",
+      "prompt": "cute storybook illustration of a parrot, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "ഊഹിക്കാമോ?",
+      "subtitle": "ഒരു കുഞ്ഞു ചോദ്യം",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഒരു കുഞ്ഞു ചോദ്യം! ഉത്തരം പറയാമോ?"
+    },
+    {
+      "id": "clue",
+      "type": "guess_object",
+      "clue": "പച്ച നിറം, ചുവന്ന കൊക്ക്",
+      "asset": "parrot",
+      "narration": "എനിക്ക് പച്ച നിറമാണ്. ചുവന്ന വളഞ്ഞ കൊക്കുണ്ട്. ഞാൻ ആരാ?"
+    },
+    {
+      "id": "wait",
+      "type": "countdown",
+      "from": 3,
+      "sync": [
+        "മൂന്ന്",
+        "രണ്ട്",
+        "ഒന്ന്"
+      ],
+      "narration": "ആലോചിച്ചു നോക്കൂ. മൂന്ന്. രണ്ട്. ഒന്ന്."
+    },
+    {
+      "id": "answer",
+      "type": "answer_reveal",
+      "asset": "parrot",
+      "text": "തത്ത",
+      "narration": "ഉത്തരം തത്ത! തത്തമ്മ!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ശബാഷ്!",
+      "narration": "ശബാഷ്! നിങ്ങൾ ശരിയായി പറഞ്ഞോ?"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ഊഹിക്കാമോ? 🦜 പച്ച നിറവും ചുവന്ന കൊക്കും ഉള്ള പക്ഷി!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#ഊഹിക്കാമോ"
+    ]
+  }
+}

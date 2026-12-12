@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID057",
+  "category": "rhyme",
+  "template": "nursery_rhyme",
+  "episode": 57,
+  "topic": "അമ്പിളിമാമൻ",
+  "title": "അമ്പിളിമാമൻ",
+  "learning_objective": "Sing an original Malayalam rhyme.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "moon",
+      "kind": "object",
+      "procedural": "moon",
+      "prompt": "cute storybook illustration of a moon, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "അമ്പിളിമാമൻ",
+      "subtitle": "ഒരു കുഞ്ഞിപ്പാട്ട്",
+      "hero": "moon",
+      "narration": "ചക്കരക്കുട്ടികളേ, നമുക്ക് ഒരു കുഞ്ഞിപ്പാട്ട് പാടാം!"
+    },
+    {
+      "id": "verse1",
+      "type": "object_reveal",
+      "asset": "moon",
+      "label": "അമ്പിളി",
+      "narration": "അമ്പിളിമാമാ, അമ്പിളിമാമാ, ആകാശത്ത് ചിരിക്കും മാമാ."
+    },
+    {
+      "id": "verse2",
+      "type": "object_reveal",
+      "asset": "star_badge",
+      "label": "നക്ഷത്രം",
+      "narration": "കൂട്ടിന് മിന്നും നക്ഷത്രങ്ങൾ, കൂടെ കളിക്കും മേഘങ്ങൾ."
+    },
+    {
+      "id": "verse3",
+      "type": "object_reveal",
+      "asset": "moon",
+      "label": "ചിരി",
+      "narration": "രാത്രി മുഴുവൻ വെളിച്ചം തന്ന്, ഞങ്ങളെ നോക്കി ചിരിക്കും മാമാ."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "എത്ര നന്നായി!",
+      "narration": "ആഹാ, എത്ര നന്നായി പാടി! മിടുക്കർ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "കുഞ്ഞുങ്ങൾക്കായി പേജ് ഫോളോ ചെയ്യൂ. നാളെ കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "അമ്പിളിമാമൻ 🌙 കുട്ടികളോടൊപ്പം പാടാം!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#കുട്ടിപ്പാട്ടുകൾ"
+    ]
+  }
+}

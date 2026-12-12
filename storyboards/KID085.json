@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID085",
+  "category": "general_knowledge",
+  "template": "guess_quiz",
+  "episode": 85,
+  "topic": "എത്ര മാസം?",
+  "title": "എത്ര മാസം?",
+  "learning_objective": "General knowledge: പന്ത്രണ്ട് മാസം.",
+  "characters": [],
+  "assets": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "എത്ര മാസം?",
+      "subtitle": "ഒരു കുഞ്ഞു ചോദ്യം",
+      "hero": "star_badge",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് ഒരു കുഞ്ഞു ചോദ്യം!"
+    },
+    {
+      "id": "question",
+      "type": "multiple_choice",
+      "question": "ഒരു വർഷത്തിൽ എത്ര മാസം?",
+      "options": [
+        {
+          "text": "പത്ത്"
+        },
+        {
+          "text": "പന്ത്രണ്ട്"
+        },
+        {
+          "text": "അഞ്ച്"
+        }
+      ],
+      "narration": "ഒരു വർഷത്തിൽ എത്ര മാസങ്ങൾ ഉണ്ട്? പത്ത്? പന്ത്രണ്ട്? അഞ്ച്?"
+    },
+    {
+      "id": "wait",
+      "type": "countdown",
+      "from": 3,
+      "sync": [
+        "മൂന്ന്",
+        "രണ്ട്",
+        "ഒന്ന്"
+      ],
+      "narration": "ആലോചിച്ചു നോക്കൂ. മൂന്ന്. രണ്ട്. ഒന്ന്."
+    },
+    {
+      "id": "answer",
+      "type": "answer_reveal",
+      "asset": "star_badge",
+      "text": "പന്ത്രണ്ട് മാസം",
+      "narration": "ശരിയുത്തരം പന്ത്രണ്ട്! ഒരു വർഷത്തിൽ പന്ത്രണ്ട് മാസം ഉണ്ട്."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ശബാഷ്!",
+      "narration": "ശബാഷ്! ജനുവരി മുതൽ ഡിസംബർ വരെ പന്ത്രണ്ട് മാസം."
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ഒരു വർഷത്തിൽ എത്ര മാസം? 📆 പന്ത്രണ്ട്!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#അറിവുകൾ"
+    ]
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID087",
+  "category": "malayalam_story",
+  "template": "moral_story",
+  "episode": 87,
+  "topic": "മീനുവിന്റെ മഴക്കാലം",
+  "title": "മീനുവിന്റെ മഴക്കാലം",
+  "learning_objective": "Carry an umbrella in the rainy season.",
+  "characters": [
+    {
+      "id": "girl",
+      "name": "മീനു",
+      "description": "cute girl",
+      "asset": "girl"
+    }
+  ],
+  "assets": [
+    {
+      "id": "girl",
+      "kind": "character",
+      "procedural": "girl",
+      "prompt": "cute storybook illustration of a girl, soft pastel colors, white background, no text",
+      "variants": [
+        "sad",
+        "happy",
+        "surprised"
+      ]
+    },
+    {
+      "id": "umbrella",
+      "kind": "prop",
+      "procedural": "umbrella",
+      "prompt": "cute storybook illustration of a umbrella, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "story_intro",
+      "title": "മീനുവിന്റെ മഴക്കാലം",
+      "background": "meadow",
+      "characters": [
+        "girl"
+      ],
+      "positions": [
+        "left"
+      ],
+      "narration": "കുഞ്ഞുമക്കളേ, ഒരു കഥ കേൾക്കാം. മീനു സ്കൂളിൽ നിന്ന് വീട്ടിലേക്ക് നടക്കുകയായിരുന്നു."
+    },
+    {
+      "id": "cloud",
+      "type": "environment_transition",
+      "background": "meadow",
+      "props": [
+        {
+          "asset": "cloud",
+          "x": 1.6,
+          "scale": 0.6
+        }
+      ],
+      "narration": "പെട്ടെന്ന് ആകാശത്ത് കറുത്ത മേഘങ്ങൾ വന്നു."
+    },
+    {
+      "id": "oh",
+      "type": "emotion_reveal",
+      "asset": "girl",
+      "emotion": "surprised",
+      "narration": "അയ്യോ! മഴ വരുന്നു!"
+    },
+    {
+      "id": "umbrella",
+      "type": "character_dialogue",
+      "asset": "girl",
+      "text": "എന്റെ കുട എവിടെ?",
+      "narration": "മീനു ബാഗ് തുറന്നു നോക്കി. അമ്മ ബാഗിൽ കുട വച്ചിരുന്നു!"
+    },
+    {
+      "id": "prop",
+      "type": "environment_transition",
+      "background": "meadow",
+      "props": [
+        {
+          "asset": "umbrella",
+          "x": -0.8,
+          "scale": 0.7
+        }
+      ],
+      "narration": "മീനു കുട നിവർത്തി."
+    },
+    {
+      "id": "happy",
+      "type": "emotion_reveal",
+      "asset": "girl",
+      "emotion": "happy",
+      "narration": "മഴത്തുള്ളികൾ കുടയിൽ ടപ് ടപ് എന്ന് വീണു. മീനു പാട്ടും പാടി വീട്ടിലെത്തി."
+    },
+    {
+      "id": "moral",
+      "type": "moral_message",
+      "text": "മഴക്കാലത്ത് കുട കയ്യിൽ കരുതാം",
+      "narration": "പൊന്നുമക്കളേ, മഴക്കാലത്ത് പുറത്തു പോകുമ്പോൾ കുട കയ്യിൽ കരുതണം, കേട്ടോ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+    }
+  ],
+  "facebook": {
+    "caption": "മീനുവിന്റെ മഴക്കാലം ☔ മഴക്കാലത്ത് കുട മറക്കല്ലേ!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#കുട്ടിക്കഥകൾ"
+    ]
+  }
+}

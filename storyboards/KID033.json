@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID033",
+  "category": "colors_shapes",
+  "template": "colors_shapes",
+  "episode": 33,
+  "topic": "നക്ഷത്രം",
+  "title": "നക്ഷത്രം",
+  "learning_objective": "Recognise the shape star.",
+  "characters": [],
+  "assets": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "നക്ഷത്രം",
+      "subtitle": "ആകൃതികൾ പഠിക്കാം",
+      "hero": "star_badge",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു ആകൃതി പഠിക്കാം!"
+    },
+    {
+      "id": "shape",
+      "type": "shape_reveal",
+      "shape": "star",
+      "name": "നക്ഷത്രം",
+      "color": "#FFD23F",
+      "narration": "ഇതാണ് നക്ഷത്രം. നക്ഷത്രത്തിന് അഞ്ച് മുനകൾ ഉണ്ട്. എല്ലാവരും പറഞ്ഞേ, നക്ഷത്രം!"
+    },
+    {
+      "id": "obj",
+      "type": "object_reveal",
+      "asset": "star_badge",
+      "label": "നക്ഷത്രം",
+      "narration": "രാത്രിയിൽ ആകാശത്ത് നക്ഷത്രങ്ങൾ തിളങ്ങും."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "നക്ഷത്രം!",
+      "narration": "നക്ഷത്രം! മിന്നി മിന്നി തിളങ്ങുന്ന നക്ഷത്രം!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "കുഞ്ഞുങ്ങൾക്കായി പേജ് ഫോളോ ചെയ്യൂ. നാളെ കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "നക്ഷത്രം ⭐ അഞ്ച് മുനകളുള്ള ആകൃതി!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#നിറങ്ങൾ"
+    ]
+  }
+}

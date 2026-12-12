@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID034",
+  "category": "malayalam_alphabet",
+  "template": "malayalam_alphabet",
+  "episode": 34,
+  "topic": "ഊ — ഊഞ്ഞാൽ",
+  "title": "ഊ — ഊഞ്ഞാൽ",
+  "learning_objective": "Recognise the letter 'ഊ' through the word 'ഊഞ്ഞാൽ'.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "swing",
+      "kind": "object",
+      "procedural": "swing",
+      "prompt": "cute storybook illustration of a swing, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "ഊ — ഊഞ്ഞാൽ",
+      "subtitle": "അക്ഷരം പഠിക്കാം",
+      "hero": "swing",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു പുതിയ അക്ഷരം പഠിക്കാം!"
+    },
+    {
+      "id": "letter",
+      "type": "letter_reveal",
+      "letter": "ഊ",
+      "asset": "swing",
+      "narration": "ഇതാണ് ഊ. ഊ എന്ന അക്ഷരം. എല്ലാവരും ഒന്നിച്ചു പറഞ്ഞേ, ഊ!"
+    },
+    {
+      "id": "word",
+      "type": "word_reveal",
+      "word": "ഊഞ്ഞാൽ",
+      "asset": "swing",
+      "highlight": "ഊ",
+      "narration": "ഊ കൊണ്ട് തുടങ്ങുന്ന വാക്ക് നോക്കൂ. ഊഞ്ഞാൽ. ഊ, ഊഞ്ഞാൽ."
+    },
+    {
+      "id": "object",
+      "type": "object_reveal",
+      "asset": "swing",
+      "label": "ഊഞ്ഞാൽ",
+      "narration": "ഇതാണ് ഊഞ്ഞാൽ. ഊഞ്ഞാലാടാൻ എന്ത് രസമാണ്!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ഊ — ഊഞ്ഞാൽ",
+      "narration": "ഊ, ഊഞ്ഞാൽ! ഒന്നുകൂടി പറഞ്ഞേ. ഊ, ഊഞ്ഞാൽ! ശബാഷ്!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ഊ — ഊഞ്ഞാൽ 🌳 ഇന്നത്തെ അക്ഷരം 'ഊ'.",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#അക്ഷരമാല"
+    ]
+  }
+}

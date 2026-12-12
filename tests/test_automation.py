@@ -41,7 +41,23 @@ def local_queue(tmp_path, monkeypatch):
     monkeypatch.setattr(d, "storyboard_path", lambda qid: sbdir / f"{qid}.json")
     monkeypatch.setattr(d, "validate_storyboard", lambda sb: __import__("kids.validate", fromlist=["x"]).validate_storyboard(sb, queue_file=qfile))
     monkeypatch.setenv("GEMINI_API_KEY", "test")
+    monkeypatch.setenv("KIDS_USE_GEMINI", "true")
     return qfile, sbdir
+
+
+def test_prepared_mode_never_invents_storyboards(local_queue, monkeypatch):
+    """Default mode: a topic without a prepared storyboard is skipped, not failed, and Gemini is not called."""
+    qfile, sbdir = local_queue
+    monkeypatch.delenv("KIDS_USE_GEMINI")
+    monkeypatch.setattr(d, "gemini", lambda *a: pytest.fail("Gemini must not be called"))
+    item = [i for i in load_json(qfile)["queue"] if i["status"] == "pending"][1]
+    sb = dict(load_json(ROOT / "storyboards" / "KID002_counting_mangoes.json"), queue_id=item["id"],
+              topic=item["topic"], category=item["category"], template=item["template"])
+    (sbdir / f"{item['id']}.json").write_text(json.dumps(sb, ensure_ascii=False), encoding="utf-8")
+    path = d.plan(push=False)
+    assert path.endswith(f"{item['id']}.json")
+    first = [i for i in load_json(qfile)["queue"] if i["status"] == "pending"][0]
+    assert first["id"] != item["id"] and first["status"] == "pending"      # skipped one untouched
 
 
 def test_plan_skips_topics_without_illustrations(local_queue, monkeypatch):
@@ -132,5 +148,5 @@ def test_validator_allows_latin_in_english_lessons():
 def test_validator_rejects_unknown_illustration():
     from kids.validate import validate_storyboard
     sb = load_json(ROOT / "storyboards" / "KID002_counting_mangoes.json")
-    sb["assets"][0]["procedural"] = "elephant"
+    sb["assets"][0]["procedural"] = "giraffe"          # no giraffe drawing exists
     assert any("no offline illustration" in e for e in validate_storyboard(sb).errors)

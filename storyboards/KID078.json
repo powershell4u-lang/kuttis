@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID078",
+  "category": "fruits_vegetables",
+  "template": "animal_intro",
+  "episode": 78,
+  "topic": "മത്തങ്ങ",
+  "title": "മത്തങ്ങ",
+  "learning_objective": "Get to know: pumpkin.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "pumpkin",
+      "kind": "object",
+      "procedural": "pumpkin",
+      "prompt": "cute storybook illustration of a pumpkin, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "മത്തങ്ങ",
+      "subtitle": "നമുക്ക് പരിചയപ്പെടാം",
+      "hero": "pumpkin",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് ഒരു വലിയ പച്ചക്കറി പരിചയപ്പെടാം!"
+    },
+    {
+      "id": "name",
+      "type": "object_reveal",
+      "asset": "pumpkin",
+      "label": "മത്തങ്ങ",
+      "narration": "ഇതാണ് മത്തങ്ങ. മത്തങ്ങയ്ക്ക് ഓറഞ്ച് നിറമാണ്."
+    },
+    {
+      "id": "fact",
+      "type": "object_reveal",
+      "asset": "pumpkin",
+      "label": "വലിയ പച്ചക്കറി",
+      "narration": "അമ്മ മത്തങ്ങ കൊണ്ട് രുചിയുള്ള കറി ഉണ്ടാക്കും. എരിശ്ശേരി!"
+    },
+    {
+      "id": "answer",
+      "type": "answer_reveal",
+      "asset": "pumpkin",
+      "text": "മത്തങ്ങ",
+      "narration": "ഉരുണ്ട് വലിയ ഈ പച്ചക്കറി ഏതാ? മത്തങ്ങ!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "മിടുക്കർ!",
+      "narration": "ആഹാ, മിടുക്കർ! മത്തങ്ങക്കറി ഇഷ്ടമാണോ?"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "കുഞ്ഞുങ്ങൾക്കായി പേജ് ഫോളോ ചെയ്യൂ. നാളെ കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "മത്തങ്ങ 🎃 ഉരുണ്ട് വലിയ പച്ചക്കറി!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#പഴങ്ങൾ"
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID055",
+  "category": "quiz",
+  "template": "guess_quiz",
+  "episode": 55,
+  "topic": "ഊഹിക്കാമോ? കാരറ്റ്",
+  "title": "ഊഹിക്കാമോ? കാരറ്റ്",
+  "learning_objective": "Guess the carrot from a clue.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "carrot",
+      "kind": "object",
+      "procedural": "carrot",
+      "prompt": "cute storybook illustration of a carrot, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "ഊഹിക്കാമോ?",
+      "subtitle": "ഒരു കുഞ്ഞു ചോദ്യം",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഒരു കുഞ്ഞു ചോദ്യം! ഉത്തരം പറയാമോ?"
+    },
+    {
+      "id": "clue",
+      "type": "guess_object",
+      "clue": "ഓറഞ്ച് നിറം, മുയലിന് ഇഷ്ടം",
+      "asset": "carrot",
+      "narration": "എനിക്ക് ഓറഞ്ച് നിറം. മുകളിൽ പച്ച ഇലകൾ. മുയലിന് എന്നെ വലിയ ഇഷ്ടമാണ്. ഞാൻ ആരാ?"
+    },
+    {
+      "id": "wait",
+      "type": "countdown",
+      "from": 3,
+      "sync": [
+        "മൂന്ന്",
+        "രണ്ട്",
+        "ഒന്ന്"
+      ],
+      "narration": "ആലോചിച്ചു നോക്കൂ. മൂന്ന്. രണ്ട്. ഒന്ന്."
+    },
+    {
+      "id": "answer",
+      "type": "answer_reveal",
+      "asset": "carrot",
+      "text": "കാരറ്റ്",
+      "narration": "ഉത്തരം കാരറ്റ്!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ശബാഷ്!",
+      "narration": "ശബാഷ്! കാരറ്റ് കണ്ണിന് നല്ലതാണ്."
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ഊഹിക്കാമോ? 🥕 മുയലിന് ഇഷ്ടമുള്ള പച്ചക്കറി!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#ഊഹിക്കാമോ"
+    ]
+  }
+}

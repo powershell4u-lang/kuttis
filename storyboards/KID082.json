@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID082",
+  "category": "colors_shapes",
+  "template": "colors_shapes",
+  "episode": 82,
+  "topic": "വെള്ള നിറം",
+  "title": "വെള്ള നിറം",
+  "learning_objective": "Recognise the colour വെള്ള.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "rabbit",
+      "kind": "object",
+      "procedural": "rabbit",
+      "prompt": "cute storybook illustration of a rabbit, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "വെള്ള നിറം",
+      "subtitle": "നിറങ്ങൾ പഠിക്കാം",
+      "hero": "rabbit",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു നിറം പഠിക്കാം!"
+    },
+    {
+      "id": "colour",
+      "type": "color_reveal",
+      "color": "#F5F5F5",
+      "name": "വെള്ള",
+      "asset": "rabbit",
+      "narration": "ഇതാണ് വെള്ള നിറം. എല്ലാവരും പറഞ്ഞേ, വെള്ള!"
+    },
+    {
+      "id": "obj1",
+      "type": "object_reveal",
+      "asset": "rabbit",
+      "label": "മുയൽ",
+      "narration": "ഇതാ നമ്മുടെ മുയൽ. മുയലിന് വെള്ള നിറമാണ്."
+    },
+    {
+      "id": "obj2",
+      "type": "object_reveal",
+      "asset": "cloud",
+      "label": "മേഘം",
+      "narration": "ആകാശത്തെ മേഘങ്ങളും വെള്ള നിറമാണ്."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "വെള്ള!",
+      "narration": "വെള്ള! പാലിന്റെ നിറവും വെള്ളയാണ്!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "കുഞ്ഞുങ്ങൾക്കായി പേജ് ഫോളോ ചെയ്യൂ. നാളെ കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "വെള്ള നിറം 🤍 മുയലും മേഘവും!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#നിറങ്ങൾ"
+    ]
+  }
+}

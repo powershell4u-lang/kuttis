@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID015",
+  "category": "malayalam_story",
+  "template": "moral_story",
+  "episode": 15,
+  "topic": "സിംഹവും എലിയും",
+  "title": "സിംഹവും എലിയും",
+  "learning_objective": "Even small friends can give big help.",
+  "characters": [
+    {
+      "id": "lion",
+      "name": "സിംഹം",
+      "description": "cute lion",
+      "asset": "lion"
+    },
+    {
+      "id": "mouse",
+      "name": "എലി",
+      "description": "cute mouse",
+      "asset": "mouse"
+    }
+  ],
+  "assets": [
+    {
+      "id": "lion",
+      "kind": "character",
+      "procedural": "lion",
+      "prompt": "cute storybook illustration of a lion, soft pastel colors, white background, no text",
+      "variants": [
+        "sleepy",
+        "sad",
+        "happy"
+      ]
+    },
+    {
+      "id": "mouse",
+      "kind": "character",
+      "procedural": "mouse",
+      "prompt": "cute storybook illustration of a mouse, soft pastel colors, white background, no text",
+      "variants": [
+        "surprised",
+        "happy"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "story_intro",
+      "title": "സിംഹവും എലിയും",
+      "background": "forest",
+      "characters": [
+        "lion"
+      ],
+      "positions": [
+        "right"
+      ],
+      "narration": "കുഞ്ഞുമക്കളേ, ഒരു കഥ കേൾക്കാം. ഒരു കാട്ടിൽ ഒരു സിംഹം ഉണ്ടായിരുന്നു."
+    },
+    {
+      "id": "sleep",
+      "type": "emotion_reveal",
+      "asset": "lion",
+      "emotion": "sleepy",
+      "narration": "ഒരു ദിവസം സിംഹം മരത്തണലിൽ സുഖമായി ഉറങ്ങുകയായിരുന്നു."
+    },
+    {
+      "id": "mouse",
+      "type": "character_enter",
+      "asset": "mouse",
+      "position": "left",
+      "narration": "അപ്പോൾ ഒരു കുഞ്ഞ് എലി ഓടി വന്നു."
+    },
+    {
+      "id": "sorry",
+      "type": "character_dialogue",
+      "asset": "mouse",
+      "text": "എന്നെ വിട്ടേക്കൂ, ഞാൻ സഹായിക്കാം",
+      "narration": "സിംഹം ഉണർന്നു. എലി പറഞ്ഞു: എന്നെ വിട്ടേക്കൂ, ഒരു ദിവസം ഞാൻ സഹായിക്കാം."
+    },
+    {
+      "id": "laugh",
+      "type": "character_dialogue",
+      "asset": "lion",
+      "text": "ശരി, പൊയ്ക്കോ!",
+      "narration": "സിംഹം ചിരിച്ചുകൊണ്ട് എലിയെ വിട്ടു."
+    },
+    {
+      "id": "stuck",
+      "type": "emotion_reveal",
+      "asset": "lion",
+      "emotion": "sad",
+      "narration": "കുറച്ചു ദിവസം കഴിഞ്ഞ് സിംഹം ഒരു വലയിൽ കുടുങ്ങി."
+    },
+    {
+      "id": "help",
+      "type": "character_move",
+      "asset": "mouse",
+      "to": "middle",
+      "style": "run",
+      "narration": "എലി ഓടി വന്നു. കുഞ്ഞു പല്ലുകൾ കൊണ്ട് വല മുറിച്ചു."
+    },
+    {
+      "id": "free",
+      "type": "emotion_reveal",
+      "asset": "lion",
+      "emotion": "happy",
+      "narration": "സിംഹം രക്ഷപ്പെട്ടു! സിംഹം എലിയോട് നന്ദി പറഞ്ഞു."
+    },
+    {
+      "id": "moral",
+      "type": "moral_message",
+      "text": "ചെറിയവർക്കും വലിയ സഹായം ചെയ്യാം",
+      "narration": "പൊന്നുമക്കളേ, ആരെയും ചെറുതായി കാണരുത്. ചെറിയവർക്കും വലിയ സഹായം ചെയ്യാം, കേട്ടോ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "കുഞ്ഞുങ്ങൾക്കായി പേജ് ഫോളോ ചെയ്യൂ. നാളെ കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "സിംഹവും എലിയും 🦁🐭 ചെറിയവർക്കും വലിയ സഹായം ചെയ്യാൻ കഴിയും!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#കുട്ടിക്കഥകൾ"
+    ]
+  }
+}

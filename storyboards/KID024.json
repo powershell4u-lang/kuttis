@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID024",
+  "category": "good_habits",
+  "template": "good_habit",
+  "episode": 24,
+  "topic": "കൈ കഴുകാം",
+  "title": "കൈ കഴുകാം",
+  "learning_objective": "Good habit: കൈ കഴുകാം.",
+  "characters": [
+    {
+      "id": "girl",
+      "name": "മിന്നു",
+      "description": "cheerful girl with black hair",
+      "asset": "girl"
+    }
+  ],
+  "assets": [
+    {
+      "id": "girl",
+      "kind": "character",
+      "procedural": "girl",
+      "prompt": "cute storybook illustration of a girl, soft pastel colors, white background, no text",
+      "variants": [
+        "happy",
+        "sad"
+      ]
+    },
+    {
+      "id": "soap",
+      "kind": "object",
+      "procedural": "soap",
+      "prompt": "cute storybook illustration of a soap, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "story_intro",
+      "title": "കൈ കഴുകാം",
+      "background": "pastel",
+      "characters": [
+        "girl"
+      ],
+      "narration": "കുഞ്ഞുമക്കളേ, ഇതാണ് നമ്മുടെ മിന്നു. മിന്നു കളി കഴിഞ്ഞ് വന്നു."
+    },
+    {
+      "id": "talk",
+      "type": "character_dialogue",
+      "asset": "girl",
+      "text": "ഞാൻ കൈ കഴുകട്ടെ!",
+      "narration": "മിന്നു പറഞ്ഞു: ഭക്ഷണത്തിന് മുൻപ് ഞാൻ കൈ കഴുകട്ടെ!"
+    },
+    {
+      "id": "object",
+      "type": "object_reveal",
+      "asset": "soap",
+      "label": "സോപ്പ്",
+      "narration": "ഇതാ സോപ്പ്. സോപ്പ് തേച്ച് കൈ നന്നായി തിരുമ്മണം."
+    },
+    {
+      "id": "again",
+      "type": "story_scene",
+      "characters": [
+        "girl"
+      ],
+      "camera": "push",
+      "narration": "വിരലുകൾക്കിടയിലും നഖങ്ങളിലും നന്നായി കഴുകി. പിന്നെ വെള്ളത്തിൽ കഴുകി."
+    },
+    {
+      "id": "happy",
+      "type": "emotion_reveal",
+      "asset": "girl",
+      "emotion": "happy",
+      "narration": "ആഹാ! മിന്നുവിന്റെ കൈകൾ നല്ല വൃത്തിയായി."
+    },
+    {
+      "id": "moral",
+      "type": "moral_message",
+      "text": "ഭക്ഷണത്തിന് മുൻപ് കൈ കഴുകാം",
+      "narration": "പൊന്നുമക്കളേ, ഭക്ഷണത്തിന് മുൻപും കളി കഴിഞ്ഞും കൈ കഴുകണം, കേട്ടോ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "കൈ കഴുകാം 🧼 ഭക്ഷണത്തിന് മുൻപ് സോപ്പിട്ട് കൈ കഴുകുന്ന നല്ല ശീലം.",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#നല്ലശീലങ്ങൾ"
+    ]
+  }
+}

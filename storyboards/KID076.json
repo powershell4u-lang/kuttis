@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID076",
+  "category": "english_alphabet",
+  "template": "english_vocabulary",
+  "episode": 76,
+  "topic": "G for Grapes — മുന്തിരി",
+  "title": "G for Grapes — മുന്തിരി",
+  "learning_objective": "English letter G and the word Grapes.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "grapes",
+      "kind": "object",
+      "procedural": "grapes",
+      "prompt": "cute storybook illustration of a grapes, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "G for Grapes",
+      "subtitle": "English പഠിക്കാം",
+      "hero": "grapes",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു English അക്ഷരം പഠിക്കാം!"
+    },
+    {
+      "id": "letter",
+      "type": "letter_reveal",
+      "letter": "G",
+      "asset": "grapes",
+      "color": "#5B8DEF",
+      "narration": "ഇതാണ് G. എല്ലാവരും പറഞ്ഞേ, G!"
+    },
+    {
+      "id": "word",
+      "type": "word_reveal",
+      "word": "Grapes",
+      "asset": "grapes",
+      "highlight": "G",
+      "narration": "G for Grapes. Grapes."
+    },
+    {
+      "id": "meaning",
+      "type": "object_reveal",
+      "asset": "grapes",
+      "label": "മുന്തിരി",
+      "narration": "Grapes എന്നാൽ മുന്തിരി. കുലകളായി ഉണ്ടാകുന്ന മധുരമുള്ള പഴം."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "G for Grapes!",
+      "narration": "G for Grapes! ഒന്നുകൂടി പറഞ്ഞേ. G for Grapes! ശബാഷ്!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "G for Grapes 🍇 Grapes എന്നാൽ മുന്തിരി!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#ABC"
+    ]
+  }
+}

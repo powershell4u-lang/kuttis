@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID048",
+  "category": "numbers_counting",
+  "template": "counting_lesson",
+  "episode": 48,
+  "topic": "എട്ട് ആപ്പിളുകൾ എണ്ണാം",
+  "title": "എട്ട് ആപ്പിളുകൾ എണ്ണാം",
+  "learning_objective": "Count from one to 8.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "apple",
+      "kind": "object",
+      "procedural": "apple",
+      "prompt": "cute storybook illustration of a apple, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "എട്ട് ആപ്പിളുകൾ",
+      "subtitle": "എണ്ണാം",
+      "hero": "apple",
+      "narration": "ചക്കരക്കുട്ടികളേ, നമുക്ക് ഇന്ന് ആപ്പിളുകൾ എണ്ണിനോക്കാം!"
+    },
+    {
+      "id": "intro",
+      "type": "object_reveal",
+      "asset": "apple",
+      "label": "ആപ്പിൾ",
+      "narration": "ഇതാ ഒരു ചുവന്ന ആപ്പിൾ! നല്ല രുചിയുള്ള പഴം."
+    },
+    {
+      "id": "count1",
+      "type": "object_counting",
+      "asset": "apple",
+      "count": 8,
+      "sync": [
+        "ഒന്ന്",
+        "രണ്ട്",
+        "മൂന്ന്",
+        "നാല്",
+        "അഞ്ച്",
+        "ആറ്",
+        "ഏഴ്",
+        "എട്ട്"
+      ],
+      "narration": "നമുക്ക് പതുക്കെ എണ്ണാം. ഒന്ന്, രണ്ട്, മൂന്ന്, നാല്, അഞ്ച്, ആറ്, ഏഴ്, എട്ട്."
+    },
+    {
+      "id": "count2",
+      "type": "object_counting",
+      "asset": "apple",
+      "count": 8,
+      "sync": [
+        "ഒന്ന്",
+        "രണ്ട്",
+        "മൂന്ന്",
+        "നാല്",
+        "അഞ്ച്",
+        "ആറ്",
+        "ഏഴ്",
+        "എട്ട്"
+      ],
+      "narration": "ഇനി എല്ലാവരും കൂടെ ഉറക്കെ പറഞ്ഞേ! ഒന്ന്, രണ്ട്, മൂന്ന്, നാല്, അഞ്ച്, ആറ്, ഏഴ്, എട്ട്!"
+    },
+    {
+      "id": "total",
+      "type": "number_reveal",
+      "number": 8,
+      "word": "എട്ട്",
+      "asset": "apple",
+      "narration": "ആകെ എട്ട് ആപ്പിളുകൾ! എട്ട്!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ശബാഷ്!",
+      "narration": "ആഹാ, എത്ര നന്നായി എണ്ണി! മിടുക്കർ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "കുഞ്ഞുങ്ങൾക്കായി പേജ് ഫോളോ ചെയ്യൂ. നാളെ കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "എട്ട് ആപ്പിളുകൾ എണ്ണാം 🍎 കുട്ടികളോടൊപ്പം എട്ട് വരെ എണ്ണൂ!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#എണ്ണാം"
+    ]
+  }
+}

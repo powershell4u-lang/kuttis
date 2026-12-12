@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID069",
+  "category": "rhyme",
+  "template": "nursery_rhyme",
+  "episode": 69,
+  "topic": "കുഞ്ഞിമീൻ",
+  "title": "കുഞ്ഞിമീൻ",
+  "learning_objective": "Sing an original Malayalam rhyme.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "fish",
+      "kind": "object",
+      "procedural": "fish",
+      "prompt": "cute storybook illustration of a fish, soft pastel colors, white background, no text"
+    },
+    {
+      "id": "boat",
+      "kind": "object",
+      "procedural": "boat",
+      "prompt": "cute storybook illustration of a boat, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "കുഞ്ഞിമീൻ",
+      "subtitle": "ഒരു കുഞ്ഞിപ്പാട്ട്",
+      "hero": "fish",
+      "narration": "ചക്കരക്കുട്ടികളേ, നമുക്ക് ഒരു കുഞ്ഞിപ്പാട്ട് പാടാം!"
+    },
+    {
+      "id": "verse1",
+      "type": "object_reveal",
+      "asset": "fish",
+      "label": "മീൻ",
+      "narration": "കുഞ്ഞിമീനേ, കുഞ്ഞിമീനേ, എങ്ങോട്ടാ നീ പോണേ?"
+    },
+    {
+      "id": "verse2",
+      "type": "object_reveal",
+      "asset": "fish",
+      "label": "നീന്താം",
+      "narration": "പുഴയിലൂടെ നീന്തി നീന്തി, കൂട്ടുകാരെ കാണാൻ പോണേ."
+    },
+    {
+      "id": "verse3",
+      "type": "object_reveal",
+      "asset": "boat",
+      "label": "വള്ളം",
+      "narration": "വള്ളം വരുമ്പോൾ ഒളിച്ചുകളിച്ച്, ചിരിച്ചു ചിരിച്ച് നീന്തും ഞാൻ."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "എത്ര നന്നായി!",
+      "narration": "ആഹാ, എത്ര നന്നായി പാടി! മിടുക്കർ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "കുഞ്ഞിമീൻ പാട്ട് 🐟 കുട്ടികളോടൊപ്പം പാടാം!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#കുട്ടിപ്പാട്ടുകൾ"
+    ]
+  }
+}

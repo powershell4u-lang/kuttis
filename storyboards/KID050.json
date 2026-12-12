@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID050",
+  "category": "colors_shapes",
+  "template": "colors_shapes",
+  "episode": 50,
+  "topic": "ഓറഞ്ച് നിറം",
+  "title": "ഓറഞ്ച് നിറം",
+  "learning_objective": "Recognise the colour ഓറഞ്ച്.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "orange",
+      "kind": "object",
+      "procedural": "orange",
+      "prompt": "cute storybook illustration of a orange, soft pastel colors, white background, no text"
+    },
+    {
+      "id": "pumpkin",
+      "kind": "object",
+      "procedural": "pumpkin",
+      "prompt": "cute storybook illustration of a pumpkin, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "ഓറഞ്ച് നിറം",
+      "subtitle": "നിറങ്ങൾ പഠിക്കാം",
+      "hero": "orange",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു നിറം പഠിക്കാം!"
+    },
+    {
+      "id": "colour",
+      "type": "color_reveal",
+      "color": "#FF9F43",
+      "name": "ഓറഞ്ച്",
+      "asset": "orange",
+      "narration": "ഇതാണ് ഓറഞ്ച് നിറം. എല്ലാവരും പറഞ്ഞേ, ഓറഞ്ച്!"
+    },
+    {
+      "id": "obj1",
+      "type": "object_reveal",
+      "asset": "orange",
+      "label": "ഓറഞ്ച്",
+      "narration": "ഇതാ ഓറഞ്ച് പഴം. ഇതിന്റെ നിറവും ഓറഞ്ച് തന്നെ!"
+    },
+    {
+      "id": "obj2",
+      "type": "object_reveal",
+      "asset": "pumpkin",
+      "label": "മത്തങ്ങ",
+      "narration": "മത്തങ്ങയും ഓറഞ്ച് നിറമാണ്."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ഓറഞ്ച്!",
+      "narration": "ഓറഞ്ച്! ചുറ്റും നോക്കൂ, ഓറഞ്ച് നിറം എവിടെയൊക്കെ ഉണ്ട്?"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ഓറഞ്ച് നിറം 🧡 ഓറഞ്ചും മത്തങ്ങയും!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#നിറങ്ങൾ"
+    ]
+  }
+}

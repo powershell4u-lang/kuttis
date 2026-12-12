@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID070",
+  "category": "colors_shapes",
+  "template": "colors_shapes",
+  "episode": 70,
+  "topic": "ദീർഘചതുരം",
+  "title": "ദീർഘചതുരം",
+  "learning_objective": "Recognise the shape rectangle.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "book",
+      "kind": "object",
+      "procedural": "book",
+      "prompt": "cute storybook illustration of a book, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "ദീർഘചതുരം",
+      "subtitle": "ആകൃതികൾ പഠിക്കാം",
+      "hero": "book",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു ആകൃതി പഠിക്കാം!"
+    },
+    {
+      "id": "shape",
+      "type": "shape_reveal",
+      "shape": "rectangle",
+      "name": "ദീർഘചതുരം",
+      "color": "#5B8DEF",
+      "narration": "ഇതാണ് ദീർഘചതുരം. ഇതിന് നാല് വശങ്ങൾ ഉണ്ട്. എല്ലാവരും പറഞ്ഞേ, ദീർഘചതുരം!"
+    },
+    {
+      "id": "obj",
+      "type": "object_reveal",
+      "asset": "book",
+      "label": "പുസ്തകം",
+      "narration": "നോക്കൂ, നമ്മുടെ പുസ്തകവും ദീർഘചതുരം പോലെയാണ്."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "ദീർഘചതുരം!",
+      "narration": "ദീർഘചതുരം! വാതിലും ജനലും ഇതുപോലെയാണ്."
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ദീർഘചതുരം ▭ നാല് വശങ്ങളുള്ള ആകൃതി!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#നിറങ്ങൾ"
+    ]
+  }
+}

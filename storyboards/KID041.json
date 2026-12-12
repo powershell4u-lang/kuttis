@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID041",
+  "category": "fruits_vegetables",
+  "template": "animal_intro",
+  "episode": 41,
+  "topic": "തണ്ണിമത്തൻ",
+  "title": "തണ്ണിമത്തൻ",
+  "learning_objective": "Get to know: watermelon.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "watermelon",
+      "kind": "object",
+      "procedural": "watermelon",
+      "prompt": "cute storybook illustration of a watermelon, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "തണ്ണിമത്തൻ",
+      "subtitle": "നമുക്ക് പരിചയപ്പെടാം",
+      "hero": "watermelon",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് ഒരു വലിയ പഴം പരിചയപ്പെടാം!"
+    },
+    {
+      "id": "name",
+      "type": "object_reveal",
+      "asset": "watermelon",
+      "label": "തണ്ണിമത്തൻ",
+      "narration": "ഇതാണ് തണ്ണിമത്തൻ. പുറത്ത് പച്ച, ഉള്ളിൽ ചുവപ്പ്."
+    },
+    {
+      "id": "fact",
+      "type": "object_reveal",
+      "asset": "watermelon",
+      "label": "ഉള്ളിൽ ചുവപ്പ്",
+      "narration": "തണ്ണിമത്തനിൽ ധാരാളം വെള്ളം ഉണ്ട്. ചൂടുകാലത്ത് കഴിക്കാൻ നല്ലതാണ്."
+    },
+    {
+      "id": "answer",
+      "type": "answer_reveal",
+      "asset": "watermelon",
+      "text": "തണ്ണിമത്തൻ",
+      "narration": "പുറത്ത് പച്ചയും ഉള്ളിൽ ചുവപ്പും ഉള്ള പഴം ഏതാ? തണ്ണിമത്തൻ!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "മിടുക്കർ!",
+      "narration": "ആഹാ, മിടുക്കർ! തണ്ണിമത്തൻ ഇഷ്ടമാണോ?"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "കുഞ്ഞുങ്ങൾക്കായി പേജ് ഫോളോ ചെയ്യൂ. നാളെ കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "തണ്ണിമത്തൻ 🍉 പുറത്ത് പച്ച, ഉള്ളിൽ ചുവപ്പ്!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#പഴങ്ങൾ"
+    ]
+  }
+}

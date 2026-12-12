@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID095",
+  "category": "good_habits",
+  "template": "good_habit",
+  "episode": 95,
+  "topic": "കളിപ്പാട്ടം തിരികെ വയ്ക്കാം",
+  "title": "കളിപ്പാട്ടം തിരികെ വയ്ക്കാം",
+  "learning_objective": "Good habit: കളിപ്പാട്ടം തിരികെ വയ്ക്കാം.",
+  "characters": [
+    {
+      "id": "girl",
+      "name": "മിന്നു",
+      "description": "cheerful girl with black hair",
+      "asset": "girl"
+    }
+  ],
+  "assets": [
+    {
+      "id": "girl",
+      "kind": "character",
+      "procedural": "girl",
+      "prompt": "cute storybook illustration of a girl, soft pastel colors, white background, no text",
+      "variants": [
+        "happy",
+        "sad"
+      ]
+    },
+    {
+      "id": "book",
+      "kind": "object",
+      "procedural": "book",
+      "prompt": "cute storybook illustration of a book, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "story_intro",
+      "title": "കളിപ്പാട്ടം തിരികെ വയ്ക്കാം",
+      "background": "pastel",
+      "characters": [
+        "girl"
+      ],
+      "narration": "കുഞ്ഞുമക്കളേ, ഇതാണ് മിന്നു. മിന്നു ഒരുപാട് നേരം കളിച്ചു."
+    },
+    {
+      "id": "talk",
+      "type": "character_dialogue",
+      "asset": "girl",
+      "text": "ഇനി എല്ലാം അടുക്കി വയ്ക്കാം!",
+      "narration": "കളി കഴിഞ്ഞപ്പോൾ മിന്നു പറഞ്ഞു: ഇനി എല്ലാം അടുക്കി വയ്ക്കാം!"
+    },
+    {
+      "id": "object",
+      "type": "object_reveal",
+      "asset": "book",
+      "label": "പുസ്തകം",
+      "narration": "പുസ്തകങ്ങളും കളിപ്പാട്ടങ്ങളും മിന്നു അവയുടെ സ്ഥലത്ത് വച്ചു."
+    },
+    {
+      "id": "again",
+      "type": "story_scene",
+      "characters": [
+        "girl"
+      ],
+      "camera": "push",
+      "narration": "മുറി നല്ല വൃത്തിയായി."
+    },
+    {
+      "id": "happy",
+      "type": "emotion_reveal",
+      "asset": "girl",
+      "emotion": "happy",
+      "narration": "അമ്മ മിന്നുവിനെ അഭിനന്ദിച്ചു. മിന്നുവിന് സന്തോഷമായി."
+    },
+    {
+      "id": "moral",
+      "type": "moral_message",
+      "text": "കളി കഴിഞ്ഞാൽ എല്ലാം അടുക്കി വയ്ക്കാം",
+      "narration": "പൊന്നുമക്കളേ, കളി കഴിഞ്ഞാൽ കളിപ്പാട്ടങ്ങൾ അവയുടെ സ്ഥലത്ത് തിരികെ വയ്ക്കണം, കേട്ടോ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "കളിപ്പാട്ടം തിരികെ വയ്ക്കാം 📚 വൃത്തിയുള്ള മുറി, സന്തോഷമുള്ള മനസ്സ്!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#നല്ലശീലങ്ങൾ"
+    ]
+  }
+}

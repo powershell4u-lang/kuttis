@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID100",
+  "category": "moral_story",
+  "template": "moral_story",
+  "episode": 100,
+  "topic": "ആനക്കുട്ടന്റെ കൂട്ടുകാർ",
+  "title": "ആനക്കുട്ടന്റെ കൂട്ടുകാർ",
+  "learning_objective": "Helping others brings friends.",
+  "characters": [
+    {
+      "id": "elephant",
+      "name": "ആനക്കുട്ടൻ",
+      "description": "cute elephant",
+      "asset": "elephant"
+    },
+    {
+      "id": "monkey",
+      "name": "കുരങ്ങൻ",
+      "description": "cute monkey",
+      "asset": "monkey"
+    }
+  ],
+  "assets": [
+    {
+      "id": "elephant",
+      "kind": "character",
+      "procedural": "elephant",
+      "prompt": "cute storybook illustration of a elephant, soft pastel colors, white background, no text",
+      "variants": [
+        "sad",
+        "happy"
+      ]
+    },
+    {
+      "id": "monkey",
+      "kind": "character",
+      "procedural": "monkey",
+      "prompt": "cute storybook illustration of a monkey, soft pastel colors, white background, no text",
+      "variants": [
+        "happy"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "story_intro",
+      "title": "ആനക്കുട്ടന്റെ കൂട്ടുകാർ",
+      "background": "forest",
+      "characters": [
+        "elephant"
+      ],
+      "positions": [
+        "left"
+      ],
+      "narration": "കുഞ്ഞുമക്കളേ, നൂറാം ദിവസം ഒരു കഥ കേൾക്കാം. കാട്ടിൽ ഒരു ആനക്കുട്ടൻ ഉണ്ടായിരുന്നു."
+    },
+    {
+      "id": "alone",
+      "type": "emotion_reveal",
+      "asset": "elephant",
+      "emotion": "sad",
+      "narration": "ആനക്കുട്ടന് കളിക്കാൻ കൂട്ടുകാർ ഇല്ലായിരുന്നു. ആനക്കുട്ടന് സങ്കടമായി."
+    },
+    {
+      "id": "monkey",
+      "type": "character_enter",
+      "asset": "monkey",
+      "position": "right",
+      "narration": "അപ്പോൾ ഒരു കുരങ്ങൻ മരത്തിൽ നിന്ന് ചാടി വന്നു."
+    },
+    {
+      "id": "ask",
+      "type": "character_dialogue",
+      "asset": "monkey",
+      "text": "എനിക്ക് മാമ്പഴം വേണം!",
+      "narration": "കുരങ്ങൻ പറഞ്ഞു: ഉയരത്തിലെ മാമ്പഴം എനിക്ക് കിട്ടുന്നില്ല!"
+    },
+    {
+      "id": "help",
+      "type": "character_dialogue",
+      "asset": "elephant",
+      "text": "ഞാൻ സഹായിക്കാം!",
+      "narration": "ആനക്കുട്ടൻ തുമ്പിക്കൈ നീട്ടി മാമ്പഴം പറിച്ചു കൊടുത്തു."
+    },
+    {
+      "id": "happy",
+      "type": "emotion_reveal",
+      "asset": "elephant",
+      "emotion": "happy",
+      "narration": "കുരങ്ങൻ നന്ദി പറഞ്ഞു. അന്നു മുതൽ അവർ നല്ല കൂട്ടുകാരായി."
+    },
+    {
+      "id": "play",
+      "type": "story_scene",
+      "characters": [
+        "elephant",
+        "monkey"
+      ],
+      "caption": "നല്ല കൂട്ടുകാർ!",
+      "narration": "ഇപ്പോൾ ആനക്കുട്ടനും കുരങ്ങനും എന്നും ഒന്നിച്ചു കളിക്കും."
+    },
+    {
+      "id": "moral",
+      "type": "moral_message",
+      "text": "സഹായിക്കുന്നവർക്ക് ധാരാളം കൂട്ടുകാർ",
+      "narration": "പൊന്നുമക്കളേ, മറ്റുള്ളവരെ സഹായിച്ചാൽ നമുക്ക് ധാരാളം കൂട്ടുകാർ ഉണ്ടാകും, കേട്ടോ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "കുഞ്ഞുങ്ങൾക്കായി പേജ് ഫോളോ ചെയ്യൂ. നാളെ കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ആനക്കുട്ടന്റെ കൂട്ടുകാർ 🐘🐒 സഹായിക്കുന്നവർക്ക് ധാരാളം കൂട്ടുകാർ! നൂറാം ദിവസത്തെ കഥ.",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#കുട്ടിക്കഥകൾ"
+    ]
+  }
+}

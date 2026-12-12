@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID089",
+  "category": "animals_birds",
+  "template": "animal_intro",
+  "episode": 89,
+  "topic": "സിംഹം",
+  "title": "സിംഹം",
+  "learning_objective": "Get to know: lion.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "lion",
+      "kind": "character",
+      "procedural": "lion",
+      "prompt": "cute storybook illustration of a lion, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "സിംഹം",
+      "subtitle": "നമുക്ക് പരിചയപ്പെടാം",
+      "hero": "lion",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് കാട്ടിലെ ഒരു മൃഗത്തെ പരിചയപ്പെടാം!"
+    },
+    {
+      "id": "name",
+      "type": "object_reveal",
+      "asset": "lion",
+      "label": "സിംഹം",
+      "narration": "ഇതാണ് സിംഹം. സിംഹത്തിന്റെ കഴുത്തിൽ നിറയെ രോമം ഉണ്ട്."
+    },
+    {
+      "id": "fact",
+      "type": "object_reveal",
+      "asset": "lion",
+      "label": "കാട്ടിലെ രാജാവ്",
+      "narration": "സിംഹത്തെ കാട്ടിലെ രാജാവ് എന്ന് വിളിക്കും."
+    },
+    {
+      "id": "answer",
+      "type": "answer_reveal",
+      "asset": "lion",
+      "text": "സിംഹം",
+      "narration": "കാട്ടിലെ രാജാവ് ആരാ? സിംഹം!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "മിടുക്കർ!",
+      "narration": "ആഹാ, മിടുക്കർ! സിംഹത്തെ ചിത്രത്തിൽ കണ്ടിട്ടുണ്ടോ?"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "സിംഹം 🦁 കാട്ടിലെ രാജാവ്!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#മൃഗങ്ങൾ"
+    ]
+  }
+}

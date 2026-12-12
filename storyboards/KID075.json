@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID075",
+  "category": "moral_story",
+  "template": "moral_story",
+  "episode": 75,
+  "topic": "ഉറുമ്പുകളുടെ ഒത്തൊരുമ",
+  "title": "ഉറുമ്പുകളുടെ ഒത്തൊരുമ",
+  "learning_objective": "Working together makes hard work easy.",
+  "characters": [
+    {
+      "id": "ant",
+      "name": "ഉറുമ്പ്",
+      "description": "cute ant",
+      "asset": "ant"
+    }
+  ],
+  "assets": [
+    {
+      "id": "ant",
+      "kind": "character",
+      "procedural": "ant",
+      "prompt": "cute storybook illustration of a ant, soft pastel colors, white background, no text",
+      "variants": [
+        "sad",
+        "happy"
+      ]
+    },
+    {
+      "id": "mango",
+      "kind": "prop",
+      "procedural": "mango",
+      "prompt": "cute storybook illustration of a mango, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "story_intro",
+      "title": "ഉറുമ്പുകളുടെ ഒത്തൊരുമ",
+      "background": "meadow",
+      "characters": [
+        "ant"
+      ],
+      "positions": [
+        "left"
+      ],
+      "props": [
+        {
+          "asset": "mango",
+          "x": 1.4,
+          "scale": 0.6
+        }
+      ],
+      "narration": "കുഞ്ഞുമക്കളേ, ഒരു കഥ കേൾക്കാം. ഒരു കുഞ്ഞ് ഉറുമ്പ് ഒരു വലിയ മാമ്പഴക്കഷണം കണ്ടു."
+    },
+    {
+      "id": "try",
+      "type": "character_dialogue",
+      "asset": "ant",
+      "text": "ഇത് എനിക്ക് പൊക്കാൻ പറ്റുന്നില്ല!",
+      "narration": "ഉറുമ്പ് പൊക്കി നോക്കി. പക്ഷേ ഒറ്റയ്ക്ക് പൊക്കാൻ പറ്റിയില്ല."
+    },
+    {
+      "id": "sad",
+      "type": "emotion_reveal",
+      "asset": "ant",
+      "emotion": "sad",
+      "narration": "ഉറുമ്പിന് സങ്കടമായി."
+    },
+    {
+      "id": "friends",
+      "type": "story_scene",
+      "characters": [
+        "ant"
+      ],
+      "positions": [
+        "left"
+      ],
+      "caption": "കൂട്ടുകാരേ, വാ!",
+      "narration": "അപ്പോൾ ഉറുമ്പ് കൂട്ടുകാരെ വിളിച്ചു. എല്ലാവരും ഓടി വന്നു."
+    },
+    {
+      "id": "carry",
+      "type": "character_move",
+      "asset": "ant",
+      "to": "right",
+      "style": "slow_walk",
+      "narration": "എല്ലാവരും ഒന്നിച്ച് പിടിച്ചു. പതുക്കെ പതുക്കെ മാമ്പഴം വീട്ടിലെത്തിച്ചു."
+    },
+    {
+      "id": "happy",
+      "type": "emotion_reveal",
+      "asset": "ant",
+      "emotion": "happy",
+      "narration": "എല്ലാവരും ഒന്നിച്ച് മാമ്പഴം കഴിച്ചു. എന്ത് സന്തോഷം!"
+    },
+    {
+      "id": "moral",
+      "type": "moral_message",
+      "text": "ഒത്തുപിടിച്ചാൽ ഏതു ജോലിയും എളുപ്പം",
+      "narration": "പൊന്നുമക്കളേ, എല്ലാവരും ഒന്നിച്ചു ചേർന്നാൽ ഏതു ജോലിയും എളുപ്പമാകും, കേട്ടോ!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "ഉറുമ്പുകളുടെ ഒത്തൊരുമ 🐜 ഒത്തുപിടിച്ചാൽ മലയും പോരും!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#കുട്ടിക്കഥകൾ"
+    ]
+  }
+}

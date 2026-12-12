@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID040",
+  "category": "english_alphabet",
+  "template": "english_vocabulary",
+  "episode": 40,
+  "topic": "D for Dog — നായ",
+  "title": "D for Dog — നായ",
+  "learning_objective": "English letter D and the word Dog.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "dog",
+      "kind": "object",
+      "procedural": "dog",
+      "prompt": "cute storybook illustration of a dog, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "D for Dog",
+      "subtitle": "English പഠിക്കാം",
+      "hero": "dog",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് ഒരു English അക്ഷരം പഠിക്കാം!"
+    },
+    {
+      "id": "letter",
+      "type": "letter_reveal",
+      "letter": "D",
+      "asset": "dog",
+      "color": "#5B8DEF",
+      "narration": "ഇതാണ് D. എല്ലാവരും പറഞ്ഞേ, D!"
+    },
+    {
+      "id": "word",
+      "type": "word_reveal",
+      "word": "Dog",
+      "asset": "dog",
+      "highlight": "D",
+      "narration": "D for Dog. Dog."
+    },
+    {
+      "id": "meaning",
+      "type": "object_reveal",
+      "asset": "dog",
+      "label": "നായ",
+      "narration": "Dog എന്നാൽ നായ. നായ ബൗ ബൗ എന്ന് കുരയ്ക്കും."
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "D for Dog!",
+      "narration": "D for Dog! ഒന്നുകൂടി പറഞ്ഞേ. D for Dog! ശബാഷ്!"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "D for Dog 🐶 Dog എന്നാൽ നായ!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#ABC"
+    ]
+  }
+}

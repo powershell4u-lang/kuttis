@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID065",
+  "category": "animals_birds",
+  "template": "animal_intro",
+  "episode": 65,
+  "topic": "കാക്ക",
+  "title": "കാക്ക",
+  "learning_objective": "Get to know: crow.",
+  "characters": [],
+  "assets": [
+    {
+      "id": "crow",
+      "kind": "character",
+      "procedural": "crow",
+      "prompt": "cute storybook illustration of a crow, soft pastel colors, white background, no text"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "kids_hook",
+      "title": "കാക്ക",
+      "subtitle": "നമുക്ക് പരിചയപ്പെടാം",
+      "hero": "crow",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമ്മുടെ മുറ്റത്തെ ഒരു പക്ഷിയെ പരിചയപ്പെടാം!"
+    },
+    {
+      "id": "name",
+      "type": "object_reveal",
+      "asset": "crow",
+      "label": "കാക്ക",
+      "narration": "ഇതാണ് കാക്ക. കാക്കയ്ക്ക് കറുപ്പ് നിറമാണ്."
+    },
+    {
+      "id": "fact",
+      "type": "object_reveal",
+      "asset": "crow",
+      "label": "കാ കാ",
+      "narration": "കാക്ക കാ കാ എന്ന് കരയും. കാക്ക വളരെ ബുദ്ധിയുള്ള പക്ഷിയാണ്."
+    },
+    {
+      "id": "answer",
+      "type": "answer_reveal",
+      "asset": "crow",
+      "text": "കാക്ക",
+      "narration": "കാ കാ എന്ന് കരയുന്ന പക്ഷി ഏതാ? കാക്ക!"
+    },
+    {
+      "id": "cheer",
+      "type": "celebration",
+      "text": "മിടുക്കർ!",
+      "narration": "ആഹാ, മിടുക്കർ! കാക്കയെ കണ്ടിട്ടുണ്ടോ?"
+    },
+    {
+      "id": "outro",
+      "type": "kids_outro",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം കേട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "കാക്ക 🐦 കാ കാ എന്ന് കരയുന്ന ബുദ്ധിയുള്ള പക്ഷി!",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#മലയാളം",
+      "#മൃഗങ്ങൾ"
+    ]
+  }
+}
