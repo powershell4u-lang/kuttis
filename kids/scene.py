@@ -298,17 +298,18 @@ class KidsVideo(Scene):
             self.cam(1.0, 0.0, rt)
 
     # ----------------------------------------------------------- content mgmt
-    def clear_content(self, rt=0.3, keep_stage=False):
+    def clear_content(self, rt=0.3, keep_stage=False, keep_props=False):
         mobs = list(self.content)
+        kept_props = list(self.props) if keep_props else []
         if not keep_stage:
-            mobs += list(self.stage.values()) + list(self.shadows.values()) + self.props
+            mobs += list(self.stage.values()) + list(self.shadows.values()) + [p for p in self.props if p not in kept_props]
         if mobs:
             self.play(*[FadeOut(m) for m in mobs], run_time=rt)
             self.forget(*mobs)
             self.remove(*mobs)
         self.content = []
         if not keep_stage:
-            self.stage, self.shadows, self.props, self.lanes = {}, {}, [], {}
+            self.stage, self.shadows, self.props, self.lanes = {}, {}, kept_props, {}
 
     def pop_in(self, m, rt=0.55, scale=0.45, shift=ORIGIN):
         return FadeIn(m, scale=scale, shift=shift, rate_func=ease_back, run_time=rt)
@@ -433,9 +434,11 @@ class KidsVideo(Scene):
         self.content.remove(title)
 
     def c_story_scene(self, s, tl):
-        if s.get("background"):
+        new_bg = s.get("background") and s["background"] != self.bg_name
+        if new_bg:
             self.ensure_background(s["background"], "fade")
-        self.clear_content()
+        # props (e.g. the finish flag) belong to the place, so keep them unless the place changes
+        self.clear_content(keep_props=not new_bg)
         cap_anims = []
         if s.get("caption"):
             c = self.caption(s["caption"])
