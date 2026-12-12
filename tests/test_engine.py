@@ -96,6 +96,36 @@ def test_counting_sync_follows_respelling(monkeypatch):
     assert resolve_beats({"sync": ["മൂന്ന്", "നാല്", "അഞ്ച്"]}, words, 0, 2) == [0.0, 0.5, 1.0]
 
 
+def test_split_phrases():
+    from kids.narration import split_phrases
+    assert split_phrases("നമുക്ക് എണ്ണാം. ഒന്ന്, രണ്ട്, മൂന്ന്!") == ["നമുക്ക് എണ്ണാം.", "ഒന്ന്,", "രണ്ട്,", "മൂന്ന്!"]
+
+
+def test_phrase_mode_gives_exact_counting_beats(tmp_path, monkeypatch):
+    """A voice without word timings: counting scenes are spoken phrase by phrase and the beats
+    land exactly on each phrase start."""
+    import numpy as np
+    import soundfile as sf
+    from kids import narration, tts
+
+    class FakeVoice(tts.TTSProvider):
+        name, extension, word_timing = "fake", "wav", False
+
+        def synthesize(self, text, out_path, speed):
+            n = int(0.1 * narration.SR * max(1, len(text) // 4))
+            sf.write(out_path, np.full(n, 0.3, np.float32), narration.SR, subtype="PCM_16")
+            return tts.Synth(out_path, [])
+
+    monkeypatch.setattr(narration, "get_provider", lambda cfg: FakeVoice({}))
+    monkeypatch.setattr(narration, "ROOT", tmp_path)
+    sb = {"scenes": [{"id": "c", "type": "object_counting", "narration": "എണ്ണാം. ഒന്ന്, രണ്ട്, മൂന്ന്.",
+                      "sync": ["ഒന്ന്", "രണ്ട്", "മൂന്ന്"]}]}
+    tl = narration.build_narration(sb, tmp_path / "out", log=lambda *a: None)
+    starts = [w["start"] for w in tl[0]["words"]]
+    assert tl[0]["beats"] == [round(s, 4) for s in starts[1:4]]
+    assert tl[0]["beats"] == sorted(tl[0]["beats"]) and len(set(tl[0]["beats"])) == 3
+
+
 def test_beats_fallback_even_spacing():
     beats = resolve_beats({"sync": ["a", "b"]}, [], 1.0, 3.0)
     assert beats == [1.0, 2.0]

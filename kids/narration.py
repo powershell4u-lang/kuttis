@@ -20,6 +20,7 @@ from .config import ROOT, load_config, write_json
 from .tts import get_provider
 
 SR = 24000
+PHRASE_GAP = 0.18           # seconds between phrases when a voice has no word timings
 SILENCE_THRESHOLD = 0.006   # amplitude below which edges are trimmed
 KEEP_EDGE = 0.04            # seconds of natural silence kept after trimming
 
@@ -87,6 +88,12 @@ def speakable(text: str) -> str:
     return t
 
 
+def split_phrases(text: str) -> list:
+    """'നമുക്ക് എണ്ണാം. ഒന്ന്, രണ്ട്!' -> ['നമുക്ക് എണ്ണാം.', 'ഒന്ന്,', 'രണ്ട്!']"""
+    import re
+    return [p.strip() for p in re.findall(r"[^,.!?]+[,.!?]*", text) if p.strip(" ,.!?")]
+
+
 def _norm(s: str) -> str:
     s = unicodedata.normalize("NFC", s)
     return "".join(ch for ch in s if ch.isalnum() or unicodedata.category(ch).startswith("M"))
@@ -133,25 +140,44 @@ def build_narration(storyboard: dict, out_dir: Path, log=print) -> list:
     default_pause = float(cfg["tts"]["default_pause_seconds"])
     log(f"TTS provider: {provider.name} | speed {speed}")
 
-    timeline, parts, cursor = [], [], 0.0
-    for n, scene in enumerate(storyboard["scenes"], 1):
-        text = speakable(scene["narration"])
+    def synth(text: str, tag: str):
+        """Cached synthesis -> (trimmed mono samples, words relative to trimmed start)."""
+        import json
         key = hashlib.sha256((provider.fingerprint(speed) + "|" + text).encode("utf-8")).hexdigest()[:16]
         raw = cache / f"{key}.{provider.extension}"
         words_file = cache / f"{key}.words.json"
         if raw.is_file() and words_file.is_file():
-            import json
             words = json.loads(words_file.read_text(encoding="utf-8"))
-            log(f"  scene {n:02d} {scene['id']:<18} cached")
+            log(f"  {tag:<24} cached")
         else:
-            res = provider.synthesize(text, raw, speed)
-            words = res.words
+            words = provider.synthesize(text, raw, speed).words
             write_json(words_file, words)
-            log(f"  scene {n:02d} {scene['id']:<18} synthesized")
-        tmp = adir / f"_{n:03d}.wav"
+            log(f"  {tag:<24} synthesized")
+        tmp = adir / f"_{key}.wav"
         _to_wav(raw, tmp)
         speech, trimmed = _trim(sf.read(tmp, dtype="float32")[0])
         tmp.unlink()
+        return speech, [{"text": w["text"], "start": max(0.0, w["start"] - trimmed),
+                         "end": max(0.0, w["end"] - trimmed)} for w in words]
+
+    timeline, parts, cursor = [], [], 0.0
+    for n, scene in enumerate(storyboard["scenes"], 1):
+        text = speakable(scene["narration"])
+        tag = f"scene {n:02d} {scene['id']}"
+        if scene.get("sync") and not getattr(provider, "word_timing", True):
+            # no word timings from this voice: speak phrase by phrase, so each counted word
+            # gets an exact start time (the phrase boundaries become the "words")
+            gap = np.zeros(int(PHRASE_GAP * SR), np.float32)
+            chunks, words, t = [], [], 0.0
+            for i, phrase in enumerate(split_phrases(text)):
+                s, _ = synth(phrase, f"{tag}.{i + 1}")
+                words.append({"text": phrase, "start": t, "end": t + len(s) / SR})
+                chunks += [s, gap]
+                t += (len(s) + len(gap)) / SR
+            speech = np.concatenate(chunks[:-1]) if chunks else np.zeros(1, np.float32)
+        else:
+            speech, words = synth(text, tag)
+        trimmed = 0.0
         # word times: shift by the trimmed amount, then by lead-in
         words_abs = [{"text": w["text"], "start": cursor + lead + max(0.0, w["start"] - trimmed + KEEP_EDGE * 0),
                       "end": cursor + lead + max(0.0, w["end"] - trimmed)} for w in words]

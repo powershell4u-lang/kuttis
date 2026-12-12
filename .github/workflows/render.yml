@@ -152,7 +152,9 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
           KIDS_TTS_PROVIDER: ${{ vars.KIDS_TTS_PROVIDER }}
+          KIDS_SARVAM_SPEAKER: ${{ vars.KIDS_SARVAM_SPEAKER }}
         run: python -m kids.pipeline narrate "$SB_PATH"
 
       - name: Render animation (Manim)

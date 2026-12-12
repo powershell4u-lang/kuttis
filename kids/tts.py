@@ -26,6 +26,7 @@ class Synth:
 class TTSProvider(ABC):
     name = "base"
     extension = "mp3"
+    word_timing = True      # provider returns word boundaries
 
     def __init__(self, cfg: dict):
         self.cfg = cfg
@@ -129,7 +130,42 @@ def _words_from_chars(al):
     return words
 
 
-PROVIDERS = {"edge": EdgeTTS, "elevenlabs": ElevenLabsTTS, "google": GoogleTTS}
+class SarvamTTS(TTSProvider):
+    """Sarvam AI Bulbul (Indian-language TTS, ml-IN). Paid after free signup credit.
+    No word timings: narration.py synthesizes counting scenes phrase by phrase instead."""
+    name = "sarvam"
+    extension = "wav"
+    word_timing = False
+
+    def synthesize(self, text, out_path, speed):
+        import requests
+        key = os.environ.get(self.cfg["api_key_env"])
+        if not key:
+            raise RuntimeError(f"Set {self.cfg['api_key_env']}.")
+        speaker = os.environ.get("KIDS_SARVAM_SPEAKER") or self.cfg["speaker"]
+        body = {"text": text, "language_code": "ml-IN", "speaker": speaker, "model": self.cfg["model"],
+                "pace": max(0.5, min(2.0, speed)), "speech_sample_rate": 24000}
+        if self.cfg.get("pitch") is not None:
+            body["pitch"] = self.cfg["pitch"]
+        for attempt in range(3):
+            r = requests.post("https://api.sarvam.ai/text-to-speech", headers={"api-subscription-key": key},
+                              json=body, timeout=120)
+            if r.status_code in (429, 500, 502, 503) and attempt < 2:
+                import time
+                time.sleep(5 * (attempt + 1))
+                continue
+            if r.status_code >= 400:
+                raise RuntimeError(f"Sarvam HTTP {r.status_code}: {r.text[:300]}")
+            break
+        Path(out_path).write_bytes(base64.b64decode(r.json()["audios"][0]))
+        return Synth(Path(out_path), [])
+
+    def fingerprint(self, speed: float) -> str:
+        speaker = os.environ.get("KIDS_SARVAM_SPEAKER") or self.cfg["speaker"]
+        return f"sarvam|{self.cfg['model']}|{speaker}|{speed}|{self.cfg.get('pitch')}"
+
+
+PROVIDERS = {"edge": EdgeTTS, "elevenlabs": ElevenLabsTTS, "google": GoogleTTS, "sarvam": SarvamTTS}
 
 
 def get_provider(config: dict) -> TTSProvider:

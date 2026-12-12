@@ -1,0 +1,62 @@
+name: Kids - Voice Samples
+# Makes the same Malayalam test sentence with several Sarvam AI (Bulbul) female voices and with the
+# current Edge voice, and uploads them as one artifact to listen to. Uses secret SARVAM_API_KEY.
+# Cost: about 8 x 160 characters, roughly ₹3-4 of Sarvam's free signup credit.
+on:
+  workflow_dispatch:
+    inputs:
+      speakers:
+        description: "Sarvam speakers (comma separated)"
+        default: "kavitha,priya,ritu,roopa,shruti,suhani,neha,pooja"
+      pace:
+        description: "Speaking pace (0.5-2.0)"
+        default: "0.9"
+
+permissions:
+  contents: read
+
+jobs:
+  samples:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONIOENCODING: "utf-8"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install -q requests edge-tts
+      - name: Make samples
+        env:
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+          SPEAKERS: ${{ inputs.speakers }}
+          PACE: ${{ inputs.pace }}
+        run: |
+          python - <<'PY'
+          import asyncio, base64, os, pathlib, requests, edge_tts
+          out = pathlib.Path("samples"); out.mkdir()
+          text = ("എന്റെ ചക്കരക്കുട്ടികളേ, നമുക്ക് മാമ്പഴങ്ങൾ എണ്ണാം! ഒന്ന്, രണ്ട്, മൂന്ന്, നാല്, അഞ്ച്. "
+                  "മഴ പെയ്യുന്നു, മധുരമുള്ള പഴം! ആഹാ, മിടുക്കർ!")
+          (out / "TEXT.txt").write_text(text + "\n", encoding="utf-8")
+          asyncio.run(edge_tts.Communicate(text, "ml-IN-SobhanaNeural", rate="-10%", pitch="+3Hz").save(str(out / "0_edge_current.mp3")))
+          key = os.environ.get("SARVAM_API_KEY")
+          if not key:
+              raise SystemExit("Secret SARVAM_API_KEY is missing")
+          for sp in [s.strip() for s in os.environ["SPEAKERS"].split(",") if s.strip()]:
+              r = requests.post("https://api.sarvam.ai/text-to-speech", headers={"api-subscription-key": key},
+                                json={"text": text, "language_code": "ml-IN", "speaker": sp, "model": "bulbul:v3",
+                                      "pace": float(os.environ["PACE"]), "speech_sample_rate": 24000}, timeout=120)
+              if r.status_code >= 400:
+                  print(f"{sp}: HTTP {r.status_code} {r.text[:200]}")
+                  continue
+              (out / f"sarvam_{sp}.wav").write_bytes(base64.b64decode(r.json()["audios"][0]))
+              print("made", sp)
+          PY
+          ls -la samples
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-samples
+          path: samples
+          retention-days: 7

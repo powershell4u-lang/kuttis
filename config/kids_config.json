@@ -53,6 +53,13 @@
         "voice_id_env": "ELEVENLABS_VOICE_ID",
         "cost": "paid plan required for API use; Malayalam support must be verified on your account before use"
       },
+      "sarvam": {
+        "model": "bulbul:v3",
+        "speaker": "kavitha",
+        "pitch": null,
+        "api_key_env": "SARVAM_API_KEY",
+        "cost": "₹100 free credit on signup, then about ₹2-3 per 1,000 characters (~₹1.5-2 per video). Needs approval."
+      },
       "google": {
         "voice": "ml-IN-Wavenet-A",
         "language_code": "ml-IN",
