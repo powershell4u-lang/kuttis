@@ -104,7 +104,7 @@
       "topic_en": "The Hare and the Tortoise",
       "template": "moral_story",
       "dedupe_key": "2a1b0364c391",
-      "status": "rendered",
+      "status": "verification_pending",
       "processing_started_at": "2026-12-12T10:46:03.321055+00:00",
       "github_run_id": "48964805185",
       "attempts": 1,
@@ -120,10 +120,17 @@
           "from": "processing",
           "to": "rendered",
           "run": "48964805185"
+        },
+        {
+          "at": "2026-12-12T10:49:06.132338+00:00",
+          "from": "rendered",
+          "to": "verification_pending",
+          "run": "48964805185"
         }
       ],
-      "updated_at": "2026-12-12T10:49:00.095303+00:00",
-      "rendered_at": "2026-12-12T10:49:00.095303+00:00"
+      "updated_at": "2026-12-12T10:49:06.132338+00:00",
+      "rendered_at": "2026-12-12T10:49:00.095303+00:00",
+      "verification_pending_at": "2026-12-12T10:49:06.132338+00:00"
     },
     {
       "id": "KID004",
