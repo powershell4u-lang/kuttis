@@ -368,7 +368,7 @@
       "topic_en": "Always tell the truth, even after a mistake.",
       "template": "moral_story",
       "dedupe_key": "97d3ed458045",
-      "status": "rendered",
+      "status": "verification_pending",
       "history": [
         {
           "at": "2026-12-12T11:24:24.598221+00:00",
@@ -416,13 +416,20 @@
           "from": "processing",
           "to": "rendered",
           "run": "48981935222"
+        },
+        {
+          "at": "2026-12-12T13:53:33.099149+00:00",
+          "from": "rendered",
+          "to": "verification_pending",
+          "run": "48981935222"
         }
       ],
       "processing_started_at": "2026-12-12T13:51:25.147128+00:00",
       "github_run_id": "48981935222",
       "attempts": 1,
-      "updated_at": "2026-12-12T13:53:27.956668+00:00",
-      "rendered_at": "2026-12-12T13:53:27.956668+00:00"
+      "updated_at": "2026-12-12T13:53:33.099149+00:00",
+      "rendered_at": "2026-12-12T13:53:27.956668+00:00",
+      "verification_pending_at": "2026-12-12T13:53:33.099149+00:00"
     },
     {
       "id": "KID007",
