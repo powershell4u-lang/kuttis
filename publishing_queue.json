@@ -150,10 +150,10 @@
       "topic_en": "Aa: Aana (elephant)",
       "template": "malayalam_alphabet",
       "dedupe_key": "254d60dd714f",
-      "status": "pending",
-      "processing_started_at": "2026-12-12T11:24:22.086094+00:00",
-      "github_run_id": "48968361410",
-      "attempts": 1,
+      "status": "processing",
+      "processing_started_at": "2026-12-12T11:30:13.774529+00:00",
+      "github_run_id": "48968842240",
+      "attempts": 2,
       "history": [
         {
           "at": "2026-12-12T11:24:22.086094+00:00",
@@ -172,9 +172,15 @@
           "from": "failed",
           "to": "pending",
           "run": "local"
+        },
+        {
+          "at": "2026-12-12T11:30:13.774529+00:00",
+          "from": "pending",
+          "to": "processing",
+          "run": "48968842240"
         }
       ],
-      "updated_at": "2026-12-12T11:28:15.788649+00:00",
+      "updated_at": "2026-12-12T11:30:13.774529+00:00",
       "failed_at": "2026-12-12T11:24:22.086166+00:00"
     },
     {
