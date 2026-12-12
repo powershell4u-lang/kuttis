@@ -182,7 +182,8 @@ class KidsVideo(Scene):
         return "\n".join(lines)
 
     def T(self, s, size=64, color=INK, bold=True, max_w=7.2):
-        t = Text(str(s), font=FONT_B if bold else FONT_R, font_size=size, color=color)
+        kw = {"line_spacing": 1.15} if "\n" in str(s) else {}      # Malayalam glyphs are tall
+        t = Text(str(s), font=FONT_B if bold else FONT_R, font_size=size, color=color, **kw)
         if t.width > max_w:
             t.scale_to_fit_width(max_w)
         return t
