@@ -346,10 +346,10 @@
       "topic_en": "The Crow and the Pitcher",
       "template": "moral_story",
       "dedupe_key": "44d6579fecd9",
-      "status": "pending",
-      "processing_started_at": "2026-12-12T11:24:25.817437+00:00",
-      "github_run_id": "48968361410",
-      "attempts": 1,
+      "status": "failed",
+      "processing_started_at": "2026-12-12T11:48:28.452150+00:00",
+      "github_run_id": "48970538871",
+      "attempts": 2,
       "history": [
         {
           "at": "2026-12-12T11:24:25.817437+00:00",
@@ -368,10 +368,23 @@
           "from": "failed",
           "to": "pending",
           "run": "local"
+        },
+        {
+          "at": "2026-12-12T11:48:28.452150+00:00",
+          "from": "pending",
+          "to": "processing",
+          "run": "48970538871"
+        },
+        {
+          "at": "2026-12-12T11:48:28.490457+00:00",
+          "from": "processing",
+          "to": "failed",
+          "run": "48970538871"
         }
       ],
-      "updated_at": "2026-12-12T11:28:15.789174+00:00",
-      "failed_at": "2026-12-12T11:24:25.817509+00:00"
+      "updated_at": "2026-12-12T11:48:28.490457+00:00",
+      "failed_at": "2026-12-12T11:48:28.490457+00:00",
+      "recovery_reason": "needs illustrations: crow, clay water pot, small round stone"
     },
     {
       "id": "KID008",
