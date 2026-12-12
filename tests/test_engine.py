@@ -118,6 +118,8 @@ def test_phrase_mode_gives_exact_counting_beats(tmp_path, monkeypatch):
 
     monkeypatch.setattr(narration, "get_provider", lambda cfg: FakeVoice({}))
     monkeypatch.setattr(narration, "ROOT", tmp_path)
+    import shutil
+    monkeypatch.setattr(narration, "_to_wav", lambda src, dst: shutil.copyfile(src, dst))   # no ffmpeg in CI test
     sb = {"scenes": [{"id": "c", "type": "object_counting", "narration": "എണ്ണാം. ഒന്ന്, രണ്ട്, മൂന്ന്.",
                       "sync": ["ഒന്ന്", "രണ്ട്", "മൂന്ന്"]}]}
     tl = narration.build_narration(sb, tmp_path / "out", log=lambda *a: None)
