@@ -140,6 +140,7 @@ def test_duplicate_topic_blocked(tmp_path, monkeypatch):
 
 def test_recover_local_marks_failed(tmp_path, monkeypatch):
     monkeypatch.setattr(q, "RECEIPT_DIR", tmp_path)
+    monkeypatch.setenv("GITHUB_RUN_ID", "local")   # CI sets a real run id; this entry belongs to "local"
     qfile = tmp_path / "queue.json"
     data = qdata()
     data["queue"][0].update(status="processing", github_run_id="local")
