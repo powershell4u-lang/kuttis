@@ -165,6 +165,22 @@ class KidsVideo(Scene):
             m.set_width(width)
         return m
 
+    @staticmethod
+    def wrap(s, limit=16):
+        """Break text into lines of about `limit` characters at spaces (keeps text large on phones)."""
+        s = str(s)
+        if len(s) <= limit or " " not in s:
+            return s
+        lines, cur = [], ""
+        for w in s.split():
+            if cur and len(cur) + 1 + len(w) > limit:
+                lines.append(cur)
+                cur = w
+            else:
+                cur = (cur + " " + w).strip()
+        lines.append(cur)
+        return "\n".join(lines)
+
     def T(self, s, size=64, color=INK, bold=True, max_w=7.2):
         t = Text(str(s), font=FONT_B if bold else FONT_R, font_size=size, color=color)
         if t.width > max_w:
@@ -366,7 +382,7 @@ class KidsVideo(Scene):
         return anims
 
     def caption(self, s, y=3.6, size=64):
-        c = self.text_card(s, size, fill=WHITE, max_w=7.4)
+        c = self.text_card(self.wrap(s, 18), size, fill=WHITE, max_w=7.4)
         c.move_to([0, y, 0]).set_z_index(30)
         self.add_content(c)
         return c
@@ -490,7 +506,7 @@ class KidsVideo(Scene):
     def c_character_dialogue(self, s, tl):
         a = s["asset"].split(":")[0]
         m = self.stage[a]
-        t = self.T(s["text"], 60, INK, max_w=6.4)
+        t = self.T(self.wrap(s["text"], 16), 60, INK, max_w=6.4)
         bubble = self.card(t.width + 0.9, t.height + 0.8, fill=WHITE, stroke=INK, r=0.5, sw=5)
         # keep the whole bubble on screen: frame half-width 4.5 minus a 0.35 margin
         limit = max(0.0, 4.15 - bubble.width / 2)
@@ -821,7 +837,7 @@ class KidsVideo(Scene):
 
     def c_guess_object(self, s, tl):
         self.learn_bg()
-        clue = self.text_card(s["clue"], 60, fill=WHITE, max_w=7.4, pad=(0.9, 0.7)).move_to(UP * 3.4).set_z_index(10)
+        clue = self.text_card(self.wrap(s["clue"], 18), 60, fill=WHITE, max_w=7.4, pad=(0.9, 0.7)).move_to(UP * 3.4).set_z_index(10)
         sil = self.silhouette(s["asset"]).set_height(4.4).move_to(DOWN * 0.3).set_z_index(10)
         q = self.T("?", 260, PAL["coral"], max_w=2.4).move_to(UP * 1.6 + RIGHT * 1.5).set_z_index(20)
         self.add_content(clue, sil, q)
@@ -832,7 +848,7 @@ class KidsVideo(Scene):
 
     def c_multiple_choice(self, s, tl):
         self.learn_bg()
-        q = self.text_card(s["question"], 60, fill=WHITE, max_w=7.4, pad=(0.9, 0.7)).move_to(UP * 3.9).set_z_index(10)
+        q = self.text_card(self.wrap(s["question"], 18), 60, fill=WHITE, max_w=7.4, pad=(0.9, 0.7)).move_to(UP * 3.9).set_z_index(10)
         self.add_content(q)
         self.P(self.pop_in(q, 0.5), rt=0.5)
         opts = s["options"]
