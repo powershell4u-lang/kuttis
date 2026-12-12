@@ -212,7 +212,27 @@
       "topic_en": "The child who told the truth",
       "template": "moral_story",
       "dedupe_key": "f7ce7999f233",
-      "status": "pending"
+      "status": "failed",
+      "processing_started_at": "2026-12-12T11:24:24.598221+00:00",
+      "github_run_id": "48968361410",
+      "attempts": 1,
+      "history": [
+        {
+          "at": "2026-12-12T11:24:24.598221+00:00",
+          "from": "pending",
+          "to": "processing",
+          "run": "48968361410"
+        },
+        {
+          "at": "2026-12-12T11:24:24.598288+00:00",
+          "from": "processing",
+          "to": "failed",
+          "run": "48968361410"
+        }
+      ],
+      "updated_at": "2026-12-12T11:24:24.598288+00:00",
+      "failed_at": "2026-12-12T11:24:24.598288+00:00",
+      "recovery_reason": "director failed: Gemini HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API"
     },
     {
       "id": "KID007",
