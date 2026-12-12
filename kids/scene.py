@@ -358,12 +358,14 @@ class KidsVideo(Scene):
     def c_kids_hook(self, s, tl):
         self.clear_content()
         self.ensure_background("pastel")
-        title = self.text_card(s["title"], 92, fill=WHITE, max_w=7.6, pad=(1.1, 0.8)).move_to(UP * 2.9)
+        title = self.text_card(s["title"], 92, fill=WHITE, max_w=7.6, pad=(1.1, 0.8)).move_to(UP * 2.9).set_z_index(12)
         hero = self.img(s.get("hero", "star_badge"), height=3.8).move_to(DOWN * 1.9).set_z_index(10)
         stars = []
+        # decorative stars only in the side margins so they never cover text or the hero
         for i in range(7):
-            st = self.star_vm(self.rng.uniform(0.18, 0.4), self.rng.choice(CONFETTI), 0.9)
-            st.move_to([self.rng.uniform(-3.7, 3.7), self.rng.uniform(-4.0, 4.0), 0]).set_z_index(4)
+            st = self.star_vm(self.rng.uniform(0.18, 0.35), self.rng.choice(CONFETTI), 0.9)
+            side = -1 if i % 2 else 1
+            st.move_to([side * self.rng.uniform(3.4, 4.0), self.rng.uniform(-4.0, 4.0), 0]).set_z_index(4)
             self.ambient(st, "pulse", amp=0.25, freq=self.rng.uniform(2, 4), ph=self.rng.uniform(0, 6))
             self.ambient(st, "spin", speed=self.rng.uniform(-0.6, 0.6))
             stars.append(st)
@@ -628,9 +630,12 @@ class KidsVideo(Scene):
         self.add_content(*mobs)
         self.ambient(pic, "bob", amp=0.14, freq=2.2, ph=0)
         self.P(*anims, rt=0.7)
-        for i in range(5):
+        for i in range(6):
+            # sparkles on a ring outside the picture, never over a face
+            ang = i * math.tau / 6 + 0.3
+            r = max(pic.width, pic.height) / 2 + 0.45
             st = self.star_vm(self.rng.uniform(0.15, 0.3), PAL["yellow"]).move_to(
-                pic.get_center() + np.array([self.rng.uniform(-2.8, 2.8), self.rng.uniform(-2.4, 2.4), 0])).set_z_index(12)
+                pic.get_center() + np.array([min(3.9, r) * math.cos(ang), r * math.sin(ang), 0])).set_z_index(12)
             self.ambient(st, "pulse", amp=0.35, freq=self.rng.uniform(3, 5), ph=i)
             self.add_content(st)
             self.add(st)
