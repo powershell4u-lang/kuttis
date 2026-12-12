@@ -1,0 +1,5 @@
+{
+  "note": "Spoken-form overrides for the TTS voice. Keys are words as written in storyboards (shown on screen); values are the spelling sent to the voice. Whole words only. Chosen by listening to _review/pronunciation samples.",
+  "voice": "ml-IN-SobhanaNeural",
+  "words": {}
+}

@@ -39,11 +39,47 @@ def _trim(x: np.ndarray):
     return x[a:b], a / SR
 
 
+PRONUNCIATION_FILE = ROOT / "config" / "pronunciation.json"
+
+
+def _lexicon() -> dict:
+    if not PRONUNCIATION_FILE.is_file():
+        return {}
+    import json
+    words = json.loads(PRONUNCIATION_FILE.read_text(encoding="utf-8")).get("words", {})
+    return {unicodedata.normalize("NFC", k): unicodedata.normalize("NFC", v) for k, v in words.items()}
+
+
+def _is_letter(ch: str) -> bool:
+    return ch.isalnum() or unicodedata.category(ch).startswith("M") or ch in "\u200c\u200d"
+
+
+def apply_lexicon(text: str, lexicon: dict | None = None) -> str:
+    """Replace whole words with their spoken form (longest first). A match must not be glued to
+    other letters, so 'നാല്' is replaced but 'നാല്പത്' is not."""
+    lex = _lexicon() if lexicon is None else lexicon
+    if not lex:
+        return text
+    out, i = [], 0
+    keys = sorted(lex, key=len, reverse=True)
+    while i < len(text):
+        for k in keys:
+            if text.startswith(k, i) and (i == 0 or not _is_letter(text[i - 1])) and \
+                    (i + len(k) == len(text) or not _is_letter(text[i + len(k)])):
+                out.append(lex[k])
+                i += len(k)
+                break
+        else:
+            out.append(text[i])
+            i += 1
+    return "".join(out)
+
+
 def speakable(text: str) -> str:
-    """Text as sent to TTS. Edge TTS drops the connection on '...' / '…' in Malayalam text,
-    so ellipses become commas (same pause, safe). Repeated punctuation and spaces are collapsed."""
+    """Text as sent to TTS: pronunciation overrides applied; '...' / '…' become commas (Edge TTS
+    drops the connection on ellipses in Malayalam text); repeated punctuation and spaces collapsed."""
     import re
-    t = unicodedata.normalize("NFC", text)
+    t = apply_lexicon(unicodedata.normalize("NFC", text))
     t = re.sub(r"\s*(?:\.{2,}|…)+\s*", ", ", t)
     t = re.sub(r"([!?])\1+", r"\1", t)
     t = re.sub(r",\s*([!?.])", r"\1", t)
@@ -64,7 +100,7 @@ def resolve_beats(scene: dict, words: list, speech_start: float, speech_end: flo
         return []
     beats, cursor = [], 0
     for token in sync:
-        t = _norm(token)
+        t = _norm(apply_lexicon(token))   # the voice speaks the respelled form
         hit = None
         for i in range(cursor, len(words)):
             if t and t in _norm(words[i]["text"]):

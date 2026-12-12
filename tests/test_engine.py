@@ -81,6 +81,21 @@ def test_beats_match_spoken_words():
     assert resolve_beats({"sync": ["ഒന്ന്", "രണ്ട്", "മൂന്ന്"]}, words, 0, 3) == [1.0, 1.5, 2.0]
 
 
+def test_lexicon_whole_words_only():
+    from kids.narration import apply_lexicon
+    lex = {"നാല്": "നാലു", "മാമ്പഴം": "മാംപഴം"}
+    assert apply_lexicon("ഒന്ന്, നാല്, അഞ്ച്.", lex) == "ഒന്ന്, നാലു, അഞ്ച്."
+    assert apply_lexicon("നാല്പത്", lex) == "നാല്പത്"            # part of a longer word: untouched
+    assert apply_lexicon("മധുരമുള്ള മാമ്പഴം!", lex) == "മധുരമുള്ള മാംപഴം!"
+
+
+def test_counting_sync_follows_respelling(monkeypatch):
+    from kids import narration
+    monkeypatch.setattr(narration, "_lexicon", lambda: {"നാല്": "നാലു"})
+    words = [{"text": t, "start": i * 0.5, "end": i * 0.5 + 0.4} for i, t in enumerate(["മൂന്ന്,", "നാലു,", "അഞ്ച്"])]
+    assert resolve_beats({"sync": ["മൂന്ന്", "നാല്", "അഞ്ച്"]}, words, 0, 2) == [0.0, 0.5, 1.0]
+
+
 def test_beats_fallback_even_spacing():
     beats = resolve_beats({"sync": ["a", "b"]}, [], 1.0, 3.0)
     assert beats == [1.0, 2.0]
