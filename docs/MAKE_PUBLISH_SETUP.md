@@ -54,6 +54,21 @@ No GitHub token is needed in Make. If Make does not answer within 180 s, the top
 Delete the old HTTP "Make a request" modules (the GitHub token is no longer used).
 Scheduling: **Immediately as data arrives**, scenario **ON**.
 
+## Duplicate protection inside Make (important)
+
+Never use **Run once** on this scenario: it replays whatever is still queued on the webhook.
+
+1. **Freshness filter.** Click the dotted line between module 1 (Webhook) and the HTTP download
+   module → **Set up a filter**: Label `fresh only`; Condition `1. sent_at` — operator
+   **Datetime operators: Later than** — value `{{addMinutes(now; -15)}}`. Requests older than
+   15 minutes are dropped instead of posted.
+2. **No stored replays.** Scenario **⋯ → Settings**: turn **Allow storing of incomplete executions** OFF.
+3. **Empty leftovers.** Left sidebar **Webhooks → kids-publish → ⋯ → Queue**: delete queued items.
+   Scenario page → **Incomplete executions** tab: delete any entries.
+
+GitHub also removes the public video file once a Reel is confirmed published, so a replay of an
+old request fails at the download step.
+
 ## Workflows
 
 | Workflow | Use |

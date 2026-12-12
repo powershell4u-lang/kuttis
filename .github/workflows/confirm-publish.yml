@@ -59,3 +59,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python -m kids.queue confirm "$QID" "$STATUS" "$VID" "$URL"
           echo "- $QID: $STATUS ${VID}" >> "$GITHUB_STEP_SUMMARY"
+      - name: Remove published video from the public release
+        if: inputs.status == 'published'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/cleanup_release.sh "${{ inputs.queue_id }}"

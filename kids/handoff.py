@@ -64,8 +64,11 @@ def notify(build_dir: Path, video_url: str, push: bool = True) -> dict:
     url = os.environ.get("MAKE_PUBLISH_WEBHOOK_URL")
     if not url:
         raise RuntimeError("MAKE_PUBLISH_WEBHOOK_URL is not set.")
+    from datetime import datetime, timezone
+    # sent_at lets the Make scenario drop stale replays (filter: sent_at later than now - 15 min)
     payload = {**load_json(build_dir / "publish.json"), "video_url": video_url,
-               "github_run_id": os.environ.get("GITHUB_RUN_ID", "")}
+               "github_run_id": os.environ.get("GITHUB_RUN_ID", ""),
+               "sent_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     req = Request(url, data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
                   headers={"Content-Type": "application/json; charset=utf-8"}, method="POST")
     try:

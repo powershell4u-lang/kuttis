@@ -37,6 +37,7 @@ PY
 
 python -m kids.handoff notify "$BUILD" "$VIDEO_URL"
 echo "Handed $QID to Make.com: $VIDEO_URL"
+bash tools/cleanup_release.sh "$QID"
 if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
   echo "- Handed $QID to Make.com: $VIDEO_URL" >> "$GITHUB_STEP_SUMMARY"
 fi
