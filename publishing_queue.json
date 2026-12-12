@@ -255,10 +255,10 @@
       "topic_en": "Count three flowers",
       "template": "counting_lesson",
       "dedupe_key": "fc2cbc205b07",
-      "status": "pending",
-      "processing_started_at": "2026-12-12T11:40:36.511741+00:00",
-      "github_run_id": "48969784376",
-      "attempts": 3,
+      "status": "processing",
+      "processing_started_at": "2026-12-12T13:39:11.543251+00:00",
+      "github_run_id": "48980778548",
+      "attempts": 4,
       "history": [
         {
           "at": "2026-12-12T11:24:23.377660+00:00",
@@ -325,9 +325,15 @@
           "from": "failed",
           "to": "pending",
           "run": "local"
+        },
+        {
+          "at": "2026-12-12T13:39:11.543251+00:00",
+          "from": "pending",
+          "to": "processing",
+          "run": "48980778548"
         }
       ],
-      "updated_at": "2026-12-12T13:08:02.919323+00:00",
+      "updated_at": "2026-12-12T13:39:11.543251+00:00",
       "failed_at": "2026-12-12T13:08:02.919270+00:00",
       "rendered_at": "2026-12-12T11:41:25.774481+00:00"
     },
