@@ -297,10 +297,10 @@
       "topic_en": "The child who told the truth",
       "template": "moral_story",
       "dedupe_key": "f7ce7999f233",
-      "status": "pending",
-      "processing_started_at": "2026-12-12T11:24:24.598221+00:00",
-      "github_run_id": "48968361410",
-      "attempts": 1,
+      "status": "failed",
+      "processing_started_at": "2026-12-12T11:48:22.632061+00:00",
+      "github_run_id": "48970538871",
+      "attempts": 2,
       "history": [
         {
           "at": "2026-12-12T11:24:24.598221+00:00",
@@ -319,10 +319,23 @@
           "from": "failed",
           "to": "pending",
           "run": "local"
+        },
+        {
+          "at": "2026-12-12T11:48:22.632061+00:00",
+          "from": "pending",
+          "to": "processing",
+          "run": "48970538871"
+        },
+        {
+          "at": "2026-12-12T11:48:22.632118+00:00",
+          "from": "processing",
+          "to": "failed",
+          "run": "48970538871"
         }
       ],
-      "updated_at": "2026-12-12T11:28:15.789045+00:00",
-      "failed_at": "2026-12-12T11:24:24.598288+00:00"
+      "updated_at": "2026-12-12T11:48:22.632118+00:00",
+      "failed_at": "2026-12-12T11:48:22.632118+00:00",
+      "recovery_reason": "director failed: Storyboard still invalid after corrections:\nasset 'boy_asset': illustration 'amma' shows mother, but the asset describes something else ('Cute storybook illustration of a little boy with black hair '). If no illustration shows this subject, return {\"unsupported\": \"missing illustrati"
     },
     {
       "id": "KID007",
