@@ -18,8 +18,9 @@ jobs:
           URL: ${{ secrets.MAKE_PUBLISH_WEBHOOK_URL }}
         run: |
           test -n "$URL" || { echo "Secret MAKE_PUBLISH_WEBHOOK_URL is missing"; exit 1; }
-          cat > payload.json <<'JSON'
-          {"queue_id":"KID000","title":"അ — അമ്മ","description":"sample caption\n\n#കുഞ്ഞുങ്ങൾക്കായി #MalayalamForKids","duration_seconds":33.4,"width":1080,"height":1920,"video_url":"https://github.com/powershell4u-lang/kuttis/releases/download/video-KID000/KID000.mp4","github_run_id":"test"}
+          NOW=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          cat > payload.json <<JSON
+          {"queue_id":"KID000","title":"അ — അമ്മ","description":"sample caption\n\n#കുഞ്ഞുങ്ങൾക്കായി #MalayalamForKids","duration_seconds":33.4,"width":1080,"height":1920,"video_url":"https://github.com/powershell4u-lang/kuttis/releases/download/video-KID000/KID000.mp4","github_run_id":"test","sent_at":"$NOW"}
           JSON
           code=$(curl -sS -o resp.txt -w '%{http_code}' -X POST -H 'Content-Type: application/json; charset=utf-8' --data-binary @payload.json "$URL")
           echo "Make responded HTTP $code: $(cat resp.txt)"
