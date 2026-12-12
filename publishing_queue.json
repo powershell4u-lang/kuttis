@@ -58,7 +58,7 @@
       "topic_en": "Count five mangoes",
       "template": "counting_lesson",
       "dedupe_key": "59369f4607fb",
-      "status": "rendered",
+      "status": "verification_pending",
       "processing_started_at": "2026-12-12T10:08:31.908139+00:00",
       "github_run_id": "48961433572",
       "attempts": 1,
@@ -74,10 +74,17 @@
           "from": "processing",
           "to": "rendered",
           "run": "48961433572"
+        },
+        {
+          "at": "2026-12-12T10:10:04.585183+00:00",
+          "from": "rendered",
+          "to": "verification_pending",
+          "run": "48961433572"
         }
       ],
-      "updated_at": "2026-12-12T10:09:59.887419+00:00",
-      "rendered_at": "2026-12-12T10:09:59.887419+00:00"
+      "updated_at": "2026-12-12T10:10:04.585183+00:00",
+      "rendered_at": "2026-12-12T10:09:59.887419+00:00",
+      "verification_pending_at": "2026-12-12T10:10:04.585183+00:00"
     },
     {
       "id": "KID003",
