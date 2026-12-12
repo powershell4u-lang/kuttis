@@ -61,7 +61,9 @@ python -m pytest -q tests
 | ElevenLabs (optional, paid) | secrets `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID` | unset |
 | Google TTS (optional) | secret `GOOGLE_TTS_API_KEY` | unset |
 | Image provider | `images.provider` | `procedural` (free, offline) |
-| Facebook publishing | `facebook.enabled` **and** repo variable `KIDS_PUBLISH_ENABLED=true` | **off** |
-| Facebook credentials | secrets `KIDS_FACEBOOK_PAGE_ID`, `KIDS_FACEBOOK_PAGE_ACCESS_TOKEN` | unset. Never reuse the PowerShell Academy secrets. |
+| Facebook publishing | repo variable `KIDS_PUBLISH_ENABLED=true` (and `facebook.enabled` in config) | **off** until the variable is set |
+| Publishing route | repo variable `KIDS_PUBLISH_MODE` | `make` (Make.com posts the Reel; see `docs/MAKE_PUBLISH_SETUP.md`) |
+| Make webhook | secret `MAKE_PUBLISH_WEBHOOK_URL` | unset |
+| Direct API mode only | secrets `KIDS_FACEBOOK_PAGE_ID`, `KIDS_FACEBOOK_PAGE_ACCESS_TOKEN` | unset. Never reuse the PowerShell Academy secrets. |
 
 Fonts: Noto Sans Malayalam (OFL) static instances bundled in `assets/fonts/`.

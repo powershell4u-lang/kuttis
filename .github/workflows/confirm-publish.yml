@@ -1,0 +1,61 @@
+name: Kids - Confirm Facebook Publish
+# Called by Make.com after its "Facebook Pages > Publish a Reel" module runs.
+# Saves publishing_receipts/<id>.json and moves the queue entry to published / failed.
+on:
+  workflow_dispatch:
+    inputs:
+      queue_id:
+        description: "Queue id, e.g. KID001"
+        required: true
+      status:
+        description: "published or failed"
+        required: true
+        type: choice
+        options: [published, failed]
+      facebook_video_id:
+        description: "Reel / video id returned by Make (required when published)"
+        required: false
+        default: ""
+      reel_url:
+        description: "Optional permalink"
+        required: false
+        default: ""
+
+concurrency:
+  group: kids-queue
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  confirm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONIOENCODING: "utf-8"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate input
+        env:
+          QID: ${{ inputs.queue_id }}
+          VID: ${{ inputs.facebook_video_id }}
+        run: |
+          [[ "$QID" =~ ^KID[0-9]{3}$ ]] || { echo "Bad queue id"; exit 1; }
+          [[ -z "$VID" || "$VID" =~ ^[0-9_]+$ ]] || { echo "Bad video id"; exit 1; }
+      - name: Record result
+        env:
+          QID: ${{ inputs.queue_id }}
+          STATUS: ${{ inputs.status }}
+          VID: ${{ inputs.facebook_video_id }}
+          URL: ${{ inputs.reel_url }}
+        run: |
+          git config user.name "Magix Kids Automation"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python -m kids.queue confirm "$QID" "$STATUS" "$VID" "$URL"
+          echo "- $QID: $STATUS ${VID}" >> "$GITHUB_STEP_SUMMARY"

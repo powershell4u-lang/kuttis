@@ -153,6 +153,42 @@ def test_recover_local_marks_failed(tmp_path, monkeypatch):
     assert q.recover(data["queue"][0]["id"], push=False) == "failed"
 
 
+def _local_queue(tmp_path, monkeypatch, status):
+    monkeypatch.setattr(q, "RECEIPT_DIR", tmp_path / "receipts")
+    qfile = tmp_path / "queue.json"
+    data = qdata()
+    data["queue"][0].update(status=status, github_run_id="local")
+    qfile.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(q, "QUEUE_FILE", qfile)
+    monkeypatch.setattr(q, "load_queue", lambda path=qfile: load_json(qfile))
+    monkeypatch.setenv("GITHUB_RUN_ID", "local")
+    return qfile, data["queue"][0]["id"]
+
+
+def test_make_confirmation_publishes_once(tmp_path, monkeypatch):
+    qfile, qid = _local_queue(tmp_path, monkeypatch, "verification_pending")
+    assert q.confirm_external(qid, "published", "1234567890", push=False) == "published"
+    item = next(i for i in load_json(qfile)["queue"] if i["id"] == qid)
+    assert item["facebook_video_id"] == "1234567890"
+    assert load_json(q.receipt_path(qid))["source"] == "make"
+    with pytest.raises(RuntimeError, match="already has a published receipt"):
+        q.confirm_external(qid, "published", "999", push=False)
+
+
+def test_make_failure_blocks_blind_retry(tmp_path, monkeypatch):
+    qfile, qid = _local_queue(tmp_path, monkeypatch, "verification_pending")
+    q.confirm_external(qid, "failed", push=False)
+    data = load_json(qfile)
+    with pytest.raises(RuntimeError, match="receipt"):      # failed receipt exists -> no automatic re-queue
+        q.transition(data, qid, "pending")
+
+
+def test_recover_keeps_handed_over_item(tmp_path, monkeypatch):
+    qfile, qid = _local_queue(tmp_path, monkeypatch, "verification_pending")
+    monkeypatch.setattr(q, "ROOT", tmp_path)
+    assert q.recover(qid, push=False) == "verification_pending"
+
+
 def test_publish_gated_and_uses_kids_secrets(tmp_path, monkeypatch):
     from kids import publish as pub
     cfg = load_json(ROOT / "config" / "kids_config.json")

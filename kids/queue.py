@@ -13,6 +13,8 @@ CLI:
   python -m kids.queue set <queue_id> <status>    # transition
   python -m kids.queue recover <queue_id>         # after a failed run (CI, uses origin/main)
   python -m kids.queue check                      # integrity check (unique ids/topics, valid states)
+  python -m kids.queue confirm <id> published <facebook_video_id> [url]   # outcome from Make.com
+  python -m kids.queue confirm <id> failed
 """
 from __future__ import annotations
 
@@ -181,6 +183,11 @@ def recover(queue_id: str, push: bool = True) -> str:
         else:
             item.update(status="verification_pending", verification_pending_at=ts,
                         recovery_reason="Facebook upload exists. Verify on Facebook before retrying.")
+    elif item["status"] == "verification_pending":
+        # handed to Make.com (or upload started) without a receipt: Make may still publish it,
+        # so never mark it retryable automatically. A person checks the Page first.
+        print("Hand-over already happened; leaving verification_pending for manual check.")
+        return item["status"]
     else:
         item.update(status="failed", failed_at=ts, recovery_reason="Run failed before any Facebook upload.")
     item["updated_at"] = ts
@@ -195,6 +202,43 @@ def recover(queue_id: str, push: bool = True) -> str:
     if push:
         commit_and_push(paths, f"Recover {queue_id}: {item['status']}")
     print(f"Recovered {queue_id} -> {item['status']}")
+    return item["status"]
+
+
+def confirm_external(queue_id: str, status: str, video_id: str = "", url: str = "", source: str = "make",
+                     push: bool = True) -> str:
+    """Record the outcome reported by an external publisher (Make.com).
+
+    Writes publishing_receipts/<id>.json and moves the queue entry to published or failed.
+    A published receipt is final: later confirmations for the same id are rejected.
+    """
+    if status not in ("published", "failed"):
+        raise ValueError("status must be published or failed")
+    if status == "published" and not video_id:
+        raise ValueError("video_id is required for published")
+    if push:
+        git("fetch", "origin", "main")
+        git("checkout", "--detach", "origin/main")
+    queue = load_queue()
+    item = find(queue, queue_id)
+    rp = receipt_path(queue_id)
+    if rp.exists() and load_json(rp).get("status") == "published":
+        raise RuntimeError(f"{queue_id} already has a published receipt; refusing to overwrite.")
+    receipt = {"queue_id": queue_id, "title": item.get("topic"), "status": status, "video_id": video_id or None,
+               "reel_url": url or (f"https://www.facebook.com/reel/{video_id}" if video_id else None),
+               "source": source, "confirmed_at": now(), "run": os.environ.get("GITHUB_RUN_ID", "local")}
+    if item["status"] == "rendered":
+        transition(queue, queue_id, "verification_pending")
+    if status == "published":
+        transition(queue, queue_id, "published", receipt)
+    else:
+        transition(queue, queue_id, "failed")
+        item["recovery_reason"] = f"{source} reported a publishing failure."
+    write_json(QUEUE_FILE, queue)
+    write_json(rp, receipt)
+    if push:
+        commit_and_push([QUEUE_FILE, rp], f"Facebook ({source}) {queue_id}: {status}")
+    print(f"{queue_id}: {status} (video {video_id or '-'})")
     return item["status"]
 
 
@@ -226,6 +270,11 @@ def main(argv=None):
         return 0
     if cmd == "recover":
         recover(argv[1], push="--local" not in argv)
+        return 0
+    if cmd == "confirm":   # confirm <queue_id> <published|failed> [video_id] [url]
+        args = [a for a in argv[1:] if a != "--local"]
+        confirm_external(args[0], args[1], args[2] if len(args) > 2 else "", args[3] if len(args) > 3 else "",
+                         push="--local" not in argv)
         return 0
     print(__doc__)
     return 1
