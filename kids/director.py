@@ -3,7 +3,7 @@
     python -m kids.director KID004            # writes storyboards/KID004.json if valid
     python -m kids.director next              # first pending item without a storyboard
 
-Env: GEMINI_API_KEY (Google AI Studio key), optional GEMINI_MODEL (default gemini-2.5-flash).
+Env: GEMINI_API_KEY (Google AI Studio key), optional GEMINI_MODEL (default gemini-3.5-flash-lite).
 The model only fills catalog components; the validator decides. Invalid output is sent back with the
 validator errors for up to two corrections. If the model says the topic needs illustrations the engine
 does not have, the result is {"unsupported": "..."} and no storyboard is written.
@@ -25,6 +25,16 @@ from .validate import validate_storyboard
 
 PROMPT_FILE = ROOT / "prompts" / "gemini_director_prompt.txt"
 API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
+
+
+class GeminiUnavailable(RuntimeError):
+    """Service / configuration problem (bad key, retired model, quota). The topic itself is fine,
+    so the run must stop and leave the queue untouched instead of skipping topics."""
+
+
+class StoryboardRejected(RuntimeError):
+    """Gemini answered, but the storyboard still fails validation after corrections."""
 ART_FOR_PROMPT = sorted(k for k in PROCEDURAL if not k.startswith("bg_"))
 
 
@@ -66,15 +76,21 @@ def gemini(prompt: str, key: str, model: str) -> str:
                 data = json.load(r)
             return data["candidates"][0]["content"]["parts"][0]["text"]
         except HTTPError as e:
-            msg = e.read().decode("utf-8", "replace")[:300]
+            msg = e.read().decode("utf-8", "replace")[:400]
             if e.code in (429, 500, 503) and attempt < 3:
                 print(f"Gemini HTTP {e.code}, retrying: {msg}")
                 time.sleep(15 * (attempt + 1))
                 continue
-            raise RuntimeError(f"Gemini HTTP {e.code}: {msg}") from None
+            raise GeminiUnavailable(f"Gemini HTTP {e.code} (model {model}): {msg}") from None
         except (KeyError, IndexError):
-            raise RuntimeError(f"Unexpected Gemini response: {str(data)[:300]}") from None
-    raise RuntimeError("Gemini unavailable")
+            # e.g. answer blocked by safety filters: treat as a bad answer for this topic
+            raise StoryboardRejected(f"Unexpected Gemini response: {str(data)[:300]}") from None
+        except OSError as e:
+            if attempt < 3:
+                time.sleep(15 * (attempt + 1))
+                continue
+            raise GeminiUnavailable(f"Gemini network error: {e}") from None
+    raise GeminiUnavailable("Gemini unavailable after retries")
 
 
 def parse_json(text: str) -> dict:
@@ -106,7 +122,7 @@ def direct(item: dict, key: str, model: str, attempts: int = 3) -> dict:
         print("Validation errors:\n  " + "\n  ".join(last_errors[:15]))
         prompt = (base + "\n\nYOUR PREVIOUS ANSWER WAS REJECTED BY THE VALIDATOR. Fix every error and "
                   "return the complete corrected JSON only.\nERRORS:\n- " + "\n- ".join(last_errors[:25]))
-    raise RuntimeError("Storyboard still invalid after corrections:\n" + "\n".join(last_errors[:25]))
+    raise StoryboardRejected("Storyboard still invalid after corrections:\n" + "\n".join(last_errors[:25]))
 
 
 def _skip(qid: str, reason: str, push: bool):
@@ -131,7 +147,7 @@ def plan(max_topics: int = 5, push: bool = True) -> str | None:
     """Find the next pending topic that can be produced and make sure it has a valid storyboard.
     Returns the storyboard path (relative to the repo) or None."""
     key = os.environ.get("GEMINI_API_KEY")
-    model = os.environ.get("GEMINI_MODEL") or "gemini-2.5-flash"
+    model = os.environ.get("GEMINI_MODEL") or DEFAULT_MODEL
     from .queue import commit_and_push
     for _ in range(max_topics):
         item = next_item()
@@ -151,7 +167,10 @@ def plan(max_topics: int = 5, push: bool = True) -> str | None:
             raise SystemExit("GEMINI_API_KEY is not set (needed to write storyboards for new topics).")
         try:
             out = direct(item, key, model)
-        except RuntimeError as e:
+        except GeminiUnavailable as e:
+            # configuration/service problem: stop, do NOT mark topics failed
+            raise SystemExit(f"Gemini is not usable, stopping without touching the queue.\n{e}")
+        except StoryboardRejected as e:
             _skip(qid, f"director failed: {e}", push)
             continue
         if "unsupported" in out:
@@ -187,7 +206,7 @@ def main(argv=None):
         print(f"STORYBOARD={path or ''}")
         return 0
     key = os.environ.get("GEMINI_API_KEY")
-    model = os.environ.get("GEMINI_MODEL") or "gemini-2.5-flash"
+    model = os.environ.get("GEMINI_MODEL") or DEFAULT_MODEL
     item = next_item() if a[0] == "next" else next((i for i in load_json(QUEUE_FILE)["queue"] if i["id"] == a[0]), None)
     if not item:
         print("No pending topic.")

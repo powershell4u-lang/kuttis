@@ -32,7 +32,7 @@ No GitHub token is needed in Make. If Make does not answer within 180 s, the top
 | Gemini API key (free tier) | aistudio.google.com → Get API key | GitHub secret `GEMINI_API_KEY` |
 | Publishing switch | — | GitHub variable `KIDS_PUBLISH_ENABLED` = `true` |
 | Daily schedule switch | — | GitHub variable `KIDS_DAILY_ENABLED` = `true` (leave unset to run only by hand) |
-| Optional model choice | — | GitHub variable `GEMINI_MODEL` (default `gemini-2.5-flash`) |
+| Optional model choice | — | GitHub variable `GEMINI_MODEL` (default `gemini-3.5-flash-lite`) |
 
 ## Make modules 4 and the error route (Webhook response)
 

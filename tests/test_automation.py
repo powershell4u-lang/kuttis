@@ -60,6 +60,18 @@ def test_plan_skips_topics_without_illustrations(local_queue, monkeypatch):
     assert path and path.endswith(f"{nxt['id']}.json")
 
 
+def test_gemini_outage_stops_without_skipping(local_queue, monkeypatch):
+    qfile, _ = local_queue
+
+    def down(prompt, key, model):
+        raise d.GeminiUnavailable("Gemini HTTP 404 (model x): retired")
+    monkeypatch.setattr(d, "gemini", down)
+    with pytest.raises(SystemExit, match="not usable"):
+        d.plan(push=False)
+    statuses = {i["id"]: i["status"] for i in load_json(qfile)["queue"]}
+    assert statuses["KID004"] == "pending" and statuses["KID005"] == "pending"
+
+
 def test_director_sends_errors_back(local_queue, monkeypatch):
     qfile, _ = local_queue
     item = [i for i in load_json(qfile)["queue"] if i["id"] == "KID005"][0]
