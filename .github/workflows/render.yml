@@ -1,0 +1,185 @@
+name: Kids - Generate Video
+# Triggered by Make.com (workflow_dispatch / repository_dispatch) after it commits a storyboard,
+# or manually. One job does: reserve queue -> validate -> assets -> narration -> render -> merge
+# -> verify -> artifact -> (optional) publish -> queue update; recovery on failure.
+on:
+  workflow_dispatch:
+    inputs:
+      storyboard:
+        description: "Path to storyboard JSON, e.g. storyboards/KID004.json"
+        required: true
+      publish:
+        description: "Publish to Facebook (also requires repo variable KIDS_PUBLISH_ENABLED=true)"
+        type: boolean
+        default: false
+      use_queue:
+        description: "Reserve/update the publishing queue (false = preview render only)"
+        type: boolean
+        default: true
+  repository_dispatch:
+    types: [kids-render]
+
+concurrency:
+  group: kids-render
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUNBUFFERED: "1"
+  PYTHONIOENCODING: "utf-8"
+  STORYBOARD: ${{ inputs.storyboard || github.event.client_payload.storyboard }}
+  USE_QUEUE: ${{ github.event_name == 'repository_dispatch' && 'true' || inputs.use_queue }}
+  WANT_PUBLISH: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.publish == true || inputs.publish }}
+
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve queue id
+        id: meta
+        run: |
+          test -f "$STORYBOARD" || { echo "Storyboard not found: $STORYBOARD"; exit 1; }
+          QID=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1],encoding='utf-8'))['queue_id'])" "$STORYBOARD")
+          echo "queue_id=$QID" >> "$GITHUB_OUTPUT"
+          echo "### $QID" >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "Magix Kids Automation"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      # Validation first: it needs only the standard library + numpy/pillow-free modules.
+      - uses: actions/setup-python@v5
+        id: python
+        with:
+          python-version: "3.11"
+
+      # ---------------- APT packages (cached as .deb archive) ----------------
+      - name: Restore apt cache
+        uses: actions/cache@v4
+        with:
+          path: ~/apt-cache
+          key: kids-apt-ubuntu2404-v1
+      - name: Install system packages
+        run: |
+          mkdir -p ~/apt-cache
+          PKGS="ffmpeg libcairo2-dev libpango1.0-dev pkg-config libsndfile1"
+          MISSING=$(for p in $PKGS; do dpkg-query -W -f='${Status}' $p 2>/dev/null | grep -q "install ok installed" || echo $p; done)
+          if [ -n "$MISSING" ]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends -o Dir::Cache::archives="$HOME/apt-cache" $MISSING
+            sudo chown -R "$USER" ~/apt-cache
+          fi
+
+      # ---------------- Python venv cache (same technique as magix-video-engine) ----------------
+      - name: Restore Python environment
+        id: venv
+        uses: actions/cache@v4
+        with:
+          path: .venv
+          key: kids-venv-ubuntu2404-${{ runner.arch }}-${{ steps.python.outputs.python-version }}-${{ hashFiles('requirements.txt') }}-v1
+      - name: Install Python dependencies
+        if: steps.venv.outputs.cache-hit != 'true'
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install -r requirements.txt
+      - name: Activate venv
+        run: echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+
+      # ---------------- Asset + TTS caches (no model downloads needed: Edge TTS is remote) ----------------
+      - name: Restore illustration and narration cache
+        uses: actions/cache@v4
+        with:
+          path: assets/cache
+          key: kids-assets-${{ hashFiles('kids/art.py') }}-${{ github.run_id }}
+          restore-keys: |
+            kids-assets-${{ hashFiles('kids/art.py') }}-
+
+      - name: Validate storyboard
+        run: python -m kids.pipeline validate "$STORYBOARD" $([ "$USE_QUEUE" = "true" ] || echo --no-queue)
+
+      - name: Reserve queue entry (pending -> processing)
+        if: env.USE_QUEUE == 'true'
+        run: |
+          git fetch origin main && git checkout -B work origin/main
+          python -m kids.queue set "${{ steps.meta.outputs.queue_id }}" processing
+          python - <<'PY'
+          from kids.queue import commit_and_push, QUEUE_FILE
+          commit_and_push([QUEUE_FILE], "Reserve ${{ steps.meta.outputs.queue_id }} for rendering")
+          PY
+
+      - name: Generate illustrations
+        run: python -m kids.pipeline assets "$STORYBOARD"
+
+      - name: Generate Malayalam narration
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          KIDS_TTS_PROVIDER: ${{ vars.KIDS_TTS_PROVIDER }}
+        run: python -m kids.pipeline narrate "$STORYBOARD"
+
+      - name: Render animation (Manim)
+        run: |
+          START=$(date +%s)
+          python -m kids.pipeline render "$STORYBOARD"
+          echo "- Render: $(( $(date +%s) - START ))s" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Merge audio and video (FFmpeg) and verify
+        run: |
+          python -m kids.pipeline merge "$STORYBOARD"
+          python -m kids.pipeline verify "$STORYBOARD"
+          python -m kids.pipeline frames "$STORYBOARD"
+
+      - name: Upload video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kids-${{ steps.meta.outputs.queue_id }}
+          path: |
+            build/${{ steps.meta.outputs.queue_id }}/final.mp4
+            build/${{ steps.meta.outputs.queue_id }}/report.json
+            build/${{ steps.meta.outputs.queue_id }}/timeline.json
+            build/${{ steps.meta.outputs.queue_id }}/storyboard.json
+            build/${{ steps.meta.outputs.queue_id }}/contact_sheet.png
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Mark rendered
+        if: env.USE_QUEUE == 'true'
+        run: |
+          git fetch origin main && git checkout -B work origin/main
+          python -m kids.queue set "${{ steps.meta.outputs.queue_id }}" rendered
+          python - <<'PY'
+          from kids.queue import commit_and_push, QUEUE_FILE
+          commit_and_push([QUEUE_FILE], "Rendered ${{ steps.meta.outputs.queue_id }}")
+          PY
+
+      # ---------------- Optional publishing: off unless both switches are on ----------------
+      - name: Publish Facebook Reel
+        if: env.USE_QUEUE == 'true' && env.WANT_PUBLISH == 'true' && vars.KIDS_PUBLISH_ENABLED == 'true'
+        env:
+          KIDS_PUBLISH_ENABLED: ${{ vars.KIDS_PUBLISH_ENABLED }}
+          KIDS_FACEBOOK_PAGE_ID: ${{ secrets.KIDS_FACEBOOK_PAGE_ID }}
+          KIDS_FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.KIDS_FACEBOOK_PAGE_ACCESS_TOKEN }}
+        run: |
+          python -m kids.publish "build/${{ steps.meta.outputs.queue_id }}"
+          git fetch origin main && git checkout -B work origin/main
+          python -m kids.queue set "${{ steps.meta.outputs.queue_id }}" published
+          python - <<'PY'
+          from kids.queue import commit_and_push, QUEUE_FILE
+          commit_and_push([QUEUE_FILE], "Published ${{ steps.meta.outputs.queue_id }}")
+          PY
+
+      - name: Publishing skipped
+        if: env.WANT_PUBLISH != 'true' || vars.KIDS_PUBLISH_ENABLED != 'true'
+        run: echo "- Facebook publishing skipped (disabled by default). Video is in the artifact." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Recover queue after failure
+        if: failure() && env.USE_QUEUE == 'true'
+        run: python -m kids.queue recover "${{ steps.meta.outputs.queue_id }}"

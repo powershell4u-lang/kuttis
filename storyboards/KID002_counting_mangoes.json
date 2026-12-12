@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID002",
+  "category": "numbers_counting",
+  "template": "counting_lesson",
+  "episode": 1,
+  "topic": "അഞ്ച് മാമ്പഴങ്ങൾ എണ്ണാം",
+  "title": "അഞ്ച് മാമ്പഴങ്ങൾ എണ്ണാം",
+  "learning_objective": "Count from one to five using five mangoes and recognise the number 5.",
+  "speed": 0.9,
+  "characters": [
+    {"id": "mango", "name": "മാമ്പഴം", "description": "Golden-yellow mango with a green leaf and soft red blush", "asset": "mango"}
+  ],
+  "assets": [
+    {"id": "mango", "kind": "object", "prompt": "single cute golden mango with a green leaf, soft red blush, storybook illustration, pastel, white background, no text", "procedural": "mango"}
+  ],
+  "scenes": [
+    {"id": "hook", "type": "kids_hook", "title": "അഞ്ച് മാമ്പഴങ്ങൾ", "subtitle": "എണ്ണാം", "hero": "mango",
+     "narration": "കുഞ്ഞുങ്ങളേ, നമുക്ക് മാമ്പഴങ്ങൾ എണ്ണിനോക്കാം!"},
+    {"id": "intro", "type": "object_reveal", "asset": "mango", "label": "മാമ്പഴം",
+     "narration": "ഇത് എന്താണെന്ന് അറിയാമോ? മധുരമുള്ള മാമ്പഴം!"},
+    {"id": "count1", "type": "object_counting", "asset": "mango", "count": 5,
+     "sync": ["ഒന്ന്", "രണ്ട്", "മൂന്ന്", "നാല്", "അഞ്ച്"],
+     "narration": "നമുക്ക് എണ്ണാം. ഒന്ന്, രണ്ട്, മൂന്ന്, നാല്, അഞ്ച്."},
+    {"id": "count2", "type": "object_counting", "asset": "mango", "count": 5,
+     "sync": ["ഒന്ന്", "രണ്ട്", "മൂന്ന്", "നാല്", "അഞ്ച്"],
+     "narration": "ഇനി നിങ്ങളും കൂടെ പറയൂ. ഒന്ന്, രണ്ട്, മൂന്ന്, നാല്, അഞ്ച്!"},
+    {"id": "total", "type": "number_reveal", "number": 5, "word": "അഞ്ച്", "asset": "mango",
+     "narration": "ആകെ അഞ്ച് മാമ്പഴങ്ങൾ!"},
+    {"id": "cheer", "type": "celebration", "text": "കൊള്ളാം!",
+     "narration": "കൊള്ളാം! നിങ്ങൾ എല്ലാവരും മിടുക്കരാണ്!"},
+    {"id": "outro", "type": "kids_outro",
+     "narration": "ഇനിയും എണ്ണാൻ പഠിക്കാൻ, കുഞ്ഞുങ്ങൾക്കായി പേജ് ഫോളോ ചെയ്യൂ."}
+  ],
+  "facebook": {
+    "caption": "അഞ്ച് മാമ്പഴങ്ങൾ എണ്ണാം 🥭 ഒന്ന്, രണ്ട്, മൂന്ന്, നാല്, അഞ്ച്! കുട്ടികളോടൊപ്പം ഉറക്കെ എണ്ണി നോക്കൂ.",
+    "hashtags": ["#കുഞ്ഞുങ്ങൾക്കായി", "#മലയാളം", "#എണ്ണാം", "#MalayalamForKids", "#കുട്ടികൾക്കായി"]
+  }
+}

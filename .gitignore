@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+media/
+_scratch/
+assets/cache/
+facebook_publish_result.json
+*.tmp

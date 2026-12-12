@@ -1,0 +1,156 @@
+"""Unit tests that run without Manim, network or Facebook."""
+import copy
+import json
+from pathlib import Path
+
+import pytest
+
+from kids import queue as q
+from kids.config import ROOT, load_json
+from kids.narration import resolve_beats
+from kids.validate import validate_storyboard
+
+BOARDS = sorted((ROOT / "storyboards").glob("*.json"))
+
+
+@pytest.mark.parametrize("path", BOARDS, ids=[p.stem for p in BOARDS])
+def test_sample_storyboards_valid(path):
+    rep = validate_storyboard(load_json(path))
+    assert rep.errors == []
+
+
+def board():
+    return load_json(ROOT / "storyboards" / "KID003_moral_hare_tortoise.json")
+
+
+def errors_for(mutator):
+    sb = board()
+    mutator(sb)
+    return validate_storyboard(sb).errors
+
+
+def test_rejects_unknown_component():
+    assert any("unsupported type" in e for e in errors_for(lambda sb: sb["scenes"][1].update(type="python_code")))
+
+
+def test_rejects_undeclared_asset():
+    assert any("unknown asset" in e for e in errors_for(lambda sb: sb["scenes"][1].update(asset="lion")))
+
+
+def test_rejects_offstage_character():
+    def m(sb):
+        sb["scenes"][0]["characters"] = ["tortoise"]
+        sb["scenes"][0]["positions"] = ["center"]
+    assert any("not on stage" in e for e in errors_for(m))
+
+
+def test_rejects_undeclared_variant():
+    # rabbit declares sleepy and sad only; 'surprised' must be rejected before rendering
+    assert any("must declare variant" in e for e in errors_for(lambda sb: sb["scenes"][5].update(emotion="surprised")))
+
+
+def test_rejects_long_screen_text():
+    assert any("exceeds on-screen limit" in e for e in errors_for(lambda sb: sb["scenes"][1].update(text="അ" * 60)))
+
+
+def test_rejects_wrong_sequence():
+    def m(sb):
+        sb["scenes"] = [s for s in sb["scenes"] if s["type"] != "moral_message"]
+    assert any("sequence" in e for e in errors_for(m))
+
+
+def test_rejects_unsafe_word():
+    assert any("blocked" in e for e in errors_for(lambda sb: sb["scenes"][1].update(narration="ഒരു പ്രേതം വന്നു")))
+
+
+def test_rejects_queue_mismatch():
+    assert any("differs from queue" in e for e in errors_for(lambda sb: sb.update(topic="മറ്റൊരു കഥ")))
+
+
+def test_counting_sync_length():
+    sb = load_json(ROOT / "storyboards" / "KID002_counting_mangoes.json")
+    sb["scenes"][2]["sync"] = sb["scenes"][2]["sync"][:3]
+    assert any("sync must list exactly" in e for e in validate_storyboard(sb).errors)
+
+
+def test_beats_match_spoken_words():
+    words = [{"text": t, "start": i * 0.5, "end": i * 0.5 + 0.4}
+             for i, t in enumerate(["നമുക്ക്", "എണ്ണാം.", "ഒന്ന്,", "രണ്ട്,", "മൂന്ന്"])]
+    assert resolve_beats({"sync": ["ഒന്ന്", "രണ്ട്", "മൂന്ന്"]}, words, 0, 3) == [1.0, 1.5, 2.0]
+
+
+def test_beats_fallback_even_spacing():
+    beats = resolve_beats({"sync": ["a", "b"]}, [], 1.0, 3.0)
+    assert beats == [1.0, 2.0]
+
+
+# ---- queue -------------------------------------------------------------
+def qdata():
+    return copy.deepcopy(load_json(ROOT / "publishing_queue.json"))
+
+
+def test_queue_has_100_unique_topics_all_categories():
+    data = qdata()
+    assert len(data["queue"]) == 100
+    assert q.check_integrity(data) == []
+    cats = {i["category"] for i in data["queue"]}
+    assert len(cats) == 13
+
+
+def test_lifecycle_and_invalid_transitions(tmp_path, monkeypatch):
+    monkeypatch.setattr(q, "RECEIPT_DIR", tmp_path)
+    data = qdata()
+    qid = data["queue"][5]["id"]
+    for i in data["queue"]:
+        i["status"] = "pending"
+    assert q.transition(data, qid, "processing")
+    with pytest.raises(RuntimeError):
+        q.transition(data, qid, "published", None)        # cannot skip rendered
+    assert q.transition(data, qid, "rendered")
+    with pytest.raises(RuntimeError):
+        q.transition(data, qid, "published", {"queue_id": qid, "status": "processing", "video_id": "1"})
+    assert q.transition(data, qid, "published", {"queue_id": qid, "status": "published", "video_id": "123"})
+    with pytest.raises(RuntimeError):
+        q.transition(data, qid, "pending")                # published is terminal
+    assert data["queue"][5]["facebook_video_id"] == "123"
+    assert [h["to"] for h in data["queue"][5]["history"]] == ["processing", "rendered", "published"]
+
+
+def test_retry_blocked_when_receipt_exists(tmp_path, monkeypatch):
+    monkeypatch.setattr(q, "RECEIPT_DIR", tmp_path)
+    data = qdata()
+    item = data["queue"][0]
+    item["status"] = "failed"
+    (tmp_path / f"{item['id']}.json").write_text(json.dumps({"queue_id": item["id"], "status": "uploaded"}))
+    with pytest.raises(RuntimeError, match="receipt"):
+        q.transition(data, item["id"], "pending")
+
+
+def test_duplicate_topic_blocked(tmp_path, monkeypatch):
+    monkeypatch.setattr(q, "RECEIPT_DIR", tmp_path)
+    data = qdata()
+    a, b = data["queue"][0], data["queue"][1]
+    b["dedupe_key"] = a["dedupe_key"]
+    a["status"] = "published"
+    a["facebook_video_id"] = "x"
+    b["status"] = "pending"
+    with pytest.raises(RuntimeError, match="duplicates"):
+        q.transition(data, b["id"], "processing")
+
+
+def test_recover_local_marks_failed(tmp_path, monkeypatch):
+    monkeypatch.setattr(q, "RECEIPT_DIR", tmp_path)
+    qfile = tmp_path / "queue.json"
+    data = qdata()
+    data["queue"][0].update(status="processing", github_run_id="local")
+    qfile.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(q, "QUEUE_FILE", qfile)
+    monkeypatch.setattr(q, "load_queue", lambda path=qfile: load_json(qfile))
+    monkeypatch.setattr(q, "ROOT", tmp_path)
+    assert q.recover(data["queue"][0]["id"], push=False) == "failed"
+
+
+def test_publish_disabled_by_default():
+    cfg = load_json(ROOT / "config" / "kids_config.json")
+    assert cfg["facebook"]["enabled"] is False
+    assert "KIDS_" in cfg["facebook"]["token_secret"]

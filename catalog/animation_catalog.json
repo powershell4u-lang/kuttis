@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0",
+  "engine": "Magix Kids 1.0",
+  "common_required_fields": ["id", "type", "narration"],
+  "common_optional_fields": {
+    "pause_after": "float:0-3",
+    "sync": {"list": "str", "min": 1, "max": 12}
+  },
+  "field_types": {
+    "text:N": "Non-empty on-screen text, at most N characters (Malayalam or English).",
+    "int:a-b": "Integer in range.",
+    "enum:x|y": "One of the listed values.",
+    "asset": "Id of an asset declared in storyboard.assets (use 'id:variant' for a variant).",
+    "background": "One of: meadow, forest, pastel.",
+    "color": "#RRGGBB hex colour."
+  },
+  "stage_positions": ["left", "center", "right"],
+  "components": {
+    "kids_hook": {
+      "group": "branding",
+      "description": "Opening: bouncing title card with a cheerful hero and floating stars.",
+      "required": {"title": "text:28"},
+      "optional": {"subtitle": "text:40", "hero": "asset"}
+    },
+    "kids_outro": {
+      "group": "branding",
+      "description": "Closing: page name badge and a follow invitation.",
+      "required": {},
+      "optional": {"message": "text:40"}
+    },
+    "story_intro": {
+      "group": "storytelling",
+      "description": "Story title over an establishing background; characters peek in.",
+      "required": {"title": "text:28", "background": "background", "characters": {"list": "asset", "min": 1, "max": 3}},
+      "optional": {"positions": {"list": "enum:start|left|center|middle|right|finish", "min": 1, "max": 3}, "props": {"list": {"object": {"asset": "asset", "x": "float:-4-4", "scale": "float:0.2-3"}}, "min": 0, "max": 3}}
+    },
+    "story_scene": {
+      "group": "storytelling",
+      "description": "Characters on a background with slow parallax and camera push.",
+      "required": {"characters": {"list": "asset", "min": 1, "max": 3}},
+      "optional": {"positions": {"list": "enum:start|left|center|middle|right|finish", "min": 1, "max": 3}, "caption": "text:40", "camera": "enum:push|pan|none", "background": "background"}
+    },
+    "character_enter": {
+      "group": "storytelling",
+      "description": "A character bounces into the stage.",
+      "required": {"asset": "asset", "position": "enum:start|left|center|middle|right|finish"},
+      "optional": {"from": "enum:left|right|top", "scale": "float:0.3-2"}
+    },
+    "character_move": {
+      "group": "storytelling",
+      "description": "Moves a character already on stage.",
+      "required": {"asset": "asset", "to": "enum:start|left|center|middle|right|finish"},
+      "optional": {"style": "enum:hop|run|slow_walk|slide"}
+    },
+    "character_dialogue": {
+      "group": "storytelling",
+      "description": "Speech bubble beside a character on stage.",
+      "required": {"asset": "asset", "text": "text:36"},
+      "optional": {}
+    },
+    "environment_transition": {
+      "group": "storytelling",
+      "description": "Changes the background; props may be added.",
+      "required": {"background": "background"},
+      "optional": {"style": "enum:slide|fade", "props": {"list": {"object": {"asset": "asset", "x": "float:-4-4", "scale": "float:0.2-3"}}, "min": 0, "max": 3}}
+    },
+    "emotion_reveal": {
+      "group": "storytelling",
+      "description": "A character on stage changes expression with emotion effects.",
+      "required": {"asset": "asset", "emotion": "enum:happy|sleepy|sad|surprised"},
+      "optional": {}
+    },
+    "moral_message": {
+      "group": "storytelling",
+      "description": "Lesson card with a star badge and sparkles.",
+      "required": {"text": "text:70"},
+      "optional": {"asset": "asset"}
+    },
+    "letter_reveal": {
+      "group": "learning",
+      "description": "Large letter card traced in, with an illustration.",
+      "required": {"letter": "text:3", "asset": "asset"},
+      "optional": {"color": "color"}
+    },
+    "word_reveal": {
+      "group": "learning",
+      "description": "Word appears with its first letter highlighted, plus illustration.",
+      "required": {"word": "text:20"},
+      "optional": {"asset": "asset", "highlight": "text:3"}
+    },
+    "object_reveal": {
+      "group": "learning",
+      "description": "Illustration pops in with a label.",
+      "required": {"asset": "asset"},
+      "optional": {"label": "text:24"}
+    },
+    "object_counting": {
+      "group": "learning",
+      "description": "Objects appear one by one with a numeral badge, on each spoken number (use sync).",
+      "required": {"asset": "asset", "count": "int:1-10"},
+      "optional": {"labels": {"list": "text:6", "min": 1, "max": 10}}
+    },
+    "number_reveal": {
+      "group": "learning",
+      "description": "Big numeral with its word.",
+      "required": {"number": "int:0-20", "word": "text:16"},
+      "optional": {"asset": "asset"}
+    },
+    "color_reveal": {
+      "group": "learning",
+      "description": "Colour splash with its name.",
+      "required": {"color": "color", "name": "text:16"},
+      "optional": {"asset": "asset"}
+    },
+    "shape_reveal": {
+      "group": "learning",
+      "description": "Shape draws itself and gets its name.",
+      "required": {"shape": "enum:circle|square|triangle|star|heart|rectangle", "name": "text:16"},
+      "optional": {"color": "color"}
+    },
+    "matching_objects": {
+      "group": "learning",
+      "description": "Lines connect matching pairs.",
+      "required": {"pairs": {"list": {"object": {"left": "asset", "right": "asset"}}, "min": 2, "max": 3}},
+      "optional": {}
+    },
+    "object_comparison": {
+      "group": "learning",
+      "description": "Two objects side by side; one grows.",
+      "required": {"left": "asset", "right": "asset", "left_label": "text:16", "right_label": "text:16"},
+      "optional": {"bigger": "enum:left|right"}
+    },
+    "guess_object": {
+      "group": "interactive",
+      "description": "Mystery silhouette with a question mark and a clue.",
+      "required": {"clue": "text:40", "asset": "asset"},
+      "optional": {}
+    },
+    "multiple_choice": {
+      "group": "interactive",
+      "description": "Question with two or three option cards.",
+      "required": {"question": "text:40", "options": {"list": {"object": {"text": "text:16", "asset": "asset?"}}, "min": 2, "max": 3}},
+      "optional": {}
+    },
+    "countdown": {
+      "group": "interactive",
+      "description": "Animated countdown numerals.",
+      "required": {"from": "int:2-5"},
+      "optional": {}
+    },
+    "answer_reveal": {
+      "group": "interactive",
+      "description": "Reveals the answer illustration with its name.",
+      "required": {"asset": "asset", "text": "text:20"},
+      "optional": {}
+    },
+    "celebration": {
+      "group": "interactive",
+      "description": "Confetti, stars and a cheering badge.",
+      "required": {},
+      "optional": {"text": "text:28"}
+    }
+  }
+}

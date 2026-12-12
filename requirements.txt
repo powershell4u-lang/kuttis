@@ -1,0 +1,9 @@
+manim==0.19.0
+# Manim 0.19 ImageMobject rendering breaks on Pillow >= 12 ("Invalid mode for data type")
+pillow>=10,<12
+numpy<2.3
+soundfile>=0.12
+edge-tts>=7.0
+requests>=2.31
+fonttools>=4.50
+pytest>=8

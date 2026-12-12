@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0",
+  "engine": "Magix Kids 1.0",
+  "defaults": {
+    "target_duration_seconds": 40,
+    "min_duration_seconds": 20,
+    "max_duration_seconds": 65,
+    "voice": "ml-IN-SobhanaNeural",
+    "speed": 0.92
+  },
+  "global_rules": [
+    "Write narration in warm, simple Malayalam for children aged 3 to 8.",
+    "Always begin with kids_hook or story_intro and finish with kids_outro.",
+    "Teach exactly one learning objective per video.",
+    "Keep on-screen text minimal; never repeat the whole narration on screen.",
+    "Every scene needs a unique id and a narration string.",
+    "Never include frightening, violent or unsafe content, or copyrighted characters.",
+    "Do not include fixed durations; narration audio determines timing.",
+    "Use only components from the animation catalog.",
+    "Facebook hashtags must be an array of strings."
+  ],
+  "templates": {
+    "moral_story": {
+      "name": "Short Moral Story",
+      "categories": ["malayalam_story", "moral_story"],
+      "min_scenes": 7,
+      "max_scenes": 12,
+      "target_narration_words": 75,
+      "visual_rules": ["Use a consistent character asset in every scene.", "Use character_move or story_scene camera in most scenes."],
+      "sequence": [
+        {"role": "opening", "allowed_types": ["story_intro", "kids_hook"], "required": true, "max_repeats": 1},
+        {"role": "story", "allowed_types": ["story_scene", "character_enter", "character_dialogue", "character_move", "environment_transition", "emotion_reveal"], "required": true, "max_repeats": 9},
+        {"role": "moral", "allowed_types": ["moral_message"], "required": true, "max_repeats": 1},
+        {"role": "closing", "allowed_types": ["kids_outro"], "required": true, "max_repeats": 1}
+      ]
+    },
+    "malayalam_alphabet": {
+      "name": "Malayalam Alphabet Lesson",
+      "categories": ["malayalam_alphabet"],
+      "min_scenes": 5,
+      "max_scenes": 8,
+      "target_narration_words": 45,
+      "visual_rules": ["Show one letter and one familiar word starting with it.", "Letters are traced in large on a rounded card."],
+      "sequence": [
+        {"role": "opening", "allowed_types": ["kids_hook"], "required": true, "max_repeats": 1},
+        {"role": "letter", "allowed_types": ["letter_reveal"], "required": true, "max_repeats": 1},
+        {"role": "word", "allowed_types": ["word_reveal", "object_reveal"], "required": true, "max_repeats": 2},
+        {"role": "practice", "allowed_types": ["guess_object", "multiple_choice", "answer_reveal", "countdown"], "required": false, "max_repeats": 3},
+        {"role": "celebrate", "allowed_types": ["celebration"], "required": false, "max_repeats": 1},
+        {"role": "closing", "allowed_types": ["kids_outro"], "required": true, "max_repeats": 1}
+      ]
+    },
+    "english_vocabulary": {
+      "name": "English Vocabulary with Malayalam Explanation",
+      "categories": ["english_alphabet", "english_vocabulary"],
+      "min_scenes": 5,
+      "max_scenes": 9,
+      "target_narration_words": 50,
+      "visual_rules": ["Show the English word large with the Malayalam meaning spoken."],
+      "sequence": [
+        {"role": "opening", "allowed_types": ["kids_hook"], "required": true, "max_repeats": 1},
+        {"role": "teach", "allowed_types": ["letter_reveal", "word_reveal", "object_reveal", "object_comparison", "matching_objects"], "required": true, "max_repeats": 4},
+        {"role": "practice", "allowed_types": ["guess_object", "multiple_choice", "answer_reveal", "countdown"], "required": false, "max_repeats": 3},
+        {"role": "celebrate", "allowed_types": ["celebration"], "required": false, "max_repeats": 1},
+        {"role": "closing", "allowed_types": ["kids_outro"], "required": true, "max_repeats": 1}
+      ]
+    },
+    "counting_lesson": {
+      "name": "Counting Lesson",
+      "categories": ["numbers_counting"],
+      "min_scenes": 5,
+      "max_scenes": 8,
+      "target_narration_words": 40,
+      "visual_rules": ["Objects appear one at a time exactly when each number is spoken (use sync).", "Maximum 10 objects."],
+      "sequence": [
+        {"role": "opening", "allowed_types": ["kids_hook"], "required": true, "max_repeats": 1},
+        {"role": "introduce", "allowed_types": ["object_reveal"], "required": false, "max_repeats": 1},
+        {"role": "count", "allowed_types": ["object_counting"], "required": true, "max_repeats": 2},
+        {"role": "total", "allowed_types": ["number_reveal"], "required": true, "max_repeats": 1},
+        {"role": "celebrate", "allowed_types": ["celebration"], "required": true, "max_repeats": 1},
+        {"role": "closing", "allowed_types": ["kids_outro"], "required": true, "max_repeats": 1}
+      ]
+    },
+    "animal_intro": {
+      "name": "Animal or Bird Introduction",
+      "categories": ["animals_birds", "fruits_vegetables"],
+      "min_scenes": 5,
+      "max_scenes": 8,
+      "target_narration_words": 50,
+      "visual_rules": ["Name the animal, one fact, and one friendly sentence."],
+      "sequence": [
+        {"role": "opening", "allowed_types": ["kids_hook"], "required": true, "max_repeats": 1},
+        {"role": "show", "allowed_types": ["object_reveal", "character_enter", "emotion_reveal", "object_comparison"], "required": true, "max_repeats": 4},
+        {"role": "practice", "allowed_types": ["guess_object", "answer_reveal", "multiple_choice"], "required": false, "max_repeats": 2},
+        {"role": "celebrate", "allowed_types": ["celebration"], "required": false, "max_repeats": 1},
+        {"role": "closing", "allowed_types": ["kids_outro"], "required": true, "max_repeats": 1}
+      ]
+    },
+    "colors_shapes": {
+      "name": "Colors and Shapes",
+      "categories": ["colors_shapes"],
+      "min_scenes": 5,
+      "max_scenes": 9,
+      "target_narration_words": 45,
+      "visual_rules": ["One colour or shape per scene, always with a familiar object."],
+      "sequence": [
+        {"role": "opening", "allowed_types": ["kids_hook"], "required": true, "max_repeats": 1},
+        {"role": "teach", "allowed_types": ["color_reveal", "shape_reveal", "object_reveal", "matching_objects"], "required": true, "max_repeats": 5},
+        {"role": "practice", "allowed_types": ["guess_object", "multiple_choice", "answer_reveal"], "required": false, "max_repeats": 2},
+        {"role": "celebrate", "allowed_types": ["celebration"], "required": false, "max_repeats": 1},
+        {"role": "closing", "allowed_types": ["kids_outro"], "required": true, "max_repeats": 1}
+      ]
+    },
+    "guess_quiz": {
+      "name": "Guess the Answer Quiz",
+      "categories": ["quiz", "general_knowledge"],
+      "min_scenes": 5,
+      "max_scenes": 9,
+      "target_narration_words": 45,
+      "visual_rules": ["Ask, give a clue, count down, then reveal.", "Answer must be factually certain."],
+      "sequence": [
+        {"role": "opening", "allowed_types": ["kids_hook"], "required": true, "max_repeats": 1},
+        {"role": "question", "allowed_types": ["guess_object", "multiple_choice"], "required": true, "max_repeats": 2},
+        {"role": "wait", "allowed_types": ["countdown"], "required": true, "max_repeats": 1},
+        {"role": "answer", "allowed_types": ["answer_reveal"], "required": true, "max_repeats": 2},
+        {"role": "celebrate", "allowed_types": ["celebration"], "required": false, "max_repeats": 1},
+        {"role": "closing", "allowed_types": ["kids_outro"], "required": true, "max_repeats": 1}
+      ]
+    },
+    "good_habit": {
+      "name": "Good Habit Lesson",
+      "categories": ["good_habits"],
+      "min_scenes": 5,
+      "max_scenes": 9,
+      "target_narration_words": 55,
+      "visual_rules": ["Show the habit in a friendly situation and the happy result."],
+      "sequence": [
+        {"role": "opening", "allowed_types": ["kids_hook", "story_intro"], "required": true, "max_repeats": 1},
+        {"role": "habit", "allowed_types": ["story_scene", "character_enter", "character_dialogue", "emotion_reveal", "object_reveal", "environment_transition"], "required": true, "max_repeats": 6},
+        {"role": "moral", "allowed_types": ["moral_message"], "required": true, "max_repeats": 1},
+        {"role": "closing", "allowed_types": ["kids_outro"], "required": true, "max_repeats": 1}
+      ]
+    },
+    "nursery_rhyme": {
+      "name": "Nursery Rhyme (original or public domain)",
+      "categories": ["rhyme"],
+      "min_scenes": 5,
+      "max_scenes": 10,
+      "target_narration_words": 50,
+      "visual_rules": ["Each scene is one short verse line with one gentle visual.", "Only original or public-domain verses."],
+      "sequence": [
+        {"role": "opening", "allowed_types": ["kids_hook"], "required": true, "max_repeats": 1},
+        {"role": "verses", "allowed_types": ["story_scene", "object_reveal", "character_enter", "emotion_reveal", "word_reveal"], "required": true, "max_repeats": 7},
+        {"role": "celebrate", "allowed_types": ["celebration"], "required": false, "max_repeats": 1},
+        {"role": "closing", "allowed_types": ["kids_outro"], "required": true, "max_repeats": 1}
+      ]
+    }
+  }
+}

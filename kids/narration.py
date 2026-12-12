@@ -1,0 +1,130 @@
+"""Per-scene narration, exact durations and the audio-driven timeline.
+
+Outputs (in the build dir):
+  audio/scene_001.wav ...   lead-in silence + speech + pause, mono 24 kHz PCM
+  narration.wav             all scenes concatenated
+  timeline.json             per-scene start / speech_start / speech_end / end, word times, beats
+Durations are measured from the actual samples, never estimated.
+"""
+from __future__ import annotations
+
+import hashlib
+import subprocess
+import unicodedata
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+
+from .config import ROOT, load_config, write_json
+from .tts import get_provider
+
+SR = 24000
+SILENCE_THRESHOLD = 0.006   # amplitude below which edges are trimmed
+KEEP_EDGE = 0.04            # seconds of natural silence kept after trimming
+
+
+def _to_wav(src: Path, dst: Path):
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-ac", "1", "-ar", str(SR),
+                    "-sample_fmt", "s16", str(dst)], check=True)
+
+
+def _trim(x: np.ndarray):
+    """Trim silent edges. Returns (samples, seconds trimmed at the start)."""
+    idx = np.where(np.abs(x) > SILENCE_THRESHOLD)[0]
+    if idx.size == 0:
+        return x, 0.0
+    keep = int(KEEP_EDGE * SR)
+    a, b = max(0, idx[0] - keep), min(len(x), idx[-1] + keep)
+    return x[a:b], a / SR
+
+
+def _norm(s: str) -> str:
+    s = unicodedata.normalize("NFC", s)
+    return "".join(ch for ch in s if ch.isalnum() or unicodedata.category(ch).startswith("M"))
+
+
+def resolve_beats(scene: dict, words: list, speech_start: float, speech_end: float) -> list:
+    """Absolute times for scene['sync'] tokens (matched against spoken words in order).
+    Falls back to even spacing across the speech when timings are unavailable."""
+    sync = scene.get("sync") or []
+    if not sync:
+        return []
+    beats, cursor = [], 0
+    for token in sync:
+        t = _norm(token)
+        hit = None
+        for i in range(cursor, len(words)):
+            if t and t in _norm(words[i]["text"]):
+                hit = i
+                break
+        if hit is None:
+            beats = []
+            break
+        beats.append(words[hit]["start"])
+        cursor = hit + 1
+    if len(beats) == len(sync):
+        return beats
+    span = max(0.1, speech_end - speech_start)
+    return [speech_start + span * i / len(sync) for i in range(len(sync))]
+
+
+def build_narration(storyboard: dict, out_dir: Path, log=print) -> list:
+    cfg = load_config()
+    out_dir = Path(out_dir)
+    adir = out_dir / "audio"
+    adir.mkdir(parents=True, exist_ok=True)
+    cache = ROOT / "assets" / "cache" / "tts"
+    cache.mkdir(parents=True, exist_ok=True)
+
+    provider = get_provider(cfg)
+    speed = float(storyboard.get("speed") or cfg["tts"]["speed"])
+    lead = float(cfg["tts"]["lead_in_seconds"])
+    default_pause = float(cfg["tts"]["default_pause_seconds"])
+    log(f"TTS provider: {provider.name} | speed {speed}")
+
+    timeline, parts, cursor = [], [], 0.0
+    for n, scene in enumerate(storyboard["scenes"], 1):
+        text = scene["narration"].strip()
+        key = hashlib.sha256((provider.fingerprint(speed) + "|" + text).encode("utf-8")).hexdigest()[:16]
+        raw = cache / f"{key}.{provider.extension}"
+        words_file = cache / f"{key}.words.json"
+        if raw.is_file() and words_file.is_file():
+            import json
+            words = json.loads(words_file.read_text(encoding="utf-8"))
+            log(f"  scene {n:02d} {scene['id']:<18} cached")
+        else:
+            res = provider.synthesize(text, raw, speed)
+            words = res.words
+            write_json(words_file, words)
+            log(f"  scene {n:02d} {scene['id']:<18} synthesized")
+        tmp = adir / f"_{n:03d}.wav"
+        _to_wav(raw, tmp)
+        speech, trimmed = _trim(sf.read(tmp, dtype="float32")[0])
+        tmp.unlink()
+        # word times: shift by the trimmed amount, then by lead-in
+        words_abs = [{"text": w["text"], "start": cursor + lead + max(0.0, w["start"] - trimmed + KEEP_EDGE * 0),
+                      "end": cursor + lead + max(0.0, w["end"] - trimmed)} for w in words]
+        pause = float(scene.get("pause_after", default_pause))
+        audio = np.concatenate([np.zeros(int(lead * SR), np.float32), speech,
+                                np.zeros(int(pause * SR), np.float32)])
+        sf.write(adir / f"scene_{n:03d}.wav", audio, SR, subtype="PCM_16")
+        dur = len(audio) / SR
+        speech_start = cursor + lead
+        speech_end = speech_start + len(speech) / SR
+        timeline.append({
+            "id": scene["id"], "type": scene["type"], "narration": text,
+            "start": round(cursor, 4), "speech_start": round(speech_start, 4),
+            "speech_end": round(speech_end, 4), "end": round(cursor + dur, 4), "duration": round(dur, 4),
+            "words": [{"text": w["text"], "start": round(w["start"], 4), "end": round(w["end"], 4)} for w in words_abs],
+            "beats": [round(b, 4) for b in resolve_beats(scene, words_abs, speech_start, speech_end)],
+            "audio_file": f"audio/scene_{n:03d}.wav",
+        })
+        parts.append(audio)
+        cursor += dur
+        log(f"    {dur:5.2f}s total (speech {len(speech) / SR:4.2f}s)")
+    full = np.concatenate(parts)
+    sf.write(out_dir / "narration.wav", full, SR, subtype="PCM_16")
+    write_json(out_dir / "timeline.json", timeline)
+    log(f"Narration total: {len(full) / SR:.2f}s")
+    return timeline

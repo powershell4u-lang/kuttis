@@ -1,0 +1,84 @@
+{
+  "brand": {
+    "name": "Magix Kids",
+    "page_name": "കുഞ്ഞുങ്ങൾക്കായി",
+    "outro_message": "ഇഷ്ടപ്പെട്ടെങ്കിൽ ഫോളോ ചെയ്യൂ",
+    "language": "ml"
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "min_seconds": 20,
+    "target_min_seconds": 30,
+    "max_seconds": 65,
+    "safe_area": {
+      "note": "Reels UI covers ~14% top and ~20% bottom, ~12% right. Values are Manim units (frame is 9 x 16).",
+      "top_y": 5.4,
+      "bottom_y": -4.6,
+      "left_x": -3.9,
+      "right_x": 3.6
+    }
+  },
+  "palette": {
+    "ink": "#4A2F27",
+    "cream": "#FFF6E3",
+    "pink": "#FF8FB1",
+    "peach": "#FFB88C",
+    "yellow": "#FFD23F",
+    "mint": "#7BD389",
+    "sky": "#6EC6FF",
+    "lilac": "#B79CED",
+    "coral": "#FF6B6B"
+  },
+  "font": {
+    "family": "Noto Sans Malayalam KB",
+    "family_regular": "Noto Sans Malayalam KR",
+    "files": ["assets/fonts/NotoSansMalayalam-Bold.ttf", "assets/fonts/NotoSansMalayalam-Regular.ttf"]
+  },
+  "tts": {
+    "provider": "edge",
+    "speed": 0.92,
+    "lead_in_seconds": 0.35,
+    "default_pause_seconds": 0.55,
+    "providers": {
+      "edge": {
+        "voice": "ml-IN-SobhanaNeural",
+        "pitch": "+3Hz",
+        "cost": "free (unofficial Microsoft Edge read-aloud endpoint; no SLA)"
+      },
+      "elevenlabs": {
+        "model_id": "eleven_v3",
+        "api_key_env": "ELEVENLABS_API_KEY",
+        "voice_id_env": "ELEVENLABS_VOICE_ID",
+        "cost": "paid plan required for API use; Malayalam support must be verified on your account before use"
+      },
+      "google": {
+        "voice": "ml-IN-Wavenet-A",
+        "language_code": "ml-IN",
+        "api_key_env": "GOOGLE_TTS_API_KEY",
+        "cost": "free monthly quota, then per-character pricing; verify current pricing"
+      }
+    }
+  },
+  "images": {
+    "provider": "procedural",
+    "fallback": "procedural",
+    "cache_dir": "assets/cache",
+    "providers": {
+      "procedural": {"cost": "free, offline, deterministic"},
+      "pollinations": {
+        "endpoint": "https://image.pollinations.ai/prompt/{prompt}",
+        "style_suffix": "cute children's storybook illustration, soft pastel colors, rounded shapes, white background, no text, no letters",
+        "cost": "free tier, no API key; availability and licence terms must be reviewed before production use"
+      }
+    }
+  },
+  "facebook": {
+    "enabled": false,
+    "api_version": "v24.0",
+    "page_id_secret": "KIDS_FACEBOOK_PAGE_ID",
+    "token_secret": "KIDS_FACEBOOK_PAGE_ACCESS_TOKEN",
+    "note": "Publishing stays disabled until enabled here AND the repository variable KIDS_PUBLISH_ENABLED is 'true'."
+  }
+}
