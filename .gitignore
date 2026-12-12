@@ -8,3 +8,4 @@ _scratch/
 assets/cache/
 facebook_publish_result.json
 *.tmp
+_review/
