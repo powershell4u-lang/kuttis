@@ -664,11 +664,13 @@ class KidsVideo(Scene):
         self.ambient(pic, "bob", amp=0.14, freq=2.2, ph=0)
         self.P(*anims, rt=0.7)
         for i in range(6):
-            # sparkles on a ring outside the picture, never over a face
-            ang = i * math.tau / 6 + 0.3
-            r = max(pic.width, pic.height) / 2 + 0.45
+            # sparkles on the upper half of a ring around the picture: never over a face and
+            # never over the word card below it (drawn behind the card as well)
+            ang = math.radians(10 + i * 32)
+            rx = min(3.9, pic.width / 2 + 0.5)
+            ry = pic.height / 2 + 0.45
             st = self.star_vm(self.rng.uniform(0.15, 0.3), PAL["yellow"]).move_to(
-                pic.get_center() + np.array([min(3.9, r) * math.cos(ang), r * math.sin(ang), 0])).set_z_index(12)
+                pic.get_center() + np.array([rx * math.cos(ang), ry * math.sin(ang), 0])).set_z_index(9)
             self.ambient(st, "pulse", amp=0.35, freq=self.rng.uniform(3, 5), ph=i)
             self.add_content(st)
             self.add(st)

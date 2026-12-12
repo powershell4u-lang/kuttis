@@ -220,14 +220,54 @@ def apple() -> Image.Image:
     return c.result()
 
 
+def _banana_shape(cx, cy, length, width, bend_deg, rot_deg):
+    """One banana: a curved spine with a body that tapers to both ends (fatter near the stem side).
+    Returns (outline points, spine points, stem end, tip end)."""
+    R = length / math.radians(bend_deg)                  # arc radius giving the wanted length
+    a0, a1 = math.radians(90 - bend_deg / 2), math.radians(90 + bend_deg / 2)
+    rot = math.radians(rot_deg)
+    n = 60
+    top, bottom, spine = [], [], []
+    for i in range(n + 1):
+        t = i / n
+        a = a0 + (a1 - a0) * t
+        w = width * (math.sin(math.pi * t) ** 0.75) * (1.0 - 0.18 * t)   # taper, slightly thinner at tip
+        sx, sy = R * math.cos(a), -R * math.sin(a) + R
+        nx, ny = math.cos(a), -math.sin(a)                                # outward normal of the arc
+        for lst, k in ((top, -0.5), (bottom, 0.5)):
+            lst.append((sx + nx * w * k, sy + ny * w * k))
+        spine.append((sx, sy))
+
+    def place(p):
+        x, y = p
+        return (cx + x * math.cos(rot) - y * math.sin(rot), cy + x * math.sin(rot) + y * math.cos(rot))
+    outline = [place(p) for p in top + bottom[::-1]]
+    spine = [place(p) for p in spine]
+    return outline, spine, spine[0], spine[-1]
+
+
 def banana() -> Image.Image:
     c = Canvas()
-    outer = [(512 + 430 * math.cos(math.radians(a)), 330 + 430 * math.sin(math.radians(a))) for a in range(20, 161, 4)]
-    inner = [(512 + 360 * math.cos(math.radians(a)), 190 + 360 * math.sin(math.radians(a))) for a in range(160, 19, -4)]
-    pts = outer + inner
-    c.grad_poly(pts, "#FFF07A", "#FFC83D", lw=9)
-    c.ell(*outer[0], 22, 22, fill="#7A4B2A", lw=6)
-    c.ell(*outer[-1], 22, 22, fill="#7A4B2A", lw=6)
+    outline, spine, stem_end, tip_end = _banana_shape(512, 380, 780, 210, 95, -20)
+    c.grad_poly(outline, "#FFF27D", "#F7C531", lw=9)
+    # soft shading along the inner curve and a ridge line, the way a real banana looks
+    inner = outline[len(outline) // 2:]
+    c.clipped(outline, lambda s: s.poly(inner + [spine[i] for i in range(len(spine) - 1, -1, -1)],
+                                        fill=(236, 178, 40, 110), line=None, lw=0))
+    c.line(spine[6:-6], fill="#D9A21E", lw=6)
+    c.poly(outline, fill=None, lw=9)
+    # stem (green-brown) and dark tip
+    sx, sy = stem_end
+    dx, dy = spine[0][0] - spine[3][0], spine[0][1] - spine[3][1]
+    d = math.hypot(dx, dy) or 1
+    ux, uy = dx / d, dy / d
+    c.poly([(sx - uy * 22, sy + ux * 22), (sx + uy * 22, sy - ux * 22),
+            (sx + ux * 70 + uy * 16, sy + uy * 70 - ux * 16), (sx + ux * 70 - uy * 16, sy + uy * 70 + ux * 16)],
+           fill="#8C7A3A", lw=7)
+    c.ell(sx + ux * 72, sy + uy * 72, 20, 20, fill="#5E4A2A", lw=6)
+    c.ell(*tip_end, 18, 18, fill="#5E4A2A", lw=6)
+    c.overlay(lambda dr: dr.ellipse([(spine[20][0] - 70) * K, (spine[20][1] - 46) * K,
+                                     (spine[20][0] + 10) * K, (spine[20][1] - 18) * K], fill=(255, 255, 255, 130)))
     return c.result()
 
 
