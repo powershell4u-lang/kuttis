@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID008",
+  "category": "english_alphabet",
+  "template": "english_vocabulary",
+  "episode": 1,
+  "topic": "A for Apple — ആപ്പിൾ",
+  "title": "A ഫോർ ആപ്പിൾ",
+  "learning_objective": "Child learns the letter A and the word apple in English and Malayalam.",
+  "speed": 0.9,
+  "characters": [
+    {
+      "id": "amma_char",
+      "name": "അമ്മ",
+      "description": "A kind and smiling mother figure wearing a simple saree, greeting with love.",
+      "asset": "amma_asset"
+    }
+  ],
+  "assets": [
+    {
+      "id": "amma_asset",
+      "kind": "character",
+      "prompt": "Cute storybook illustration of a friendly mother smiling on a plain white background, no text",
+      "procedural": "amma"
+    },
+    {
+      "id": "apple_asset",
+      "kind": "object",
+      "prompt": "Cute red apple illustration on a plain white background, no text",
+      "procedural": "apple",
+      "variants": [
+        "happy"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "type": "kids_hook",
+      "title": "A ഫോർ ആപ്പിൾ",
+      "subtitle": "English Fun",
+      "hero": "amma_asset",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് പുതിയൊരു ഇംഗ്ലീഷ് അക്ഷരം പഠിക്കാം."
+    },
+    {
+      "id": "scene_2",
+      "type": "letter_reveal",
+      "letter": "A",
+      "asset": "apple_asset",
+      "narration": "ഇതാണ് ഇംഗ്ലീഷ് അക്ഷരമാലയിലെ ആദ്യത്തെ അക്ഷരം, എ."
+    },
+    {
+      "id": "scene_3",
+      "type": "word_reveal",
+      "word": "Apple. ആപ്പിൾ.",
+      "asset": "apple_asset",
+      "highlight": "A",
+      "narration": "Apple. ആപ്പിൾ എന്നാൽ ഒരു മധുരമുള്ള പഴം."
+    },
+    {
+      "id": "scene_4",
+      "type": "celebration",
+      "text": "മിടുക്കർ!",
+      "narration": "എത്ര നന്നായി! എല്ലാവരും കൂടെ പറഞ്ഞേ, മിടുക്കർ!"
+    },
+    {
+      "id": "scene_5",
+      "type": "kids_outro",
+      "message": "കുഞ്ഞുങ്ങൾക്കായി",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം ട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "കുട്ടികൾക്കായി A എന്ന ഇംഗ്ലീഷ് അക്ഷരവും ആപ്പിൾ എന്ന വാക്കും എളുപ്പത്തിൽ പഠിക്കാം. ഒപ്പം ഒട്ടേറെ വിശേഷങ്ങളും! 🍎✨",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#EnglishLearning",
+      "#KidsReels",
+      "#AlphabetForKids"
+    ]
+  }
+}
