@@ -1,101 +1,73 @@
-# Publishing Reels through Make.com
+# Full automation and Make.com publishing
 
-GitHub renders the video, Make.com posts it to the കുഞ്ഞുങ്ങൾക്കായി Page with its own Facebook
-connection (no Meta developer app or Page token needed), then Make reports back to GitHub.
+## The whole flow
 
 ```
-GitHub "Kids - Generate Video" (publish ticked)
-  ├─ uploads KID001.mp4 + publish.json to Release "video-KID001" (public link)
-  ├─ queue: rendered -> verification_pending   (so it is never handed over twice)
-  └─ POST to Make webhook  {queue_id, title, description, video_url, ...}
+GitHub "Kids - Daily Pipeline"   (daily 10:00 IST when KIDS_DAILY_ENABLED=true, or Run workflow)
+ 1 plan     first pending topic -> Gemini writes the storyboard -> validator checks it
+            (up to 2 corrections; topics the illustrations cannot show are skipped as failed + reason)
+ 2 produce  "Kids - Generate Video": pending -> processing -> render -> verify -> rendered
+            -> MP4 uploaded to GitHub Release video-<ID> -> verification_pending
+            -> POST to Make webhook and WAIT for Make's reply (max 180 s)
 
 Make scenario "Kids - Publish Reel"
-  1 Webhooks: Custom webhook
-  2 HTTP: Get a file                      (video_url)
-  3 Facebook Pages: Publish a Reel        (Page = കുഞ്ഞുങ്ങൾക്കായി)
-  4 HTTP: Make a request -> GitHub "Kids - Confirm Facebook Publish"  status=published
-     (error handler on 3 -> same request with status=failed)
+ 1 Webhooks: Custom webhook
+ 2 HTTP: Get a file                    (video_url)
+ 3 Facebook Pages: Publish a Reel      (Page = കുഞ്ഞുങ്ങൾക്കായി)
+ 4 Webhooks: Webhook response          {"status":"published","video_id":"<id from 3>"}
+   error route on 3 -> Webhooks: Webhook response {"status":"failed","error":"..."}
 
-GitHub "Kids - Confirm Facebook Publish"
-  └─ writes publishing_receipts/KID001.json, queue -> published / failed
+Back in GitHub (same run): receipt publishing_receipts/<ID>.json, queue -> published (or failed)
 ```
 
-## What to create
+No GitHub token is needed in Make. If Make does not answer within 180 s, the topic stays
+`verification_pending`; check the Page and run **Kids - Confirm Facebook Publish** by hand.
 
-| # | Item | Where it is created | Where it is saved |
-|---|---|---|---|
-| 1 | Facebook Pages connection | Make (log in as an admin of കുഞ്ഞുങ്ങൾക്കായി) | Make connections |
-| 2 | Custom webhook URL | Make module 1 | GitHub secret `MAKE_PUBLISH_WEBHOOK_URL` |
-| 3 | Fine-grained GitHub token | GitHub → Settings → Developer settings | Make module 4 header |
-| 4 | Publishing switch | — | GitHub variable `KIDS_PUBLISH_ENABLED` = `true` |
+## What has to exist
 
-### 3. GitHub token for Make (lets Make call the confirm workflow)
+| Item | Where | Saved as |
+|---|---|---|
+| Make webhook URL | Make module 1 | GitHub secret `MAKE_PUBLISH_WEBHOOK_URL` |
+| Facebook Pages connection | Make module 3 (log in as Page admin) | Make |
+| Gemini API key (free tier) | aistudio.google.com → Get API key | GitHub secret `GEMINI_API_KEY` |
+| Publishing switch | — | GitHub variable `KIDS_PUBLISH_ENABLED` = `true` |
+| Daily schedule switch | — | GitHub variable `KIDS_DAILY_ENABLED` = `true` (leave unset to run only by hand) |
+| Optional model choice | — | GitHub variable `GEMINI_MODEL` (default `gemini-2.5-flash`) |
 
-GitHub (account with access to the repo) → **Settings → Developer settings → Personal access tokens →
-Fine-grained tokens → Generate new token**
+## Make modules 4 and the error route (Webhook response)
 
-- Repository access: **Only select repositories → powershell4u-lang/kuttis**
-- Permissions → Repository → **Actions: Read and write** (nothing else)
-- Expiry: your choice (e.g. 1 year). Note the date and renew before it expires.
+**Module 4: Webhooks → Webhook response** (after Publish a Reel)
+- Status: `200`
+- Body:
+  ```json
+  {"status":"published","video_id":"VID"}
+  ```
+  Replace `VID` (keep the quotes) with the ID output of module 3.
+- Custom headers (Show advanced settings): `Content-Type` = `application/json`
 
-## Make scenario, module by module
+**Error route:** right-click module 3 → Add error handler → **Ignore**. Insert
+**Webhooks → Webhook response** before Ignore:
+- Status: `200`
+- Body: `{"status":"failed","error":"publish failed"}`
+- Header `Content-Type` = `application/json`
 
-### Module 1: Webhooks → Custom webhook
-- **Add** a webhook named `kids-publish`. Copy the URL and save it as the GitHub secret
-  `MAKE_PUBLISH_WEBHOOK_URL` (repo → Settings → Secrets and variables → Actions → Secrets).
-- **Advanced → Data structure → Add → Generate from sample**, paste:
+Delete the old HTTP "Make a request" modules (the GitHub token is no longer used).
+Scheduling: **Immediately as data arrives**, scenario **ON**.
 
-```json
-{"queue_id":"KID001","title":"അ — അമ്മ","description":"caption text\n\n#കുഞ്ഞുങ്ങൾക്കായി","duration_seconds":33.4,"width":1080,"height":1920,"video_url":"https://github.com/powershell4u-lang/kuttis/releases/download/video-KID001/KID001.mp4","github_run_id":"1"}
-```
+## Workflows
 
-### Module 2: HTTP → Get a file
-- URL: `{{1.video_url}}`  (public link, no authentication; GitHub redirects to the file and Make follows it)
+| Workflow | Use |
+|---|---|
+| Kids - Daily Pipeline | Everything for the next topic (scheduled or Run workflow) |
+| Kids - Generate Video | Render one storyboard (`KID002` etc.); tick publish to post as well |
+| Kids - Publish Video | Post a video that is already `rendered` (after reviewing it) |
+| Kids - Confirm Facebook Publish | Record a result by hand (published + Reel id, or failed) |
+| Kids - Test Make Webhook | Send sample data so Make learns the fields |
 
-### Module 3: Facebook Pages → Publish a Reel
-- Connection: create it here (item 1). Log in with a Facebook account that is an admin of the Page and
-  allow Make to manage the Page.
-- Page: **കുഞ്ഞുങ്ങൾക്കായി** (double-check it is not the PowerShell Academy Page).
-- Video / file: the file from module 2 (file name `{{1.queue_id}}.mp4`, data from module 2).
-- Description: `{{1.description}}`. Title (if offered): `{{1.title}}`.
-- Right-click the module → **Add error handler → Resume/Ignore route** that runs module 4b below.
+## Problems
 
-### Module 4: HTTP → Make a request (success)
-- URL: `https://api.github.com/repos/powershell4u-lang/kuttis/actions/workflows/confirm-publish.yml/dispatches`
-- Method: `POST`
-- Headers:
-  - `Authorization`: `Bearer <token from item 3>`
-  - `Accept`: `application/vnd.github+json`
-  - `X-GitHub-Api-Version`: `2022-11-28`
-- Body type: Raw, content type `JSON (application/json)`:
-
-```json
-{"ref":"main","inputs":{"queue_id":"{{1.queue_id}}","status":"published","facebook_video_id":"{{3.id}}"}}
-```
-  (`{{3.id}}` = the ID output of *Publish a Reel*; pick it from the mapping panel.)
-- GitHub answers `204 No Content` on success.
-
-### Module 4b (error route): same request with
-```json
-{"ref":"main","inputs":{"queue_id":"{{1.queue_id}}","status":"failed"}}
-```
-
-Turn the scenario **ON** (scheduling: immediately as data arrives).
-
-## First test
-
-1. GitHub repo → Settings → Secrets and variables → Actions:
-   secret `MAKE_PUBLISH_WEBHOOK_URL`, variable `KIDS_PUBLISH_ENABLED` = `true`.
-2. Actions → **Kids - Generate Video** → Run workflow: `storyboards/KID001_alphabet_amma.json`,
-   **use_queue** ticked, **publish** ticked.
-3. Watch the Make scenario history, then the **Kids - Confirm Facebook Publish** run.
-   `publishing_queue.json` should show KID001 `published` with the Facebook id, and
-   `publishing_receipts/KID001.json` should exist.
-
-## If something goes wrong
-
-- KID001 stuck in `verification_pending`: open the Page. If the Reel is there, run
-  **Kids - Confirm Facebook Publish** by hand with `published` and the video id. If not, run it with `failed`.
-- A `failed` entry with a receipt is not re-queued automatically (duplicate protection). After checking
-  the Page, delete `publishing_receipts/<id>.json` and set the entry back to `pending` in a commit.
-- Pause everything: set variable `KIDS_PUBLISH_ENABLED` to `false`, or switch the Make scenario off.
+- `verification_pending` and no result: open the Page. Reel there → Confirm workflow with `published`
+  and the id from `facebook.com/reel/<id>`. Not there → Confirm with `failed`.
+- `failed` with "needs illustrations": new artwork is required before that topic can be made. After
+  adding it, set the entry back to `pending`.
+- Pause everything: variable `KIDS_PUBLISH_ENABLED` = `false`, or switch the Make scenario off.

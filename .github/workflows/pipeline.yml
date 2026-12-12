@@ -1,0 +1,72 @@
+name: Kids - Daily Pipeline
+# Full automation, one topic per run:
+#   1. plan:    pick the first pending topic, write + validate its storyboard with Gemini
+#               (topics the illustration library cannot show are skipped with a reason)
+#   2. produce: "Kids - Generate Video" renders it, hands it to Make.com, Make posts the Reel and
+#               replies with the Reel id, and the queue becomes "published".
+# Scheduled runs only happen when repository variable KIDS_DAILY_ENABLED is 'true'.
+on:
+  schedule:
+    - cron: "30 4 * * *"      # 10:00 IST every day
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish to Facebook through Make.com"
+        type: boolean
+        default: true
+
+concurrency:
+  group: kids-pipeline
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  plan:
+    if: github.event_name == 'workflow_dispatch' || vars.KIDS_DAILY_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      storyboard: ${{ steps.plan.outputs.storyboard }}
+    env:
+      PYTHONIOENCODING: "utf-8"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - name: Install light dependencies
+        run: pip install -q -r requirements-ci.txt
+      - name: Pick topic and write storyboard
+        id: plan
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: |
+          git config user.name "Magix Kids Automation"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python -m kids.director plan
+      - name: Summary
+        run: |
+          if [ -n "${{ steps.plan.outputs.storyboard }}" ]; then
+            echo "- Next video: ${{ steps.plan.outputs.storyboard }}" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- Nothing to produce today (no pending topic that the illustrations can show)." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  produce:
+    needs: plan
+    if: needs.plan.outputs.storyboard != ''
+    uses: ./.github/workflows/render.yml
+    with:
+      storyboard: ${{ needs.plan.outputs.storyboard }}
+      use_queue: true
+      publish: ${{ github.event_name == 'schedule' || inputs.publish }}
+    secrets: inherit

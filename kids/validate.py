@@ -46,6 +46,16 @@ def _templates():
     return load_json(TEMPLATES_FILE)
 
 
+@lru_cache(maxsize=1)
+def _procedural_names() -> set:
+    """Names of the built-in illustrations (needs Pillow/numpy; skipped if unavailable)."""
+    try:
+        from .art import PROCEDURAL
+        return set(PROCEDURAL)
+    except Exception:
+        return set()
+
+
 class Report:
     def __init__(self):
         self.errors, self.warnings = [], []
@@ -243,6 +253,10 @@ def validate_storyboard(sb: dict, check_queue: bool = True, queue_file: Path = Q
         for v in a.get("variants", []):
             if v not in MOODS:
                 rep.error(f"asset '{aid}': unknown variant '{v}'")
+        known = _procedural_names()
+        if known and a.get("procedural", aid) not in known:
+            rep.error(f"asset '{aid}': no offline illustration '{a.get('procedural', aid)}' "
+                      f"(available: {', '.join(sorted(k for k in known if not k.startswith('bg_')))})")
         ctx["assets"][aid] = a
     for c in sb["characters"]:
         for f in ("id", "name", "description", "asset"):

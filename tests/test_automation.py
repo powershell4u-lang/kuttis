@@ -1,0 +1,85 @@
+"""Make.com reply handling and the AI director (Gemini is faked; no network)."""
+import json
+
+import pytest
+
+from kids import director as d
+from kids import handoff as h
+from kids import queue as q
+from kids.config import ROOT, load_json
+
+
+def test_parse_published_reply():
+    r = h.parse_reply(200, '{"status":"published","video_id":"1234567890"}')
+    assert r == {"status": "published", "video_id": "1234567890", "reel_url": ""}
+
+
+def test_parse_failed_reply():
+    assert h.parse_reply(500, '{"status":"failed","error":"permission"}')["status"] == "failed"
+
+
+@pytest.mark.parametrize("body", ["Accepted", "", '{"status":"published"}', '{"status":"published","video_id":"abc"}', "[]"])
+def test_unusable_replies_stay_unknown(body):
+    assert h.parse_reply(200, body)["status"] == "unknown"
+
+
+@pytest.fixture
+def local_queue(tmp_path, monkeypatch):
+    qfile = tmp_path / "queue.json"
+    data = load_json(ROOT / "publishing_queue.json")
+    for i in data["queue"]:
+        i["status"] = "published" if i["id"] in ("KID001", "KID002", "KID003") else "pending"
+        if i["status"] == "published":
+            i["facebook_video_id"] = "1"
+    qfile.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    sbdir = tmp_path / "storyboards"
+    sbdir.mkdir()
+    for mod in (q, d):
+        monkeypatch.setattr(mod, "QUEUE_FILE", qfile)
+    monkeypatch.setattr(q, "load_queue", lambda path=qfile: load_json(qfile))
+    monkeypatch.setattr(q, "RECEIPT_DIR", tmp_path / "receipts")
+    monkeypatch.setattr(d, "storyboard_path", lambda qid: sbdir / f"{qid}.json")
+    monkeypatch.setattr(d, "validate_storyboard", lambda sb: __import__("kids.validate", fromlist=["x"]).validate_storyboard(sb, queue_file=qfile))
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    return qfile, sbdir
+
+
+def test_plan_skips_topics_without_illustrations(local_queue, monkeypatch):
+    qfile, sbdir = local_queue
+    answers = iter([json.dumps({"unsupported": "elephant"})])
+    monkeypatch.setattr(d, "gemini", lambda prompt, key, model: next(answers))
+    # second pending topic (KID005 flowers) gets a valid storyboard adapted from the counting sample
+    sample = load_json(ROOT / "storyboards" / "KID002_counting_mangoes.json")
+    nxt = [i for i in load_json(qfile)["queue"] if i["status"] == "pending"][1]
+    sb = dict(sample, queue_id=nxt["id"], topic=nxt["topic"], category=nxt["category"], template=nxt["template"])
+    answers = iter([json.dumps({"unsupported": "elephant"}), json.dumps(sb, ensure_ascii=False)])
+    monkeypatch.setattr(d, "gemini", lambda prompt, key, model: next(answers))
+    path = d.plan(push=False)
+    first = [i for i in load_json(qfile)["queue"] if i["id"] == "KID004"][0]
+    assert first["status"] == "failed" and "needs illustrations" in first["recovery_reason"]
+    assert path and path.endswith(f"{nxt['id']}.json")
+
+
+def test_director_sends_errors_back(local_queue, monkeypatch):
+    qfile, _ = local_queue
+    item = [i for i in load_json(qfile)["queue"] if i["id"] == "KID005"][0]
+    good = dict(load_json(ROOT / "storyboards" / "KID002_counting_mangoes.json"),
+                queue_id=item["id"], topic=item["topic"], category=item["category"], template=item["template"])
+    bad = dict(good, scenes=[s for s in good["scenes"] if s["type"] != "kids_outro"])
+    prompts = []
+    answers = iter([json.dumps(bad, ensure_ascii=False), json.dumps(good, ensure_ascii=False)])
+
+    def fake(prompt, key, model):
+        prompts.append(prompt)
+        return next(answers)
+    monkeypatch.setattr(d, "gemini", fake)
+    out = d.direct(item, "k", "m")
+    assert "storyboard" in out
+    assert "REJECTED BY THE VALIDATOR" in prompts[1] and "kids_outro" in prompts[1]
+
+
+def test_validator_rejects_unknown_illustration():
+    from kids.validate import validate_storyboard
+    sb = load_json(ROOT / "storyboards" / "KID002_counting_mangoes.json")
+    sb["assets"][0]["procedural"] = "elephant"
+    assert any("no offline illustration" in e for e in validate_storyboard(sb).errors)
