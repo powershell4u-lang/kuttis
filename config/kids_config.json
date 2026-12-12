@@ -75,7 +75,7 @@
     }
   },
   "facebook": {
-    "enabled": false,
+    "enabled": true,
     "api_version": "v24.0",
     "page_id_secret": "KIDS_FACEBOOK_PAGE_ID",
     "token_secret": "KIDS_FACEBOOK_PAGE_ACCESS_TOKEN",

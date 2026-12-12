@@ -153,7 +153,15 @@ def test_recover_local_marks_failed(tmp_path, monkeypatch):
     assert q.recover(data["queue"][0]["id"], push=False) == "failed"
 
 
-def test_publish_disabled_by_default():
+def test_publish_gated_and_uses_kids_secrets(tmp_path, monkeypatch):
+    from kids import publish as pub
     cfg = load_json(ROOT / "config" / "kids_config.json")
-    assert cfg["facebook"]["enabled"] is False
-    assert "KIDS_" in cfg["facebook"]["token_secret"]
+    assert cfg["facebook"]["token_secret"].startswith("KIDS_")
+    assert cfg["facebook"]["page_id_secret"].startswith("KIDS_")
+    # without the repository switch, publishing must refuse before any network call
+    (tmp_path / "final.mp4").write_bytes(b"x")
+    (tmp_path / "report.json").write_text(json.dumps({"passed": True}))
+    (tmp_path / "storyboard.json").write_text(json.dumps(load_json(ROOT / "storyboards" / "KID001_alphabet_amma.json")), encoding="utf-8")
+    monkeypatch.delenv("KIDS_PUBLISH_ENABLED", raising=False)
+    with pytest.raises(RuntimeError, match="disabled"):
+        pub.publish(tmp_path, push=False)
