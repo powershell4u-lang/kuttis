@@ -460,7 +460,7 @@
       "topic_en": "Banana",
       "template": "animal_intro",
       "dedupe_key": "7dd5dfd7b17c",
-      "status": "processing",
+      "status": "rendered",
       "processing_started_at": "2026-12-12T12:32:59.883704+00:00",
       "github_run_id": "48974509600",
       "attempts": 1,
@@ -470,9 +470,16 @@
           "from": "pending",
           "to": "processing",
           "run": "48974509600"
+        },
+        {
+          "at": "2026-12-12T12:33:51.268946+00:00",
+          "from": "processing",
+          "to": "rendered",
+          "run": "48974509600"
         }
       ],
-      "updated_at": "2026-12-12T12:32:59.883704+00:00"
+      "updated_at": "2026-12-12T12:33:51.268946+00:00",
+      "rendered_at": "2026-12-12T12:33:51.268946+00:00"
     },
     {
       "id": "KID010",
