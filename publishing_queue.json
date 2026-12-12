@@ -150,7 +150,7 @@
       "topic_en": "Aa: Aana (elephant)",
       "template": "malayalam_alphabet",
       "dedupe_key": "254d60dd714f",
-      "status": "failed",
+      "status": "pending",
       "processing_started_at": "2026-12-12T11:24:22.086094+00:00",
       "github_run_id": "48968361410",
       "attempts": 1,
@@ -166,11 +166,16 @@
           "from": "processing",
           "to": "failed",
           "run": "48968361410"
+        },
+        {
+          "at": "2026-12-12T11:28:15.788649+00:00",
+          "from": "failed",
+          "to": "pending",
+          "run": "local"
         }
       ],
-      "updated_at": "2026-12-12T11:24:22.086166+00:00",
-      "failed_at": "2026-12-12T11:24:22.086166+00:00",
-      "recovery_reason": "director failed: Gemini HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API"
+      "updated_at": "2026-12-12T11:28:15.788649+00:00",
+      "failed_at": "2026-12-12T11:24:22.086166+00:00"
     },
     {
       "id": "KID005",
@@ -181,7 +186,7 @@
       "topic_en": "Count three flowers",
       "template": "counting_lesson",
       "dedupe_key": "fc2cbc205b07",
-      "status": "failed",
+      "status": "pending",
       "processing_started_at": "2026-12-12T11:24:23.377660+00:00",
       "github_run_id": "48968361410",
       "attempts": 1,
@@ -197,11 +202,16 @@
           "from": "processing",
           "to": "failed",
           "run": "48968361410"
+        },
+        {
+          "at": "2026-12-12T11:28:15.788901+00:00",
+          "from": "failed",
+          "to": "pending",
+          "run": "local"
         }
       ],
-      "updated_at": "2026-12-12T11:24:23.377733+00:00",
-      "failed_at": "2026-12-12T11:24:23.377733+00:00",
-      "recovery_reason": "director failed: Gemini HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API"
+      "updated_at": "2026-12-12T11:28:15.788901+00:00",
+      "failed_at": "2026-12-12T11:24:23.377733+00:00"
     },
     {
       "id": "KID006",
@@ -212,7 +222,7 @@
       "topic_en": "The child who told the truth",
       "template": "moral_story",
       "dedupe_key": "f7ce7999f233",
-      "status": "failed",
+      "status": "pending",
       "processing_started_at": "2026-12-12T11:24:24.598221+00:00",
       "github_run_id": "48968361410",
       "attempts": 1,
@@ -228,11 +238,16 @@
           "from": "processing",
           "to": "failed",
           "run": "48968361410"
+        },
+        {
+          "at": "2026-12-12T11:28:15.789045+00:00",
+          "from": "failed",
+          "to": "pending",
+          "run": "local"
         }
       ],
-      "updated_at": "2026-12-12T11:24:24.598288+00:00",
-      "failed_at": "2026-12-12T11:24:24.598288+00:00",
-      "recovery_reason": "director failed: Gemini HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API"
+      "updated_at": "2026-12-12T11:28:15.789045+00:00",
+      "failed_at": "2026-12-12T11:24:24.598288+00:00"
     },
     {
       "id": "KID007",
@@ -243,7 +258,7 @@
       "topic_en": "The Crow and the Pitcher",
       "template": "moral_story",
       "dedupe_key": "44d6579fecd9",
-      "status": "failed",
+      "status": "pending",
       "processing_started_at": "2026-12-12T11:24:25.817437+00:00",
       "github_run_id": "48968361410",
       "attempts": 1,
@@ -259,11 +274,16 @@
           "from": "processing",
           "to": "failed",
           "run": "48968361410"
+        },
+        {
+          "at": "2026-12-12T11:28:15.789174+00:00",
+          "from": "failed",
+          "to": "pending",
+          "run": "local"
         }
       ],
-      "updated_at": "2026-12-12T11:24:25.817509+00:00",
-      "failed_at": "2026-12-12T11:24:25.817509+00:00",
-      "recovery_reason": "director failed: Gemini HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API"
+      "updated_at": "2026-12-12T11:28:15.789174+00:00",
+      "failed_at": "2026-12-12T11:24:25.817509+00:00"
     },
     {
       "id": "KID008",
@@ -274,7 +294,7 @@
       "topic_en": "A for Apple",
       "template": "english_vocabulary",
       "dedupe_key": "8bf8d5a19b34",
-      "status": "failed",
+      "status": "pending",
       "processing_started_at": "2026-12-12T11:24:27.168032+00:00",
       "github_run_id": "48968361410",
       "attempts": 1,
@@ -290,11 +310,16 @@
           "from": "processing",
           "to": "failed",
           "run": "48968361410"
+        },
+        {
+          "at": "2026-12-12T11:28:15.789293+00:00",
+          "from": "failed",
+          "to": "pending",
+          "run": "local"
         }
       ],
-      "updated_at": "2026-12-12T11:24:27.168096+00:00",
-      "failed_at": "2026-12-12T11:24:27.168096+00:00",
-      "recovery_reason": "director failed: Gemini HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API"
+      "updated_at": "2026-12-12T11:28:15.789293+00:00",
+      "failed_at": "2026-12-12T11:24:27.168096+00:00"
     },
     {
       "id": "KID009",
