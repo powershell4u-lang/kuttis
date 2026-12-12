@@ -56,6 +56,26 @@ def _procedural_names() -> set:
         return set()
 
 
+def _subject_mismatch(asset: dict, proc: str) -> str | None:
+    """A character/object must be shown by an illustration of the same thing. The asset id or its
+    image prompt has to name the illustration's subject (e.g. 'mango'); decorative props are free."""
+    try:
+        from .art import DECORATIVE, SUBJECTS
+    except Exception:
+        return None
+    if asset.get("kind") == "prop" and proc in DECORATIVE:
+        return None
+    words = SUBJECTS.get(proc)
+    if not words:
+        return None
+    text = (str(asset.get("id", "")) + " " + str(asset.get("prompt", ""))).lower()
+    if any(w.lower() in text for w in words):
+        return None
+    return (f"asset '{asset.get('id')}': illustration '{proc}' shows {words[0]}, but the asset describes "
+            f"something else ('{str(asset.get('prompt', ''))[:60]}'). If no illustration shows this subject, "
+            f"return {{\"unsupported\": \"missing illustration\"}} instead.")
+
+
 class Report:
     def __init__(self):
         self.errors, self.warnings = [], []
@@ -254,9 +274,14 @@ def validate_storyboard(sb: dict, check_queue: bool = True, queue_file: Path = Q
             if v not in MOODS:
                 rep.error(f"asset '{aid}': unknown variant '{v}'")
         known = _procedural_names()
-        if known and a.get("procedural", aid) not in known:
-            rep.error(f"asset '{aid}': no offline illustration '{a.get('procedural', aid)}' "
+        proc = a.get("procedural", aid)
+        if known and proc not in known:
+            rep.error(f"asset '{aid}': no offline illustration '{proc}' "
                       f"(available: {', '.join(sorted(k for k in known if not k.startswith('bg_')))})")
+        elif known:
+            mismatch = _subject_mismatch(a, proc)
+            if mismatch:
+                rep.error(mismatch)
         ctx["assets"][aid] = a
     for c in sb["characters"]:
         for f in ("id", "name", "description", "asset"):

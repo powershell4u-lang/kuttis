@@ -90,6 +90,16 @@ def test_director_sends_errors_back(local_queue, monkeypatch):
     assert "REJECTED BY THE VALIDATOR" in prompts[1] and "kids_outro" in prompts[1]
 
 
+def test_validator_rejects_wrong_picture_for_subject():
+    from kids.validate import validate_storyboard
+    sb = load_json(ROOT / "storyboards" / "KID002_counting_mangoes.json")
+    sb["assets"][0].update(id="elephant_asset", kind="object", prompt="cute cartoon elephant, no text", procedural="trophy")
+    for s in sb["scenes"]:
+        if s.get("asset") == "mango" or s.get("hero") == "mango":
+            s["asset" if "asset" in s else "hero"] = "elephant_asset"
+    assert any("shows trophy" in e for e in validate_storyboard(sb).errors)
+
+
 def test_validator_rejects_unknown_illustration():
     from kids.validate import validate_storyboard
     sb = load_json(ROOT / "storyboards" / "KID002_counting_mangoes.json")

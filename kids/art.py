@@ -533,6 +533,18 @@ PROCEDURAL: dict[str, Callable[..., Image.Image]] = {
 }
 MOODS = {"rabbit", "tortoise", "amma"}
 
+# What each illustration actually shows. A character/object asset may only use an illustration when
+# its id or prompt names one of these words, so an elephant can never be drawn as a trophy.
+SUBJECTS = {
+    "mango": ["mango", "മാമ്പഴം", "മാങ്ങ"], "apple": ["apple", "ആപ്പിൾ"], "banana": ["banana", "വാഴപ്പഴം", "പഴം"],
+    "carrot": ["carrot", "കാരറ്റ്"], "ball": ["ball", "പന്ത്"], "flower": ["flower", "പൂവ്", "പൂക്കൾ"],
+    "star_badge": ["star", "നക്ഷത്രം"], "heart": ["heart", "love", "സ്നേഹം"], "tree": ["tree", "മരം"],
+    "sun": ["sun", "സൂര്യൻ"], "cloud": ["cloud", "മേഘം"], "trophy": ["trophy", "cup", "prize"],
+    "finish_flag": ["flag", "finish"], "rabbit": ["rabbit", "hare", "bunny", "മുയൽ"],
+    "tortoise": ["tortoise", "turtle", "ആമ"], "amma": ["mother", "amma", "mom", "അമ്മ"],
+}
+DECORATIVE = {"star_badge", "heart", "sun", "cloud", "trophy", "finish_flag", "tree", "flower"}
+
 
 MOOD_VARIANTS = ["happy", "sleepy", "sad", "surprised"]
 _BBOX_CACHE: dict = {}

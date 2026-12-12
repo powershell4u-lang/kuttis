@@ -120,6 +120,7 @@ def test_lifecycle_and_invalid_transitions(tmp_path, monkeypatch):
     qid = data["queue"][5]["id"]
     for i in data["queue"]:
         i["status"] = "pending"
+        i.pop("history", None)          # the live queue may carry history from real runs
     assert q.transition(data, qid, "processing")
     with pytest.raises(RuntimeError):
         q.transition(data, qid, "published", None)        # cannot skip rendered
