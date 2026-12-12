@@ -395,7 +395,7 @@
       "topic_en": "A for Apple",
       "template": "english_vocabulary",
       "dedupe_key": "8bf8d5a19b34",
-      "status": "processing",
+      "status": "rendered",
       "processing_started_at": "2026-12-12T11:49:30.616537+00:00",
       "github_run_id": "48970538871",
       "attempts": 2,
@@ -423,10 +423,17 @@
           "from": "pending",
           "to": "processing",
           "run": "48970538871"
+        },
+        {
+          "at": "2026-12-12T11:50:09.625045+00:00",
+          "from": "processing",
+          "to": "rendered",
+          "run": "48970538871"
         }
       ],
-      "updated_at": "2026-12-12T11:49:30.616537+00:00",
-      "failed_at": "2026-12-12T11:24:27.168096+00:00"
+      "updated_at": "2026-12-12T11:50:09.625045+00:00",
+      "failed_at": "2026-12-12T11:24:27.168096+00:00",
+      "rendered_at": "2026-12-12T11:50:09.625045+00:00"
     },
     {
       "id": "KID009",
