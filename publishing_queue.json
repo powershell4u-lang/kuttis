@@ -150,10 +150,10 @@
       "topic_en": "Aa: Aana (elephant)",
       "template": "malayalam_alphabet",
       "dedupe_key": "254d60dd714f",
-      "status": "pending",
-      "processing_started_at": "2026-12-12T11:30:13.774529+00:00",
-      "github_run_id": "48968842240",
-      "attempts": 2,
+      "status": "failed",
+      "processing_started_at": "2026-12-12T11:34:49.881452+00:00",
+      "github_run_id": "48969326304",
+      "attempts": 3,
       "history": [
         {
           "at": "2026-12-12T11:24:22.086094+00:00",
@@ -196,11 +196,24 @@
           "from": "failed",
           "to": "pending",
           "run": "local"
+        },
+        {
+          "at": "2026-12-12T11:34:49.881452+00:00",
+          "from": "pending",
+          "to": "processing",
+          "run": "48969326304"
+        },
+        {
+          "at": "2026-12-12T11:34:49.881521+00:00",
+          "from": "processing",
+          "to": "failed",
+          "run": "48969326304"
         }
       ],
-      "updated_at": "2026-12-12T11:34:02.209662+00:00",
-      "failed_at": "2026-12-12T11:34:02.209573+00:00",
-      "rendered_at": "2026-12-12T11:31:10.461227+00:00"
+      "updated_at": "2026-12-12T11:34:49.881521+00:00",
+      "failed_at": "2026-12-12T11:34:49.881521+00:00",
+      "rendered_at": "2026-12-12T11:31:10.461227+00:00",
+      "recovery_reason": "needs illustrations: elephant"
     },
     {
       "id": "KID005",
