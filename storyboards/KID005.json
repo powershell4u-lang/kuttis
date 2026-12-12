@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "KID005",
+  "category": "numbers_counting",
+  "template": "counting_lesson",
+  "episode": 2,
+  "topic": "മൂന്ന് പൂക്കൾ എണ്ണാം",
+  "title": "മൂന്ന് പൂക്കൾ",
+  "learning_objective": "Child learns to count up to three flowers.",
+  "speed": 0.9,
+  "characters": [],
+  "assets": [
+    {
+      "id": "flower_asset",
+      "kind": "object",
+      "prompt": "A cute red flower with green leaves, storybook style on a plain white background, no text",
+      "procedural": "flower"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "kids_hook",
+      "title": "പൂക്കൾ എണ്ണാം",
+      "subtitle": "നമുക്ക് ഒന്നിച്ച് എണ്ണാം",
+      "narration": "ചക്കരക്കുട്ടികളേ, ഇന്ന് നമുക്ക് മനോഹരമായ പൂക്കൾ എണ്ണാംട്ടോ."
+    },
+    {
+      "id": "s2",
+      "type": "object_reveal",
+      "asset": "flower_asset",
+      "label": "പൂവ്",
+      "narration": "നോക്കൂ, ഇവിടെ ഒരു പൂവ് ചിരിച്ചു നിൽക്കുന്നു."
+    },
+    {
+      "id": "s3",
+      "type": "object_counting",
+      "asset": "flower_asset",
+      "count": 3,
+      "labels": [
+        "ഒന്ന്",
+        "രണ്ട്",
+        "മൂന്ന്"
+      ],
+      "sync": [
+        "ഒന്ന്",
+        "രണ്ട്",
+        "മൂന്ന്"
+      ],
+      "narration": "നമുക്കൊന്നിച്ച് എണ്ണാം. ഒന്ന്, രണ്ട്, മൂന്ന്."
+    },
+    {
+      "id": "s4",
+      "type": "number_reveal",
+      "number": 3,
+      "word": "മൂന്ന്",
+      "asset": "flower_asset",
+      "narration": "ആഹാ, ആകെ മൂന്ന് പൂക്കൾ! മിടുക്കർ!"
+    },
+    {
+      "id": "s5",
+      "type": "celebration",
+      "text": "ശഭാഷ് മിടുക്കരേ!",
+      "narration": "എത്ര നന്നായി എണ്ണി! കൊള്ളാമല്ലോ!"
+    },
+    {
+      "id": "s6",
+      "type": "kids_outro",
+      "message": "കുഞ്ഞുങ്ങൾക്കായി ഫോളോ ചെയ്യൂ",
+      "narration": "ഉമ്മ! നാളെ വീണ്ടും കാണാം ട്ടോ!"
+    }
+  ],
+  "facebook": {
+    "caption": "കുട്ടികൾക്ക് മൂന്ന് വരെ എണ്ണാൻ പഠിക്കാൻ ഒരു ചെറിയ വീഡിയോ. ഒന്നിച്ച് എണ്ണാം, കളിക്കാം! 🌸",
+    "hashtags": [
+      "#കുഞ്ഞുങ്ങൾക്കായി",
+      "#MalayalamForKids",
+      "#CountingForKids",
+      "#MalayalamLearning",
+      "#KidsReels"
+    ]
+  }
+}
