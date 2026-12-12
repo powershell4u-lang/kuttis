@@ -180,30 +180,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           MAKE_PUBLISH_WEBHOOK_URL: ${{ secrets.MAKE_PUBLISH_WEBHOOK_URL }}
           QID: ${{ steps.meta.outputs.queue_id }}
-        run: |
-          test -n "$MAKE_PUBLISH_WEBHOOK_URL" || { echo "Secret MAKE_PUBLISH_WEBHOOK_URL is missing"; exit 1; }
-          test ! -f "publishing_receipts/$QID.json" || { echo "Receipt exists for $QID; refusing to publish again"; exit 1; }
-          BUILD="build/$QID"
-          python -m kids.handoff package "$BUILD"
-          cp "$BUILD/final.mp4" "$BUILD/$QID.mp4"
-          TAG="video-$QID"
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "$BUILD/$QID.mp4" "$BUILD/publish.json" --clobber
-          else
-            gh release create "$TAG" "$BUILD/$QID.mp4" "$BUILD/publish.json" --title "$QID" \
-              --notes "Rendered video for $QID (handed to Make.com for Facebook publishing)." --target main
-          fi
-          VIDEO_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/$TAG/$QID.mp4"
-          # Mark the hand-over before calling Make so a retry can never post the same video twice.
-          git fetch origin main && git checkout -B work origin/main
-          python -m kids.queue set "$QID" verification_pending
-          python - <<'PY'
-          import os
-          from kids.queue import commit_and_push, QUEUE_FILE
-          commit_and_push([QUEUE_FILE], f"Handed {os.environ['QID']} to Make.com for publishing")
-          PY
-          python -m kids.handoff notify "$BUILD" "$VIDEO_URL"
-          echo "- Handed to Make.com: $VIDEO_URL" >> "$GITHUB_STEP_SUMMARY"
+        run: bash tools/handoff.sh "$QID" "build/$QID"
 
       - name: Publish Facebook Reel (direct API mode)
         if: env.USE_QUEUE == 'true' && env.WANT_PUBLISH == 'true' && vars.KIDS_PUBLISH_ENABLED == 'true' && vars.KIDS_PUBLISH_MODE == 'api'
@@ -222,7 +199,9 @@ jobs:
 
       - name: Publishing skipped
         if: env.WANT_PUBLISH != 'true' || vars.KIDS_PUBLISH_ENABLED != 'true'
-        run: echo "- Facebook publishing skipped (disabled by default). Video is in the artifact." >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo "- Facebook publishing skipped: publish ticked=$WANT_PUBLISH, use_queue=$USE_QUEUE, KIDS_PUBLISH_ENABLED=${{ vars.KIDS_PUBLISH_ENABLED }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- To publish this rendered video later: Actions -> Kids - Publish Video -> ${{ steps.meta.outputs.queue_id }}" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Recover queue after failure
         if: failure() && env.USE_QUEUE == 'true' && steps.meta.outputs.queue_id != ''

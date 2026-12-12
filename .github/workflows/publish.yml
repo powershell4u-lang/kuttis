@@ -1,0 +1,69 @@
+name: Kids - Publish Video
+# Publish an already rendered and reviewed video: takes the latest "kids-<ID>" artifact from
+# "Kids - Generate Video", hands it to Make.com, and Make posts the Reel to Facebook.
+# The queue entry must be "rendered". No re-rendering happens here.
+on:
+  workflow_dispatch:
+    inputs:
+      queue_id:
+        description: "Queue id of a rendered video, e.g. KID001"
+        required: true
+
+concurrency:
+  group: kids-render
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONIOENCODING: "utf-8"
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check switches and queue state
+        id: check
+        env:
+          RAW_QID: ${{ inputs.queue_id }}
+          ENABLED: ${{ vars.KIDS_PUBLISH_ENABLED }}
+        run: |
+          QID="$(echo "$RAW_QID" | xargs | tr '[:lower:]' '[:upper:]')"
+          [[ "$QID" =~ ^KID[0-9]{3}$ ]] || { echo "Queue id must look like KID001 (got '$RAW_QID')"; exit 1; }
+          [ "$ENABLED" = "true" ] || { echo "Repository variable KIDS_PUBLISH_ENABLED is not 'true'"; exit 1; }
+          STATUS=$(python3 -c "import json,sys;q=json.load(open('publishing_queue.json',encoding='utf-8'));print(next(i['status'] for i in q['queue'] if i['id']==sys.argv[1]))" "$QID")
+          echo "$QID status: $STATUS"
+          [ "$STATUS" = "rendered" ] || { echo "$QID must be 'rendered' to publish (it is '$STATUS'). Render it first with use_queue ticked."; exit 1; }
+          echo "qid=$QID" >> "$GITHUB_OUTPUT"
+
+      - name: Download the rendered video
+        env:
+          QID: ${{ steps.check.outputs.qid }}
+        run: |
+          ART_ID=$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=kids-$QID&per_page=20" \
+            --jq '[.artifacts[] | select(.expired == false)] | sort_by(.created_at) | last | .id')
+          [ -n "$ART_ID" ] && [ "$ART_ID" != "null" ] || { echo "No unexpired artifact kids-$QID found. Re-render it."; exit 1; }
+          mkdir -p "build/$QID"
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/$ART_ID/zip" > artifact.zip
+          unzip -o -q artifact.zip -d "build/$QID"
+          ls -la "build/$QID"
+          python3 -c "import json;r=json.load(open('build/$QID/report.json'));print('verified:',r['passed'],r['duration_seconds'],'s');assert r['passed']"
+
+      - name: Hand over to Make.com
+        env:
+          QID: ${{ steps.check.outputs.qid }}
+          MAKE_PUBLISH_WEBHOOK_URL: ${{ secrets.MAKE_PUBLISH_WEBHOOK_URL }}
+        run: |
+          git config user.name "Magix Kids Automation"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bash tools/handoff.sh "$QID" "build/$QID"
