@@ -100,6 +100,19 @@ def test_validator_rejects_wrong_picture_for_subject():
     assert any("shows trophy" in e for e in validate_storyboard(sb).errors)
 
 
+@pytest.mark.parametrize("bad", ["చక్కరక్కుట్టికళే, നമുക്ക് എണ്ണാം!", "നോക്കൂ, എത്ര güzel പൂക്കൾ!", "நாம் എണ്ണാം"])
+def test_validator_rejects_foreign_script(bad):
+    from kids.validate import validate_storyboard
+    sb = load_json(ROOT / "storyboards" / "KID002_counting_mangoes.json")
+    sb["scenes"][1]["narration"] = bad
+    assert any("Malayalam script only" in e for e in validate_storyboard(sb).errors)
+
+
+def test_validator_allows_latin_in_english_lessons():
+    from kids.validate import _foreign_script
+    assert _foreign_script("Apple. ആപ്പിൾ എന്നാൽ ഒരു പഴം.", allow_latin=True) is None
+
+
 def test_validator_rejects_unknown_illustration():
     from kids.validate import validate_storyboard
     sb = load_json(ROOT / "storyboards" / "KID002_counting_mangoes.json")

@@ -56,6 +56,23 @@ def _procedural_names() -> set:
         return set()
 
 
+def _foreign_script(text: str, allow_latin: bool) -> str | None:
+    """Describe disallowed letters: any script other than Malayalam, or Latin words outside English
+    lessons (e.g. a stray 'güzel'). Digits, punctuation and emoji are fine."""
+    import unicodedata as ud
+    latin_words = re.findall(r"[A-Za-zÀ-ɏ]+", text)
+    for ch in text:
+        if not ch.isalpha() or MALAYALAM.match(ch):
+            continue
+        name = ud.name(ch, "")
+        if "LATIN" in name:
+            continue
+        return f"non-Malayalam letters ({name.split(' ')[0].title()} script: '{ch}')"
+    if latin_words and not allow_latin:
+        return f"Latin-script words {latin_words[:3]}"
+    return None
+
+
 def _subject_mismatch(asset: dict, proc: str) -> str | None:
     """A character/object must be shown by an illustration of the same thing. The asset id or its
     image prompt has to name the illustration's subject (e.g. 'mango'); decorative props are free."""
@@ -306,6 +323,14 @@ def validate_storyboard(sb: dict, check_queue: bool = True, queue_file: Path = Q
         rep.error("first scene must be kids_hook or story_intro")
     if scenes and scenes[-1].get("type") != "kids_outro":
         rep.error("last scene must be kids_outro")
+
+    # script check: only Malayalam (+ Latin in English lessons) may appear in narration and on screen
+    english_ok = sb["category"] in ("english_alphabet", "english_vocabulary")
+    for label, text in [(f"scene '{s.get('id')}' narration", str(s.get("narration", ""))) for s in scenes] + \
+            ctx["screen_text"] + [("facebook.caption", str(sb["facebook"].get("caption", "")))]:
+        bad = _foreign_script(text, allow_latin=english_ok or label == "facebook.caption")
+        if bad:
+            rep.error(f"{label}: contains {bad}; write it in Malayalam script only")
 
     # language and safety
     narration_all = " ".join(str(s.get("narration", "")) for s in scenes)

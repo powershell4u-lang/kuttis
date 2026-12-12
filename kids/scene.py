@@ -689,8 +689,9 @@ class KidsVideo(Scene):
         for i, (x, y) in enumerate(layout):
             m = self.img(s["asset"], height=size)
             m.move_to([x, y, 0]).set_z_index(10)
+            # badges always show the digit: a word like "ഒന്ന്" is unreadable at badge size
             b = VGroup(Circle(radius=0.38, fill_color=PAL["yellow"], fill_opacity=1, stroke_color=WHITE, stroke_width=4),
-                       self.T(labels[min(i, len(labels) - 1)], 44, INK, max_w=0.6))
+                       self.T(str(i + 1), 44, INK, max_w=0.6))
             b[1].move_to(b[0])
             b.move_to(m.get_corner(UP + RIGHT) + LEFT * 0.12 + DOWN * 0.12).set_z_index(15)
             objs.append(m)
