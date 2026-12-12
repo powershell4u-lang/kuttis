@@ -108,6 +108,22 @@ def test_validator_rejects_foreign_script(bad):
     assert any("Malayalam script only" in e for e in validate_storyboard(sb).errors)
 
 
+@pytest.mark.parametrize("bad,expect", [
+    ("നാളെ വീണ്ടും കാണാം ട്ടോ!", "കേട്ടോ"), ("പൂക്കൾ എണ്ണാംട്ടോ.", "കേട്ടോ"), ("ശഭാഷ്!", "ശബാഷ്")])
+def test_house_style_rules(bad, expect):
+    from kids.validate import validate_storyboard
+    sb = load_json(ROOT / "storyboards" / "KID002_counting_mangoes.json")
+    sb["scenes"][1]["narration"] = bad
+    assert any(expect in e for e in validate_storyboard(sb).errors)
+
+
+def test_house_style_accepts_kettto():
+    from kids.validate import validate_storyboard
+    sb = load_json(ROOT / "storyboards" / "KID002_counting_mangoes.json")
+    sb["scenes"][1]["narration"] = "നാളെ വീണ്ടും കാണാം കേട്ടോ! ശബാഷ്!"
+    assert not [e for e in validate_storyboard(sb).errors if "കേട്ടോ" in e or "ശബാഷ്" in e]
+
+
 def test_validator_allows_latin_in_english_lessons():
     from kids.validate import _foreign_script
     assert _foreign_script("Apple. ആപ്പിൾ എന്നാൽ ഒരു പഴം.", allow_latin=True) is None

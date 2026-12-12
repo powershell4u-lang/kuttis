@@ -31,6 +31,13 @@ BLOCKED = [
     "kill", "blood", "ghost", "gun", "die", "dead", "alcohol", "hate", "stupid",
 ]
 MALAYALAM = re.compile(r"[\u0D00-\u0D7F]")
+# House style chosen by the page owner: (pattern, instruction for the director)
+STYLE_RULES = [
+    (re.compile(r"(?<!കേ)ട്ടോ"), "write 'കേട്ടോ' as a separate word (e.g. 'കാണാം കേട്ടോ'), never 'ട്ടോ'"),
+    (re.compile(r"ശഭാഷ്"), "spell it 'ശബാഷ്', not 'ശഭാഷ്'"),
+    (re.compile(r"അമ്മൂമ്മ"), "do not mention അമ്മൂമ്മ in the narration"),
+    (re.compile(r"(?<![\u0D00-\u0D7F])വരൂ(?![\u0D00-\u0D7F])"), "use 'വാ' instead of the formal 'വരൂ'"),
+]
 URL = re.compile(r"https?://|www\.", re.I)
 ASSET_ID = re.compile(r"^[a-z][a-z0-9_]{1,30}$")
 ALLOWED_KINDS = {"character", "object", "prop"}
@@ -331,6 +338,13 @@ def validate_storyboard(sb: dict, check_queue: bool = True, queue_file: Path = Q
         bad = _foreign_script(text, allow_latin=english_ok or label == "facebook.caption")
         if bad:
             rep.error(f"{label}: contains {bad}; write it in Malayalam script only")
+
+    # house style: words the teacher wants written a particular way
+    for label, text in [(f"scene '{s.get('id')}' narration", str(s.get("narration", ""))) for s in scenes] + \
+            ctx["screen_text"] + [("facebook.caption", str(sb["facebook"].get("caption", "")))]:
+        for rx, wanted in STYLE_RULES:
+            if rx.search(text):
+                rep.error(f"{label}: {wanted}")
 
     # language and safety
     narration_all = " ".join(str(s.get("narration", "")) for s in scenes)
