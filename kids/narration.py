@@ -39,6 +39,18 @@ def _trim(x: np.ndarray):
     return x[a:b], a / SR
 
 
+def speakable(text: str) -> str:
+    """Text as sent to TTS. Edge TTS drops the connection on '...' / '…' in Malayalam text,
+    so ellipses become commas (same pause, safe). Repeated punctuation and spaces are collapsed."""
+    import re
+    t = unicodedata.normalize("NFC", text)
+    t = re.sub(r"\s*(?:\.{2,}|…)+\s*", ", ", t)
+    t = re.sub(r"([!?])\1+", r"\1", t)
+    t = re.sub(r",\s*([!?.])", r"\1", t)
+    t = re.sub(r"\s{2,}", " ", t).strip(" ,")
+    return t
+
+
 def _norm(s: str) -> str:
     s = unicodedata.normalize("NFC", s)
     return "".join(ch for ch in s if ch.isalnum() or unicodedata.category(ch).startswith("M"))
@@ -78,14 +90,16 @@ def build_narration(storyboard: dict, out_dir: Path, log=print) -> list:
     cache.mkdir(parents=True, exist_ok=True)
 
     provider = get_provider(cfg)
-    speed = float(storyboard.get("speed") or cfg["tts"]["speed"])
+    # One house voice: config decides the speed for every video (storyboard "speed" is ignored
+    # unless the config has none), so changing the voice is a single edit in kids_config.json.
+    speed = float(cfg["tts"].get("speed") or storyboard.get("speed") or 0.9)
     lead = float(cfg["tts"]["lead_in_seconds"])
     default_pause = float(cfg["tts"]["default_pause_seconds"])
     log(f"TTS provider: {provider.name} | speed {speed}")
 
     timeline, parts, cursor = [], [], 0.0
     for n, scene in enumerate(storyboard["scenes"], 1):
-        text = scene["narration"].strip()
+        text = speakable(scene["narration"])
         key = hashlib.sha256((provider.fingerprint(speed) + "|" + text).encode("utf-8")).hexdigest()[:16]
         raw = cache / f"{key}.{provider.extension}"
         words_file = cache / f"{key}.words.json"
