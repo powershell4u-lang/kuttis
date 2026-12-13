@@ -632,7 +632,7 @@
       "topic_en": "Get to know: elephant.",
       "template": "animal_intro",
       "dedupe_key": "5187b14da55d",
-      "status": "processing",
+      "status": "rendered",
       "processing_started_at": "2026-12-13T05:30:57.606473+00:00",
       "github_run_id": "49071915446",
       "attempts": 1,
@@ -642,9 +642,16 @@
           "from": "pending",
           "to": "processing",
           "run": "49071915446"
+        },
+        {
+          "at": "2026-12-13T05:31:50.014499+00:00",
+          "from": "processing",
+          "to": "rendered",
+          "run": "49071915446"
         }
       ],
-      "updated_at": "2026-12-13T05:30:57.606473+00:00"
+      "updated_at": "2026-12-13T05:31:50.014499+00:00",
+      "rendered_at": "2026-12-13T05:31:50.014499+00:00"
     },
     {
       "id": "KID011",
