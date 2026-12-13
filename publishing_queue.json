@@ -440,7 +440,7 @@
       "topic_en": "Think cleverly to solve a problem.",
       "template": "moral_story",
       "dedupe_key": "eaa6c138e7a7",
-      "status": "rendered",
+      "status": "verification_pending",
       "history": [
         {
           "at": "2026-12-12T11:24:25.817437+00:00",
@@ -488,13 +488,20 @@
           "from": "processing",
           "to": "rendered",
           "run": "49071010621"
+        },
+        {
+          "at": "2026-12-13T05:21:39.522485+00:00",
+          "from": "rendered",
+          "to": "verification_pending",
+          "run": "49071010621"
         }
       ],
       "processing_started_at": "2026-12-13T05:20:03.643883+00:00",
       "github_run_id": "49071010621",
       "attempts": 1,
-      "updated_at": "2026-12-13T05:21:34.926070+00:00",
-      "rendered_at": "2026-12-13T05:21:34.926070+00:00"
+      "updated_at": "2026-12-13T05:21:39.522485+00:00",
+      "rendered_at": "2026-12-13T05:21:34.926070+00:00",
+      "verification_pending_at": "2026-12-13T05:21:39.522485+00:00"
     },
     {
       "id": "KID008",
