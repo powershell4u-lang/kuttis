@@ -678,7 +678,7 @@
       "topic_en": "Recognise the colour ചുവപ്പ്.",
       "template": "colors_shapes",
       "dedupe_key": "4a82ff26c264",
-      "status": "verification_pending",
+      "status": "published",
       "processing_started_at": "2026-12-14T02:31:42.311474+00:00",
       "github_run_id": "49198872260",
       "attempts": 1,
@@ -700,11 +700,20 @@
           "from": "rendered",
           "to": "verification_pending",
           "run": "49198872260"
+        },
+        {
+          "at": "2026-12-14T02:33:03.765382+00:00",
+          "from": "verification_pending",
+          "to": "published",
+          "run": "49198872260"
         }
       ],
-      "updated_at": "2026-12-14T02:32:31.671803+00:00",
+      "updated_at": "2026-12-14T02:33:03.765382+00:00",
       "rendered_at": "2026-12-14T02:32:25.393725+00:00",
-      "verification_pending_at": "2026-12-14T02:32:31.671803+00:00"
+      "verification_pending_at": "2026-12-14T02:32:31.671803+00:00",
+      "facebook_video_id": "1667587077969199",
+      "facebook_reel_url": "https://www.facebook.com/reel/1667587077969199",
+      "published_at": "2026-12-14T02:33:03.765382+00:00"
     },
     {
       "id": "KID012",
