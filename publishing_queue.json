@@ -724,7 +724,19 @@
       "topic_en": "Good habit: രാവിലെ പല്ല് തേക്കാം.",
       "template": "good_habit",
       "dedupe_key": "625a19d2cef6",
-      "status": "pending"
+      "status": "processing",
+      "processing_started_at": "2026-12-15T02:31:16.329231+00:00",
+      "github_run_id": "49447275738",
+      "attempts": 1,
+      "history": [
+        {
+          "at": "2026-12-15T02:31:16.329231+00:00",
+          "from": "pending",
+          "to": "processing",
+          "run": "49447275738"
+        }
+      ],
+      "updated_at": "2026-12-15T02:31:16.329231+00:00"
     },
     {
       "id": "KID013",
