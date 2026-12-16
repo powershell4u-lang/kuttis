@@ -770,7 +770,7 @@
       "topic_en": "Recognise the letter 'ഇ' through the word 'ഇല'.",
       "template": "malayalam_alphabet",
       "dedupe_key": "6a04734a3637",
-      "status": "processing",
+      "status": "rendered",
       "processing_started_at": "2026-12-16T02:31:17.650717+00:00",
       "github_run_id": "49702078148",
       "attempts": 1,
@@ -780,9 +780,16 @@
           "from": "pending",
           "to": "processing",
           "run": "49702078148"
+        },
+        {
+          "at": "2026-12-16T02:32:15.201033+00:00",
+          "from": "processing",
+          "to": "rendered",
+          "run": "49702078148"
         }
       ],
-      "updated_at": "2026-12-16T02:31:17.650717+00:00"
+      "updated_at": "2026-12-16T02:32:15.201033+00:00",
+      "rendered_at": "2026-12-16T02:32:15.201033+00:00"
     },
     {
       "id": "KID014",
