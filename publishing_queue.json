@@ -816,7 +816,7 @@
       "topic_en": "Count from one to 4.",
       "template": "counting_lesson",
       "dedupe_key": "2d3d9019ea06",
-      "status": "rendered",
+      "status": "verification_pending",
       "processing_started_at": "2026-12-17T02:31:05.842687+00:00",
       "github_run_id": "49959815347",
       "attempts": 1,
@@ -832,10 +832,17 @@
           "from": "processing",
           "to": "rendered",
           "run": "49959815347"
+        },
+        {
+          "at": "2026-12-17T02:32:35.585199+00:00",
+          "from": "rendered",
+          "to": "verification_pending",
+          "run": "49959815347"
         }
       ],
-      "updated_at": "2026-12-17T02:32:30.279008+00:00",
-      "rendered_at": "2026-12-17T02:32:30.279008+00:00"
+      "updated_at": "2026-12-17T02:32:35.585199+00:00",
+      "rendered_at": "2026-12-17T02:32:30.279008+00:00",
+      "verification_pending_at": "2026-12-17T02:32:35.585199+00:00"
     },
     {
       "id": "KID015",
