@@ -861,7 +861,7 @@
       "topic_en": "Even small friends can give big help.",
       "template": "moral_story",
       "dedupe_key": "6aceeef8af0b",
-      "status": "processing",
+      "status": "rendered",
       "processing_started_at": "2026-12-18T02:31:03.670284+00:00",
       "github_run_id": "50209891034",
       "attempts": 1,
@@ -871,9 +871,16 @@
           "from": "pending",
           "to": "processing",
           "run": "50209891034"
+        },
+        {
+          "at": "2026-12-18T02:33:14.140324+00:00",
+          "from": "processing",
+          "to": "rendered",
+          "run": "50209891034"
         }
       ],
-      "updated_at": "2026-12-18T02:31:03.670284+00:00"
+      "updated_at": "2026-12-18T02:33:14.140324+00:00",
+      "rendered_at": "2026-12-18T02:33:14.140324+00:00"
     },
     {
       "id": "KID016",
