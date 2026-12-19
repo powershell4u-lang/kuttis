@@ -907,7 +907,7 @@
       "topic_en": "English letter B and the word Ball.",
       "template": "english_vocabulary",
       "dedupe_key": "e98dfe695f3f",
-      "status": "rendered",
+      "status": "verification_pending",
       "processing_started_at": "2026-12-19T02:31:09.890906+00:00",
       "github_run_id": "50431984983",
       "attempts": 1,
@@ -923,10 +923,17 @@
           "from": "processing",
           "to": "rendered",
           "run": "50431984983"
+        },
+        {
+          "at": "2026-12-19T02:32:06.399824+00:00",
+          "from": "rendered",
+          "to": "verification_pending",
+          "run": "50431984983"
         }
       ],
-      "updated_at": "2026-12-19T02:32:01.440812+00:00",
-      "rendered_at": "2026-12-19T02:32:01.440812+00:00"
+      "updated_at": "2026-12-19T02:32:06.399824+00:00",
+      "rendered_at": "2026-12-19T02:32:01.440812+00:00",
+      "verification_pending_at": "2026-12-19T02:32:06.399824+00:00"
     },
     {
       "id": "KID017",
