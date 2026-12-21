@@ -999,7 +999,7 @@
       "topic_en": "Guess the cat from a clue.",
       "template": "guess_quiz",
       "dedupe_key": "87aa6589edda",
-      "status": "rendered",
+      "status": "verification_pending",
       "processing_started_at": "2026-12-21T02:31:42.629336+00:00",
       "github_run_id": "50714724956",
       "attempts": 1,
@@ -1015,10 +1015,17 @@
           "from": "processing",
           "to": "rendered",
           "run": "50714724956"
+        },
+        {
+          "at": "2026-12-21T02:32:36.083545+00:00",
+          "from": "rendered",
+          "to": "verification_pending",
+          "run": "50714724956"
         }
       ],
-      "updated_at": "2026-12-21T02:32:30.400752+00:00",
-      "rendered_at": "2026-12-21T02:32:30.400752+00:00"
+      "updated_at": "2026-12-21T02:32:36.083545+00:00",
+      "rendered_at": "2026-12-21T02:32:30.400752+00:00",
+      "verification_pending_at": "2026-12-21T02:32:36.083545+00:00"
     },
     {
       "id": "KID019",
