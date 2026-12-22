@@ -1045,7 +1045,7 @@
       "topic_en": "Sing an original Malayalam rhyme.",
       "template": "nursery_rhyme",
       "dedupe_key": "506a08e8235d",
-      "status": "rendered",
+      "status": "verification_pending",
       "processing_started_at": "2026-12-22T02:31:20.385556+00:00",
       "github_run_id": "50954581942",
       "attempts": 1,
@@ -1061,10 +1061,17 @@
           "from": "processing",
           "to": "rendered",
           "run": "50954581942"
+        },
+        {
+          "at": "2026-12-22T02:32:06.225237+00:00",
+          "from": "rendered",
+          "to": "verification_pending",
+          "run": "50954581942"
         }
       ],
-      "updated_at": "2026-12-22T02:32:00.691756+00:00",
-      "rendered_at": "2026-12-22T02:32:00.691756+00:00"
+      "updated_at": "2026-12-22T02:32:06.225237+00:00",
+      "rendered_at": "2026-12-22T02:32:00.691756+00:00",
+      "verification_pending_at": "2026-12-22T02:32:06.225237+00:00"
     },
     {
       "id": "KID020",
