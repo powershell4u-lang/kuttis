@@ -35,6 +35,7 @@ MALAYALAM = re.compile(r"[\u0D00-\u0D7F]")
 STYLE_RULES = [
     (re.compile(r"(?<!കേ)ട്ടോ"), "write 'കേട്ടോ' as a separate word (e.g. 'കാണാം കേട്ടോ'), never 'ട്ടോ'"),
     (re.compile(r"ശഭാഷ്"), "spell it 'ശബാഷ്', not 'ശഭാഷ്'"),
+    (re.compile(r"എത്ര ഭംഗി"), "say 'ആഹാ!! എന്തൊരു ഭംഗിയാ, അല്ലേ കുട്ടികളേ?' instead of 'എത്ര ഭംഗി'"),
     (re.compile(r"അമ്മൂമ്മ"), "do not mention അമ്മൂമ്മ in the narration"),
     (re.compile(r"(?<![\u0D00-\u0D7F])വരൂ(?![\u0D00-\u0D7F])"), "use 'വാ' instead of the formal 'വരൂ'"),
 ]
