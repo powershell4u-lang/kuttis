@@ -1091,7 +1091,7 @@
       "topic_en": "Recognise the shape circle.",
       "template": "colors_shapes",
       "dedupe_key": "e7b959fa94b6",
-      "status": "processing",
+      "status": "rendered",
       "processing_started_at": "2026-12-23T02:31:25.233911+00:00",
       "github_run_id": "51228687744",
       "attempts": 1,
@@ -1101,9 +1101,16 @@
           "from": "pending",
           "to": "processing",
           "run": "51228687744"
+        },
+        {
+          "at": "2026-12-23T02:32:15.910297+00:00",
+          "from": "processing",
+          "to": "rendered",
+          "run": "51228687744"
         }
       ],
-      "updated_at": "2026-12-23T02:31:25.233911+00:00"
+      "updated_at": "2026-12-23T02:32:15.910297+00:00",
+      "rendered_at": "2026-12-23T02:32:15.910297+00:00"
     },
     {
       "id": "KID021",
