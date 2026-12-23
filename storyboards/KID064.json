@@ -52,12 +52,12 @@
       "id": "cheer",
       "type": "celebration",
       "text": "F for Fish!",
-      "narration": "F for Fish! ഒന്നുകൂടി പറഞ്ഞേ. F for Fish! ശബാഷ്!"
+      "narration": "F for Fish! ഒന്നുകൂടി ഉറക്കെ പറഞ്ഞേ! F for Fish! ശബാഷ്!! മിടുക്കരാ, കുട്ടികളേ!"
     },
     {
       "id": "outro",
       "type": "kids_outro",
-      "narration": "ഇഷ്ടമായോ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
+      "narration": "ഇഷ്ടമായോ, കുട്ടികളേ? നാളെയും പുതിയ കാര്യം പഠിക്കാം കേട്ടോ. ഉമ്മ!"
     }
   ],
   "facebook": {
