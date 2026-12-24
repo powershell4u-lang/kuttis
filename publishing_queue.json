@@ -1137,7 +1137,7 @@
       "topic_en": "Get to know: dog.",
       "template": "animal_intro",
       "dedupe_key": "a524fe1af5e0",
-      "status": "processing",
+      "status": "rendered",
       "processing_started_at": "2026-12-24T02:31:32.345765+00:00",
       "github_run_id": "51491998238",
       "attempts": 1,
@@ -1147,9 +1147,16 @@
           "from": "pending",
           "to": "processing",
           "run": "51491998238"
+        },
+        {
+          "at": "2026-12-24T02:32:35.505181+00:00",
+          "from": "processing",
+          "to": "rendered",
+          "run": "51491998238"
         }
       ],
-      "updated_at": "2026-12-24T02:31:32.345765+00:00"
+      "updated_at": "2026-12-24T02:32:35.505181+00:00",
+      "rendered_at": "2026-12-24T02:32:35.505181+00:00"
     },
     {
       "id": "KID022",
