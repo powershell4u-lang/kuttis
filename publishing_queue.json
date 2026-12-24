@@ -1137,7 +1137,7 @@
       "topic_en": "Get to know: dog.",
       "template": "animal_intro",
       "dedupe_key": "a524fe1af5e0",
-      "status": "verification_pending",
+      "status": "published",
       "processing_started_at": "2026-12-24T02:31:32.345765+00:00",
       "github_run_id": "51491998238",
       "attempts": 1,
@@ -1159,11 +1159,20 @@
           "from": "rendered",
           "to": "verification_pending",
           "run": "51491998238"
+        },
+        {
+          "at": "2026-12-24T02:33:13.325819+00:00",
+          "from": "verification_pending",
+          "to": "published",
+          "run": "51491998238"
         }
       ],
-      "updated_at": "2026-12-24T02:32:41.309213+00:00",
+      "updated_at": "2026-12-24T02:33:13.325819+00:00",
       "rendered_at": "2026-12-24T02:32:35.505181+00:00",
-      "verification_pending_at": "2026-12-24T02:32:41.309213+00:00"
+      "verification_pending_at": "2026-12-24T02:32:41.309213+00:00",
+      "facebook_video_id": "2326682561448979",
+      "facebook_reel_url": "https://www.facebook.com/reel/2326682561448979",
+      "published_at": "2026-12-24T02:33:13.325819+00:00"
     },
     {
       "id": "KID022",
