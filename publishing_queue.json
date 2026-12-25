@@ -1183,7 +1183,7 @@
       "topic_en": "General knowledge: ഏഴ് ദിവസം.",
       "template": "guess_quiz",
       "dedupe_key": "aff477c5e7bb",
-      "status": "rendered",
+      "status": "verification_pending",
       "processing_started_at": "2026-12-25T02:31:30.876492+00:00",
       "github_run_id": "51709790828",
       "attempts": 1,
@@ -1199,10 +1199,17 @@
           "from": "processing",
           "to": "rendered",
           "run": "51709790828"
+        },
+        {
+          "at": "2026-12-25T02:32:22.154368+00:00",
+          "from": "rendered",
+          "to": "verification_pending",
+          "run": "51709790828"
         }
       ],
-      "updated_at": "2026-12-25T02:32:15.469903+00:00",
-      "rendered_at": "2026-12-25T02:32:15.469903+00:00"
+      "updated_at": "2026-12-25T02:32:22.154368+00:00",
+      "rendered_at": "2026-12-25T02:32:15.469903+00:00",
+      "verification_pending_at": "2026-12-25T02:32:22.154368+00:00"
     },
     {
       "id": "KID023",
