@@ -1229,7 +1229,7 @@
       "topic_en": "Recognise the letter 'ഉ' through the word 'ഉറുമ്പ്'.",
       "template": "malayalam_alphabet",
       "dedupe_key": "2197286189f4",
-      "status": "verification_pending",
+      "status": "published",
       "processing_started_at": "2026-12-26T02:31:34.528146+00:00",
       "github_run_id": "51884248846",
       "attempts": 1,
@@ -1251,11 +1251,20 @@
           "from": "rendered",
           "to": "verification_pending",
           "run": "51884248846"
+        },
+        {
+          "at": "2026-12-26T02:33:12.713043+00:00",
+          "from": "verification_pending",
+          "to": "published",
+          "run": "51884248846"
         }
       ],
-      "updated_at": "2026-12-26T02:32:33.138266+00:00",
+      "updated_at": "2026-12-26T02:33:12.713043+00:00",
       "rendered_at": "2026-12-26T02:32:26.722742+00:00",
-      "verification_pending_at": "2026-12-26T02:32:33.138266+00:00"
+      "verification_pending_at": "2026-12-26T02:32:33.138266+00:00",
+      "facebook_video_id": "2356349755156186",
+      "facebook_reel_url": "https://www.facebook.com/reel/2356349755156186",
+      "published_at": "2026-12-26T02:33:12.713043+00:00"
     },
     {
       "id": "KID024",
