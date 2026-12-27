@@ -1275,7 +1275,19 @@
       "topic_en": "Good habit: കൈ കഴുകാം.",
       "template": "good_habit",
       "dedupe_key": "3302e1d2922f",
-      "status": "pending"
+      "status": "processing",
+      "processing_started_at": "2026-12-27T02:31:09.976096+00:00",
+      "github_run_id": "52044658882",
+      "attempts": 1,
+      "history": [
+        {
+          "at": "2026-12-27T02:31:09.976096+00:00",
+          "from": "pending",
+          "to": "processing",
+          "run": "52044658882"
+        }
+      ],
+      "updated_at": "2026-12-27T02:31:09.976096+00:00"
     },
     {
       "id": "KID025",
