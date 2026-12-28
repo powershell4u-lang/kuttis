@@ -1321,7 +1321,7 @@
       "topic_en": "Count from one to 6.",
       "template": "counting_lesson",
       "dedupe_key": "1764ef49d900",
-      "status": "verification_pending",
+      "status": "published",
       "processing_started_at": "2026-12-28T02:32:39.548970+00:00",
       "github_run_id": "52209954410",
       "attempts": 1,
@@ -1343,11 +1343,20 @@
           "from": "rendered",
           "to": "verification_pending",
           "run": "52209954410"
+        },
+        {
+          "at": "2026-12-28T02:35:04.077267+00:00",
+          "from": "verification_pending",
+          "to": "published",
+          "run": "52209954410"
         }
       ],
-      "updated_at": "2026-12-28T02:34:33.173941+00:00",
+      "updated_at": "2026-12-28T02:35:04.077267+00:00",
       "rendered_at": "2026-12-28T02:34:27.855319+00:00",
-      "verification_pending_at": "2026-12-28T02:34:33.173941+00:00"
+      "verification_pending_at": "2026-12-28T02:34:33.173941+00:00",
+      "facebook_video_id": "1149658241367352",
+      "facebook_reel_url": "https://www.facebook.com/reel/1149658241367352",
+      "published_at": "2026-12-28T02:35:04.077267+00:00"
     },
     {
       "id": "KID026",
