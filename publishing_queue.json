@@ -1321,7 +1321,19 @@
       "topic_en": "Count from one to 6.",
       "template": "counting_lesson",
       "dedupe_key": "1764ef49d900",
-      "status": "pending"
+      "status": "processing",
+      "processing_started_at": "2026-12-28T02:32:39.548970+00:00",
+      "github_run_id": "52209954410",
+      "attempts": 1,
+      "history": [
+        {
+          "at": "2026-12-28T02:32:39.548970+00:00",
+          "from": "pending",
+          "to": "processing",
+          "run": "52209954410"
+        }
+      ],
+      "updated_at": "2026-12-28T02:32:39.548970+00:00"
     },
     {
       "id": "KID026",
