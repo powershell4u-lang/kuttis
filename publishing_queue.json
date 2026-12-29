@@ -1367,7 +1367,7 @@
       "topic_en": "Recognise the colour മഞ്ഞ.",
       "template": "colors_shapes",
       "dedupe_key": "80ccddd8471b",
-      "status": "verification_pending",
+      "status": "published",
       "processing_started_at": "2026-12-29T02:31:18.354634+00:00",
       "github_run_id": "52433569630",
       "attempts": 1,
@@ -1389,11 +1389,20 @@
           "from": "rendered",
           "to": "verification_pending",
           "run": "52433569630"
+        },
+        {
+          "at": "2026-12-29T02:32:59.806459+00:00",
+          "from": "verification_pending",
+          "to": "published",
+          "run": "52433569630"
         }
       ],
-      "updated_at": "2026-12-29T02:32:25.955228+00:00",
+      "updated_at": "2026-12-29T02:32:59.806459+00:00",
       "rendered_at": "2026-12-29T02:32:16.947777+00:00",
-      "verification_pending_at": "2026-12-29T02:32:25.955228+00:00"
+      "verification_pending_at": "2026-12-29T02:32:25.955228+00:00",
+      "facebook_video_id": "3177116539300600",
+      "facebook_reel_url": "https://www.facebook.com/reel/3177116539300600",
+      "published_at": "2026-12-29T02:32:59.806459+00:00"
     },
     {
       "id": "KID027",
