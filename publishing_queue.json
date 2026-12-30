@@ -1413,7 +1413,7 @@
       "topic_en": "Sharing makes everyone happy.",
       "template": "moral_story",
       "dedupe_key": "966ab10fc5b7",
-      "status": "verification_pending",
+      "status": "published",
       "processing_started_at": "2026-12-30T02:31:19.834573+00:00",
       "github_run_id": "52663348214",
       "attempts": 1,
@@ -1435,11 +1435,20 @@
           "from": "rendered",
           "to": "verification_pending",
           "run": "52663348214"
+        },
+        {
+          "at": "2026-12-30T02:34:23.512835+00:00",
+          "from": "verification_pending",
+          "to": "published",
+          "run": "52663348214"
         }
       ],
-      "updated_at": "2026-12-30T02:33:50.756983+00:00",
+      "updated_at": "2026-12-30T02:34:23.512835+00:00",
       "rendered_at": "2026-12-30T02:33:39.558285+00:00",
-      "verification_pending_at": "2026-12-30T02:33:50.756983+00:00"
+      "verification_pending_at": "2026-12-30T02:33:50.756983+00:00",
+      "facebook_video_id": "29735735842709360",
+      "facebook_reel_url": "https://www.facebook.com/reel/29735735842709360",
+      "published_at": "2026-12-30T02:34:23.512835+00:00"
     },
     {
       "id": "KID028",
