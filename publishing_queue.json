@@ -1459,7 +1459,7 @@
       "topic_en": "English letter C and the word Cat.",
       "template": "english_vocabulary",
       "dedupe_key": "092006b1f217",
-      "status": "verification_pending",
+      "status": "published",
       "processing_started_at": "2026-12-31T02:31:06.939028+00:00",
       "github_run_id": "52886745271",
       "attempts": 1,
@@ -1481,11 +1481,20 @@
           "from": "rendered",
           "to": "verification_pending",
           "run": "52886745271"
+        },
+        {
+          "at": "2026-12-31T02:33:02.640445+00:00",
+          "from": "verification_pending",
+          "to": "published",
+          "run": "52886745271"
         }
       ],
-      "updated_at": "2026-12-31T02:32:32.827044+00:00",
+      "updated_at": "2026-12-31T02:33:02.640445+00:00",
       "rendered_at": "2026-12-31T02:32:25.612154+00:00",
-      "verification_pending_at": "2026-12-31T02:32:32.827044+00:00"
+      "verification_pending_at": "2026-12-31T02:32:32.827044+00:00",
+      "facebook_video_id": "1785669469674192",
+      "facebook_reel_url": "https://www.facebook.com/reel/1785669469674192",
+      "published_at": "2026-12-31T02:33:02.640445+00:00"
     },
     {
       "id": "KID029",
