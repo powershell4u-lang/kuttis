@@ -1505,7 +1505,19 @@
       "topic_en": "Get to know: grapes.",
       "template": "animal_intro",
       "dedupe_key": "7d7de0ee9324",
-      "status": "pending"
+      "status": "processing",
+      "processing_started_at": "2027-01-01T02:31:06.901021+00:00",
+      "github_run_id": "53076163044",
+      "attempts": 1,
+      "history": [
+        {
+          "at": "2027-01-01T02:31:06.901021+00:00",
+          "from": "pending",
+          "to": "processing",
+          "run": "53076163044"
+        }
+      ],
+      "updated_at": "2027-01-01T02:31:06.901021+00:00"
     },
     {
       "id": "KID030",
