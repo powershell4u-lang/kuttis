@@ -1551,7 +1551,7 @@
       "topic_en": "Guess the parrot from a clue.",
       "template": "guess_quiz",
       "dedupe_key": "6dd498ccce9b",
-      "status": "verification_pending",
+      "status": "published",
       "processing_started_at": "2027-01-02T02:31:16.112036+00:00",
       "github_run_id": "53236089167",
       "attempts": 1,
@@ -1573,11 +1573,20 @@
           "from": "rendered",
           "to": "verification_pending",
           "run": "53236089167"
+        },
+        {
+          "at": "2027-01-02T02:33:01.506837+00:00",
+          "from": "verification_pending",
+          "to": "published",
+          "run": "53236089167"
         }
       ],
-      "updated_at": "2027-01-02T02:32:18.747046+00:00",
+      "updated_at": "2027-01-02T02:33:01.506837+00:00",
       "rendered_at": "2027-01-02T02:32:08.228804+00:00",
-      "verification_pending_at": "2027-01-02T02:32:18.747046+00:00"
+      "verification_pending_at": "2027-01-02T02:32:18.747046+00:00",
+      "facebook_video_id": "3107815262890768",
+      "facebook_reel_url": "https://www.facebook.com/reel/3107815262890768",
+      "published_at": "2027-01-02T02:33:01.506837+00:00"
     },
     {
       "id": "KID031",
